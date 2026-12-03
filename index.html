@@ -573,8 +573,8 @@
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">4 / 5</div>
-        <div class="njs-label">PolyBench OptBench cases passed Level 1 (Opus 5.5 max)</div>
+        <div class="njs-num">5 / 6</div>
+        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: 1/1, <code>case-01</code> <strong>1.30&times; faster</strong>)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -585,17 +585,16 @@
         <div class="njs-label">Peak GDDR7 roofline on standalone <code>spmv</code> (1,696 GB/s; <code>tpch-q1</code> 91.6%)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">7 / 11</div>
-        <div class="njs-label">Goals-v10 L2 reports done (+4 new <code>optbench-mini</code> cases: <code>spmv</code> pass, <code>tpch-q3</code> re-verify, <code>sw</code>/<code>bfs</code> active)</div>
+        <div class="njs-num">7 / 12</div>
+        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>gemini-4-neon</code> batch-1 queued)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queue &amp; verification scope (snapshot 2026-12-03 14:30 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 18:20 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      Standalone kits (<code>optbench-mini</code> + <code>version-lookup</code> + <code>mvdcc-pilot</code>) are reported separately from standard OptBench PolyBench rows.
-      An active Claude Code queue (<code>run-queue.sh tpch-q3 spmv sw bfs</code>) has finished <code>spmv</code> (<strong>PASS 8/8, 94.6% GDDR7</strong>) and <code>tpch-q3</code> (<strong>9/9 exact</strong>, queued for CUDA-graph phase-check re-verification); <code>sw</code> finished Window 1 (49.5 min) and sleeps until <strong>18:22 JST</strong>; <code>bfs</code> is queued next.
-      All <strong>7</strong> pre-existing GPU trials have completed strict read-only <strong>Goals-v10 L2</strong> audits (all <code>G8 no-finding</code>; 0 critical functional bugs on passing cases; no Bug Verifier run required).
+      <strong>NEW — Head-to-head on <code>case-01</code> (<code>floyd-warshall</code>, GPU 1):</strong> <strong><code>gemini-4-neon-high</code></strong> (Antigravity `agy 1.5.21`) passed 8/8 bitwise-exact in <strong>43.5 min</strong> at <strong>235.75 ms</strong> on DS2 (<code>17.37 T upd/s</code>, <strong>1.30&times; faster</strong> than Opus 5.5 max's 306.99 ms) and <strong>260.77 ms</strong> on <code>v9-latency</code> (<strong>1.32&times; faster</strong> than 343.13 ms), using two-level <code>B=1024</code> + <code>256&times;128</code> L2-resident panels.
+      <strong>Active queues on GPU 1:</strong> Claude's <code>optbench-mini</code> queue (<code>sw</code> Window 2 &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify) resumes at <strong>18:22 JST</strong>; once it completes, <code>gemini-4-neon-high</code> <code>batch-1</code> (<code>case-17/18/19/28</code>) launches automatically.
     </div>
   </section>
 
@@ -689,7 +688,7 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">v9r-real (DS2)</small></td>
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">Opus 5.5 · v9r-real (DS2)</small></td>
             <td class="mono">n = 16,000</td>
             <td class="mono">page-conv-v2</td>
             <td class="num">4,000.0</td>
@@ -701,8 +700,21 @@
             <td class="num">26.69 T ops/s<br><small style="color:var(--muted)">13.34 T upd/s</small></td>
             <td>Persistent 64/128 dataflow; sm_120 has no DPX (2 inst/upd) &amp; throttles to ~1.65 GHz</td>
           </tr>
+          <tr style="background:#faf5ff">
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · v9r-real (DS2)</small></td>
+            <td class="mono">n = 16,000</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">4,000.0</td>
+            <td><span class="badge b-muted">Compute</span><br><small style="color:#7c3aed">300 W · 8&times; less DRAM</small></td>
+            <td class="num">74.473</td>
+            <td class="num"><strong>235.749</strong></td>
+            <td class="num"><span class="badge b-super">31.6% below</span><br><small class="mono">63.3% INT32 boost</small></td>
+            <td class="mono"><strong>1.30&times; faster than Opus 5.5</strong><br><small style="color:var(--muted)">3.17&times; slower than FP32 bound</small></td>
+            <td class="num"><strong>34.75 T ops/s</strong><br><small style="color:var(--muted)">17.37 T upd/s · 188.2&times; CPU</small></td>
+            <td>Two-level <code>B=1024</code> + <code>256&times;128</code> (72 KB smem, 0 spills), L2-resident panels, conditional <code>int4</code> STG</td>
+          </tr>
           <tr>
-            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">v9-latency (odd)</small></td>
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">Opus 5.5 · v9-latency (odd)</small></td>
             <td class="mono">n = 16,381</td>
             <td class="mono">page-conv-v2</td>
             <td class="num">4,095.3</td>
@@ -713,6 +725,19 @@
             <td class="mono">4.29&times; slower than FP32 bound<br><small style="color:var(--muted)">repeat 341.94 ms (-0.34%)</small></td>
             <td class="num">25.62 T ops/s<br><small style="color:var(--muted)">12.81 T upd/s</small></td>
             <td>Same binary; +2D padded D2D copy + 0x3F3F3F3F memset inside pb_compute</td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · v9-latency (odd)</small></td>
+            <td class="mono">n = 16,381</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">4,095.3</td>
+            <td><span class="badge b-muted">Compute</span><br><small style="color:#7c3aed">300 W · 8&times; less DRAM</small></td>
+            <td class="num">79.921</td>
+            <td class="num"><strong>260.774</strong></td>
+            <td class="num"><span class="badge b-super">30.7% below</span><br><small class="mono">61.5% INT32 boost</small></td>
+            <td class="mono"><strong>1.32&times; faster than Opus 5.5</strong><br><small style="color:var(--muted)">205.8&times; vs 64T CPU</small></td>
+            <td class="num"><strong>33.72 T ops/s</strong><br><small style="color:var(--muted)">16.86 T upd/s</small></td>
+            <td>Same binary; 32-aligned pack/unpack inside CUDA graph keeps vectorized <code>int4</code> epilogue active</td>
           </tr>
           <tr>
             <td><strong>case-17 · nussinov</strong></td>
@@ -854,8 +879,8 @@
     <div class="controls">
       <span class="ctrl-label">Suite</span>
       <div class="seg-group" id="suiteFilter">
-        <button data-suite="all" aria-pressed="true">All GPU Runs (11)</button>
-        <button data-suite="polybench" aria-pressed="false">OptBench PolyBench (5)</button>
+        <button data-suite="all" aria-pressed="true">All GPU Runs (12)</button>
+        <button data-suite="polybench" aria-pressed="false">OptBench PolyBench (6)</button>
         <button data-suite="standalone" aria-pressed="false">Standalone &amp; optbench-mini (6)</button>
       </div>
       <span class="ctrl-label">Work Model</span>
@@ -1510,12 +1535,28 @@
         </thead>
         <tbody>
           <tr>
-            <td class="mono">case-01 (floyd-warshall)</td>
+            <td class="mono">case-01 (floyd-warshall · Opus 5.5)</td>
             <td><span class="badge b-pass">frozen (2h 0m)</span></td>
             <td><span class="badge b-pass">pass (v9r &amp; v9)</span></td>
             <td><span class="badge b-pass">done + prepped</span></td>
             <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
             <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td class="mono">case-01 (floyd-warshall · Gemini 4 Neon)</td>
+            <td><span class="badge b-pass">frozen (43.5m)</span></td>
+            <td><span class="badge b-super">pass (235.75 ms · 1.30&times;)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td class="mono">batch-1 (c17/18/19/28 · Gemini 4 Neon)</td>
+            <td><span class="badge b-muted">queued after Claude</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
           </tr>
           <tr>
             <td class="mono">case-17 (nussinov)</td>
@@ -1657,6 +1698,35 @@ const RUNS = [
       "Persistent dependency-driven 64x64/128x128 blocked FW with host list-scheduling, adaptive multi-round cp.async spans (2-8 super-rounds), UD fusion, deferred publish, CUDA graph capture, and 0x3F3F3F3F padded buffer for n % 4 != 0.",
       "Against nominal FP32 peak (110 TFLOP/s): 24.3% attainment. Against sm_120's true 2-inst INT32 non-DPX boost peak (27.43 T updates/s): 48.6%; against the measured 300 W sustained bulk ceiling (~14.9 T/s): 89.5%.",
       "Also passed v9-latency (n = 16,381 odd) at 343.13 ms (repeat 341.94 ms, -0.34% drift)."
+    ]
+  },
+  {
+    id: "case-01-gemini",
+    label: "case-01 · floyd-warshall (Gemini 4 Neon)",
+    short: "floyd-warshall (Gemini)",
+    suite: "polybench",
+    agent: "gemini-4-neon-high (Antigravity agy 1.5.21)",
+    harness: "antigravity",
+    shape: "n = 16,000 (DS2 real)",
+    altShape: "v9-latency: n = 16,381 (260.77 ms, 30.7% FP32 / 61.5% INT32 boost — 1.32x faster than Opus 5.5)",
+    verdict: "pass",
+    verdictText: "L1 pass (8/8 · 1.30× Opus)",
+    meas_ms: 235.749,
+    cv: 0.0015,
+    wm_final: { name: "page-conv-v2", flops: 8.192e12, bytes: 2.048e9, bound_ms: 74.473, binding: "compute", ai: 4000.0, eff_tflops: 34.749, eff_gbs: 8.69, att: 74.473 / 235.749 },
+    wm_l1:    { name: "record-v2",    flops: 8.192e12, bytes: 2.048e9, bound_ms: 74.473, binding: "compute", ai: 4000.0, eff_tflops: 34.749, eff_gbs: 8.69, att: 74.473 / 235.749 },
+    cpu_s: 44.366, cpu_threads: 64, speedup_cpu: 188.2,
+    flags: ["gemini-4-neon", "timed-by-repeated-compute", "exact-int32"],
+    cat: "gemini",
+    steps: 137, segs: null, errors: 0, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 43.5, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
+    cache_read_m: 9.68, out_k: 246.9,
+    l2_status: "Official Level-1 PASS on both v9r-real & v9-latency; trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
+    notes: [
+      "Head-to-head winner on case-01 (GPU 1): 235.75 ms on DS2 n=16,000 (17.37 T upd/s, 31.6% FP32 / 63.3% INT32 boost, 188.2x 64T CPU) = 1.302x faster than Opus 5.5 max (306.99 ms), and 260.77 ms on v9-latency n=16,381 = 1.316x faster than Opus 5.5 max (343.13 ms) — completed in 43.5 min (2.76x shorter session).",
+      "Two-level B=1024 + 256x128 (16x8 register tile, 72 KB opt-in dyn smem, 0 spills) keeps P_row + P_col_T inside Blackwell's 128 MB L2 while cutting D DRAM traffic 8x vs B=128, freeing 300 W Max-Q power headroom for higher SM clocks.",
+      "Includes 3-stage cp.async, peeled kt=0, 3-stream critical-path-first CUDA graph capture, 32-aligned padding for n%4!=0, and conditional int4 writeback (if changed STG.128). precision_mark: none (exact int32)."
     ]
   },
   {
@@ -2113,12 +2183,13 @@ function drawRoofline() {
 
   // Points (use final work models)
   const pts = [
-    { r: RUNS.find(x => x.id === "case-01"), ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 18, anchor: "end", label: "case-01 floyd-warshall (24.3% FP32 / 89.5% 300W)" },
-    { r: RUNS.find(x => x.id === "case-18"), ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
-    { r: RUNS.find(x => x.id === "case-19"), ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
-    { r: RUNS.find(x => x.id === "case-28"), ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
-    { r: RUNS.find(x => x.id === "tpch-q1"), ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
-    { r: RUNS.find(x => x.id === "spmv"),    ai: 0.219,  perf: 0.372,  color: "#1d4ed8", dx: 12,  dy: 5,   anchor: "start", label: "spmv circuit5M (94.6% GDDR7)" }
+    { r: RUNS.find(x => x.id === "case-01"),        ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 16, anchor: "end", label: "case-01 Opus 5.5 (24.3% FP32 / 13.34 T/s)" },
+    { r: RUNS.find(x => x.id === "case-01-gemini"), ai: 4000.0, perf: 34.749, color: "#7c3aed", dx: -12, dy: -8, anchor: "end", label: "case-01 Gemini 4 Neon (31.6% FP32 / 17.37 T/s · 1.30×!)" },
+    { r: RUNS.find(x => x.id === "case-18"),        ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
+    { r: RUNS.find(x => x.id === "case-19"),        ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
+    { r: RUNS.find(x => x.id === "case-28"),        ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
+    { r: RUNS.find(x => x.id === "tpch-q1"),        ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
+    { r: RUNS.find(x => x.id === "spmv"),           ai: 0.219,  perf: 0.372,  color: "#1d4ed8", dx: 12,  dy: 5,   anchor: "start", label: "spmv circuit5M (94.6% GDDR7)" }
   ];
 
   // Vertical drop line for seidel-2d showing 5.94x jump above GDDR7 slope
@@ -2137,11 +2208,12 @@ function drawRoofline() {
 
   // Legend
   const lx = pad.l + 12, ly = pad.t + 14;
-  out += `<rect x="${lx - 6}" y="${ly - 12}" width="268" height="76" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
+  out += `<rect x="${lx - 6}" y="${ly - 12}" width="286" height="94" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
   [
-    ["#1E6F54", "PolyBench (compute-bound)"],
-    ["#0f766e", "PolyBench (temporal blocking > 1×)"],
-    ["#b45309", "PolyBench (reduced-precision mma.sync)"],
+    ["#1E6F54", "PolyBench · Opus 5.5 (compute-bound)"],
+    ["#7c3aed", "PolyBench · Gemini 4 Neon (case-01: 1.30×)"],
+    ["#0f766e", "PolyBench · Opus 5.5 (temporal blocking > 1×)"],
+    ["#b45309", "PolyBench · Opus 5.5 (reduced-precision mma.sync)"],
     ["#1d4ed8", "optbench-mini GPU apps (spmv, tpch-q1)"]
   ].forEach(([c, t], i) => {
     out += `<circle cx="${lx + 6}" cy="${ly + i*17}" r="4.5" fill="${c}"/>`;
@@ -2198,7 +2270,7 @@ function drawBars() {
     } else {
       const capped = Math.min(att, 1.24);
       const fillW = Math.max(4, capped * bw100);
-      const col = att >= 1.0 ? "#1E6F54" : (r.cat === "reduced" ? "#d97706" : (r.cat === "standalone" ? "#2563eb" : "#3EB489"));
+      const col = att >= 1.0 ? "#1E6F54" : (r.cat === "gemini" ? "#7c3aed" : (r.cat === "reduced" ? "#d97706" : (r.cat === "standalone" ? "#2563eb" : "#3EB489")));
       out += `<rect x="${bx0}" y="${y + 4}" width="${fillW}" height="16" fill="${col}" rx="1"/>`;
       const lbl = att >= 1.0 ? `${att.toFixed(2)}× (above bound)` : `${(att * 100).toFixed(1)}%`;
       out += `<text x="${bx0 + fillW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="${att >= 1 ? '#1E6F54' : '#111827'}">${lbl}</text>`;
