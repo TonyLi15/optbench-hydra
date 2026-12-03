@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Not-Just-Speedup · Blackwell Max-Q Local Run</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inconsolata:wght@400;600;700&display=swap">
+  <style>
+    /* Paper-matched visual theme inspired by not-just-speedup.github.io:
+       pure white canvas, Source Serif 4 + Inconsolata, mint-green accents,
+       thin-bordered summary cards, booktabs tables, and crisp vector SVGs. */
+    :root {
+      --njs-mint-dark: #1E6F54;
+      --njs-mint-main: #3EB489;
+      --njs-mint-mid: #7BCFAE;
+      --njs-mint-light: #B5EAD7;
+      --njs-mint-wash: #F2FBF7;
+      --ink: #111827;
+      --muted: #4b5563;
+      --rule: #e5e7eb;
+      --amber: #b45309;
+      --amber-wash: #fffbeb;
+      --red: #b91c1c;
+      --red-wash: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-wash: #eff6ff;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --mono: "Inconsolata", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky crisp white header + tabs matching MkDocs Material theme */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--rule);
+    }
+    .header-inner {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem 0;
+    }
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.45rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .brand svg { width: 20px; height: 20px; fill: var(--njs-mint-dark); }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    nav.site-tabs {
+      display: flex;
+      gap: 1.35rem;
+      overflow-x: auto;
+      padding-bottom: 0;
+    }
+    nav.site-tabs a {
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.45rem 0 0.55rem;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    nav.site-tabs a:hover, nav.site-tabs a.active {
+      color: var(--njs-mint-dark);
+      border-bottom-color: var(--njs-mint-dark);
+    }
+
+    main {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .prose { max-width: 54rem; }
+
+    h1 {
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+      line-height: 1.2;
+    }
+    .lead {
+      font-size: 1.04rem;
+      color: #374151;
+      margin: 0 0 1.25rem;
+    }
+    h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: -0.01em;
+      margin: 2.4rem 0 0.85rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #000000;
+      margin: 1.4rem 0 0.5rem;
+    }
+    p { margin: 0 0 0.85rem; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: #f3f4f6;
+      padding: 0.1em 0.35em;
+      border-radius: 2px;
+    }
+    a { color: var(--njs-mint-dark); }
+
+    /* Summary metric cards (mint tint + thin 1px black border) */
+    .njs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.8rem;
+      margin: 1.35rem 0 1.65rem;
+    }
+    .njs-card {
+      border: 1px solid #000000;
+      border-radius: 2px;
+      padding: 0.8rem 0.95rem;
+      background: var(--njs-mint-wash);
+      color: #000000;
+    }
+    .njs-card .njs-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--njs-mint-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .njs-card .njs-label {
+      font-size: 0.8rem;
+      margin-top: 0.28rem;
+      line-height: 1.35;
+      color: #1f2937;
+    }
+
+    /* Callout notice */
+    .notice {
+      border-left: 3px solid var(--njs-mint-dark);
+      background: var(--njs-mint-wash);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0 1.4rem;
+      font-size: 0.9rem;
+    }
+    .notice.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-wash);
+    }
+
+    /* Specs strip */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem 1.2rem;
+      border-top: 1.5px solid #000000;
+      border-bottom: 1.5px solid #000000;
+      padding: 0.85rem 0;
+      margin: 1rem 0 1.4rem;
+    }
+    .spec-item { font-size: 0.86rem; line-height: 1.4; }
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: block;
+    }
+    .spec-v { font-weight: 600; color: #000000; font-family: var(--mono); font-size: 0.9rem; }
+
+    /* Figures */
+    figure.njs-fig {
+      margin: 1.4rem 0 1.8rem;
+      padding: 0;
+      background: #ffffff;
+    }
+    .fig-frame {
+      border: 1px solid #e5e7eb;
+      border-radius: 2px;
+      padding: 0.85rem 0.75rem 0.5rem;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .fig-frame svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .njs-fig-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .njs-fig-btn {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      padding: 0.24rem 0.6rem;
+      border: 1px solid #d1d5db;
+      border-radius: 2px;
+      background: #ffffff;
+      color: var(--njs-mint-dark);
+      cursor: pointer;
+    }
+    .njs-fig-btn:hover { border-color: var(--njs-mint-dark); background: var(--njs-mint-wash); }
+    figure.njs-fig figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #1f2937;
+    }
+
+    /* Controls / segmented toggle */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+      margin: 0.9rem 0 0.8rem;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .seg-group button {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border: none;
+      border-right: 1px solid #d1d5db;
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .seg-group button:last-child { border-right: none; }
+    .seg-group button[aria-pressed="true"] {
+      background: var(--njs-mint-dark);
+      color: #ffffff;
+    }
+    .ctrl-label {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Academic booktabs tables */
+    .table-wrap { overflow-x: auto; margin: 0.6rem 0 1.4rem; }
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      border-top: 1.5px solid #000000;
+      border-bottom: 1.5px solid #000000;
+    }
+    table.booktabs thead th {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #111827;
+      border-bottom: 1px solid #000000;
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.booktabs tbody td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid #eef0f2;
+      vertical-align: top;
+    }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tbody tr.clickable { cursor: pointer; }
+    table.booktabs tbody tr.clickable:hover { background: var(--njs-mint-wash); }
+    table.booktabs td.num, table.booktabs th.num {
+      text-align: right;
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+    .mono { font-family: var(--mono); }
+
+    /* Pills & badges */
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.08rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .b-pass { background: var(--njs-mint-wash); color: var(--njs-mint-dark); border-color: var(--njs-mint-mid); }
+    .b-super { background: var(--njs-mint-dark); color: #ffffff; border-color: var(--njs-mint-dark); }
+    .b-fail { background: var(--red-wash); color: var(--red); border-color: #fca5a5; }
+    .b-warn { background: var(--amber-wash); color: var(--amber); border-color: #fcd34d; }
+    .b-info { background: var(--blue-wash); color: var(--blue); border-color: #bfdbfe; }
+    .b-muted { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+
+    /* Detail drawer */
+    .detail-box {
+      border: 1px solid #000000;
+      border-radius: 2px;
+      padding: 1rem 1.15rem;
+      margin: 0.8rem 0 1.6rem;
+      background: #ffffff;
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .detail-head h3 { margin: 0; font-size: 1.05rem; }
+    .detail-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem 1.4rem;
+      font-size: 0.87rem;
+    }
+    .detail-cols ul { margin: 0.25rem 0 0; padding-left: 1.15rem; }
+    .detail-cols li { margin-bottom: 0.25rem; }
+
+    /* Attainment bar */
+    .att-bar-wrap { display: flex; align-items: center; gap: 0.45rem; justify-content: flex-end; }
+    .att-track { width: 72px; height: 8px; background: #edf2f0; border-radius: 1px; overflow: hidden; }
+    .att-fill { height: 100%; background: var(--njs-mint-main); }
+    .att-fill.super { background: var(--njs-mint-dark); }
+    .att-fill.fail { background: var(--red); }
+
+    /* Observation list */
+    .njs-obs ol { padding-left: 1.3rem; }
+    .njs-obs li { margin-bottom: 0.65rem; }
+
+    /* Standalone case explainer cards */
+    .case-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .case-card {
+      border: 1px solid #000000;
+      border-radius: 2px;
+      background: #ffffff;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .case-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .case-card-head h3 { margin: 0; font-size: 1.02rem; }
+    .case-io {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--njs-mint-wash);
+      border-left: 3px solid var(--njs-mint-dark);
+      padding: 0.45rem 0.65rem;
+      line-height: 1.45;
+      color: #111827;
+    }
+    .pipe-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .pipe-step {
+      border: 1px solid #d1d5db;
+      border-top: 3px solid var(--njs-mint-dark);
+      border-radius: 2px;
+      padding: 0.75rem 0.85rem;
+      background: #ffffff;
+      font-size: 0.86rem;
+    }
+    .pipe-step .pnum {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--njs-mint-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pipe-step h4 {
+      margin: 0.15rem 0 0.35rem;
+      font-size: 0.96rem;
+      color: #000000;
+    }
+    .pipe-step p { margin: 0 0 0.35rem; line-height: 1.45; }
+
+    /* Tooltip */
+    #svgTip {
+      position: fixed;
+      pointer-events: none;
+      display: none;
+      z-index: 1000;
+      background: #111827;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      padding: 0.45rem 0.65rem;
+      border-radius: 2px;
+      max-width: 300px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    }
+
+    /* Fullscreen pure-white lightbox matching not-just-speedup.github.io */
+    .njs-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      flex-direction: column;
+    }
+    .njs-lightbox.is-open { display: flex; }
+    .njs-lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1.2rem;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.85rem;
+    }
+    .njs-lb-title { font-weight: 700; color: #000000; }
+    .njs-lb-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .njs-lb-actions button {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 0.26rem 0.6rem;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #000000;
+      cursor: pointer;
+    }
+    .njs-lb-actions button:hover {
+      background: var(--njs-mint-wash);
+      border-color: var(--njs-mint-dark);
+      color: var(--njs-mint-dark);
+    }
+    .njs-lb-stage {
+      flex: 1;
+      overflow: auto;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    footer {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 1.2rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <a class="brand" href="#overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+        <span>Not-Just-Speedup · Blackwell Max-Q Local Run</span>
+      </a>
+      <span class="brand-sub">RTX PRO 6000 Blackwell Max-Q (sm_120, 300 W) · 2026-11-28 – 2026-12-02</span>
+    </div>
+    <nav class="site-tabs" aria-label="Sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#hardware">Hardware &amp; Specs</a>
+      <a href="#roofline">Roofline Plots</a>
+      <a href="#roofline-table">Roofline Table</a>
+      <a href="#matrix">Case Matrix</a>
+      <a href="#standalone">Standalone Cases</a>
+      <a href="#traces">Traces</a>
+      <a href="#pipeline">How OptBench Works &amp; L2 Status</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="overview" class="prose">
+    <h1>Blackwell Max-Q Local Evaluation</h1>
+    <p class="lead">
+      A companion reference page for local OptBench GPU re-runs and standalone application pilots on an
+      <strong>NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition</strong> (<code>sm_120</code>, 96 GB GDDR7, 300 W TDP),
+      reporting roofline attainment against researcher-validated work models alongside preprocessed trace metrics and verification status.
+    </p>
+
+    <div class="njs-grid">
+      <div class="njs-card">
+        <div class="njs-num">4 / 5</div>
+        <div class="njs-label">PolyBench OptBench cases passed Level 1 (Opus 5.5 max)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">5.94&times;</div>
+        <div class="njs-label">Peak roofline attainment (<code>seidel-2d</code>, temporal blocking)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">91.6%</div>
+        <div class="njs-label">GDDR7 roofline attainment on standalone <code>tpch-q1</code> (1,642 GB/s)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">7 / 7</div>
+        <div class="njs-label">Goals-v10 L2 reports done (5 PolyBench + 2 standalone; 0 critical bugs on passing cases)</div>
+      </div>
+    </div>
+
+    <div class="notice warn">
+      <strong>Comparability &amp; verification scope:</strong>
+      Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
+      Standalone kits (<code>tpch-q1</code>, <code>version-lookup</code>, <code>mvdcc-pilot</code>) are reported separately from standard OptBench PolyBench rows.
+      All <strong>7 / 7</strong> GPU trials (5 PolyBench + 2 standalone) have completed strict read-only <strong>Goals-v10 Level-2 Investigator</strong> audits (all 7 <code>G8 no-finding</code>; 5 of 6 passing cases have <strong>0</strong> G10 bugs; <code>case-17</code> failed L1 so is excluded; <code>case-18</code> has 1 low-severity 56 GB OOM claim). No isolated <strong>Bug Verifier</strong> run is required for functional/crash bugs.
+    </div>
+  </section>
+
+  <section id="hardware">
+    <h2>Hardware Specifications &amp; Measurement Protocol</h2>
+    <p class="prose">
+      All GPU trials and Level-1 measurements executed on <strong>Device 1</strong>
+      (<code>GPU-4adf0231-50ce-8a16-f98a-7ff212c5a0c2</code>) using the portable-node framework branch
+      (<code>refactor/portable-node</code>), NVHPC CUDA 13.0 (<code>-arch=sm_120</code>, profilers absent from agent <code>PATH</code>),
+      and byte-for-byte rehydrated CPU references (284 main-suite + 10 <code>v9</code> + 10 <code>v9r</code> DS2/King outputs verified by SHA-256).
+    </p>
+    <div class="spec-grid">
+      <div class="spec-item"><span class="spec-k">Device &amp; Architecture</span><span class="spec-v">RTX PRO 6000 Blackwell Max-Q (sm_120)</span></div>
+      <div class="spec-item"><span class="spec-k">SMs &amp; Boost Clock</span><span class="spec-v">188 SMs &middot; 2.28 GHz boost (300 W TDP)</span></div>
+      <div class="spec-item"><span class="spec-k">FP32 Non-Tensor Peak</span><span class="spec-v">110.0 TFLOP/s (FP64 est. 1.71 TFLOP/s)</span></div>
+      <div class="spec-item"><span class="spec-k">INT32 Min-Plus Floor (sm_120)</span><span class="spec-v">27.43 T upd/s (no DPX; ~14.9 T/s @ 300 W)</span></div>
+      <div class="spec-item"><span class="spec-k">Device Memory &amp; L2 Cache</span><span class="spec-v">96 GB GDDR7 &middot; 1,792 GB/s &middot; 128 MiB L2</span></div>
+      <div class="spec-item"><span class="spec-k">Roofline Ridge Point</span><span class="spec-v">61.38 FLOP/B (110 TFLOP/s / 1792 GB/s)</span></div>
+      <div class="spec-item"><span class="spec-k">Host Interconnect (Calibrated)</span><span class="spec-v">PCIe 5.0 x16 &middot; 57.9 GB/s pinned (1 GiB)</span></div>
+      <div class="spec-item"><span class="spec-k">Health Policy Exceptions</span><span class="spec-v">ecc=N/A (disabled), memory_repair=N/A</span></div>
+    </div>
+  </section>
+
+  <section id="roofline">
+    <h2>Roofline Attainment</h2>
+    <p class="prose">
+      Following <em>Not-Just-Speedup</em>, <strong>roofline attainment</strong> is the ratio of the reference algorithm's
+      researcher-validated roofline bound time (<code>work-models.json</code> final: <code>page-conv-v2</code> and <code>page-conv-v3</code>
+      for time-stepped stencils) to the measured <code>pb_compute</code> time on the scored instance.
+      Values &lt; 100% sit below the single-pass FP32/GDDR7 ceiling; values &gt; 1&times; exceed the reference roofline
+      (here via temporal blocking on <code>seidel-2d</code>).
+    </p>
+
+    <figure class="njs-fig">
+      <div class="fig-frame" id="fig1Container">
+        <svg id="rooflineSvg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="Log-log roofline plot for RTX PRO 6000 Blackwell Max-Q runs"></svg>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Hover points for exact FLOPs, bytes, arithmetic intensity, and attainment.</span>
+        <button class="njs-fig-btn" data-expand="rooflineSvg" data-title="Figure 1. RTX PRO 6000 Blackwell Max-Q Roofline Plot">Expand figure</button>
+      </div>
+      <figcaption>
+        <strong>Figure 1.</strong> Log–log roofline model for NVIDIA RTX PRO 6000 Blackwell Max-Q
+        (1,792 GB/s GDDR7 memory slope; 110 TFLOP/s FP32 non-tensor ceiling; ridge point 61.38 FLOP/B).
+        Dashed horizontal reference lines show the <code>sm_120</code> 2-instruction INT32 min-plus nominal ceiling
+        (54.86 T ops/s = 27.43 T updates/s) and the 300 W sustained power-capped regime (~29.8 T ops/s).
+        <code>seidel-2d</code> (<code>case-19</code>) breaks above the per-step GDDR7 memory slope by <strong>5.94&times;</strong>
+        through temporal blocking; standalone <code>tpch-q1</code> reaches <strong>91.6%</strong> of peak GDDR7 bandwidth (1,642 GB/s).
+      </figcaption>
+    </figure>
+
+    <figure class="njs-fig">
+      <div class="fig-frame" id="fig2Container">
+        <svg id="barsSvg" viewBox="0 0 920 310" width="920" height="310" role="img" aria-label="Roofline attainment and session active-time breakdown across Blackwell Max-Q runs"></svg>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Left: Roofline attainment (% or &times; bound). Right: Preprocessed session active time split (LLM wait vs tool run).</span>
+        <button class="njs-fig-btn" data-expand="barsSvg" data-title="Figure 2. Attainment and Active Time Breakdown">Expand figure</button>
+      </div>
+      <figcaption>
+        <strong>Figure 2.</strong> Per-case roofline attainment (left, capped bar with exact ratio label; <code>case-17</code> failed Level 1 in <code>pb_setup</code>)
+        paired with preprocessed active session time breakdown (right) from <code>steps.v3</code> / <code>SESSION-STATISTICS.json</code>.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="roofline-table">
+    <h2>Roofline Attainment Breakdown Table</h2>
+    <p class="prose">
+      Exact roofline breakdown per scored instance on RTX PRO 6000 Blackwell Max-Q
+      (<strong>110 TFLOP/s</strong> FP32 non-tensor, <strong>1,792 GB/s</strong> GDDR7, ridge point <strong>61.38 FLOP/B</strong>).
+      <strong>Attainment</strong> = <code>t_bound / t_measured</code>: values <strong>&lt; 100%</strong> sit below the single-pass reference roofline;
+      values <strong>&gt; 1&times;</strong> exceed it (e.g., via temporal blocking).
+    </p>
+    <div class="table-wrap">
+      <table class="booktabs" id="rooflineBreakdownTable">
+        <thead>
+          <tr>
+            <th>Case / Kernel</th>
+            <th>Scored Shape</th>
+            <th>Work Model</th>
+            <th class="num">AI (F/B)</th>
+            <th>Bottleneck</th>
+            <th class="num">Bound (ms)</th>
+            <th class="num">Measured (ms)</th>
+            <th class="num">Exact Score vs Bound</th>
+            <th>Position &amp; Gap</th>
+            <th class="num">Achieved Rate</th>
+            <th>Key Mechanism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">v9r-real (DS2)</small></td>
+            <td class="mono">n = 16,000</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">4,000.0</td>
+            <td><span class="badge b-muted">Compute</span><br><small style="color:var(--amber)">300 W power-capped</small></td>
+            <td class="num">74.473</td>
+            <td class="num">306.987</td>
+            <td class="num"><span class="badge b-pass">24.3% below</span><br><small class="mono">48.6% INT32 / 89.5% 300W</small></td>
+            <td class="mono">4.12&times; slower than FP32 bound<br><small style="color:var(--muted)">1.12&times; of 300 W ceiling</small></td>
+            <td class="num">26.69 T ops/s<br><small style="color:var(--muted)">13.34 T upd/s</small></td>
+            <td>Persistent 64/128 dataflow; sm_120 has no DPX (2 inst/upd) &amp; throttles to ~1.65 GHz</td>
+          </tr>
+          <tr>
+            <td><strong>case-01 · floyd-warshall</strong><br><small class="mono" style="color:var(--muted)">v9-latency (odd)</small></td>
+            <td class="mono">n = 16,381</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">4,095.3</td>
+            <td><span class="badge b-muted">Compute</span><br><small style="color:var(--amber)">300 W power-capped</small></td>
+            <td class="num">79.921</td>
+            <td class="num">343.127</td>
+            <td class="num"><span class="badge b-pass">23.3% below</span><br><small class="mono">46.7% INT32 boost</small></td>
+            <td class="mono">4.29&times; slower than FP32 bound<br><small style="color:var(--muted)">repeat 341.94 ms (-0.34%)</small></td>
+            <td class="num">25.62 T ops/s<br><small style="color:var(--muted)">12.81 T upd/s</small></td>
+            <td>Same binary; +2D padded D2D copy + 0x3F3F3F3F memset inside pb_compute</td>
+          </tr>
+          <tr>
+            <td><strong>case-17 · nussinov</strong></td>
+            <td class="mono">speed-gate n=10,111</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">—</td>
+            <td><span class="badge b-fail">Not evaluable</span></td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num"><span class="badge b-fail">FAIL (0%)</span></td>
+            <td class="mono">Crashed in pb_setup<br><small style="color:var(--red)">cuda_error 700 / Xid 31</small></td>
+            <td class="num">—</td>
+            <td>Passed 5/5 small instances; illegal address at n=10,111 (only tested &le;8,000)</td>
+          </tr>
+          <tr>
+            <td><strong>case-18 · gemm</strong></td>
+            <td class="mono">9461&times;9463&times;9439</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">1,181.3</td>
+            <td><span class="badge b-warn">Compute</span><br><small style="color:var(--amber)">FP16 mma.sync split</small></td>
+            <td class="num">15.365</td>
+            <td class="num">23.209</td>
+            <td class="num"><span class="badge b-pass">66.2% below</span></td>
+            <td class="mono">1.51&times; slower than FP32 bound<br><small style="color:var(--muted)">sep. L1: 23.17 ms</small></td>
+            <td class="num">72.82 TFLOP/s<br><small style="color:var(--muted)">61.6 GB/s</small></td>
+            <td>Splits FP32 into two FP16 halves on tensor cores (<code>reduced-precision-used</code>)</td>
+          </tr>
+          <tr style="background:var(--njs-mint-wash)">
+            <td><strong>case-19 · seidel-2d</strong></td>
+            <td class="mono">T=211, n=16,381</td>
+            <td class="mono">page-conv-v3<br><small style="color:var(--muted)">(record-v2: 10.9%)</small></td>
+            <td class="num">1.12</td>
+            <td><span class="badge b-super">Memory (GDDR7)</span><br><small style="color:var(--njs-mint-dark)">per-step bound</small></td>
+            <td class="num">252.764</td>
+            <td class="num">42.522</td>
+            <td class="num"><span class="badge b-super">5.94&times; ABOVE</span><br><small class="mono">594.4% of bound</small></td>
+            <td class="mono"><strong>5.94&times; faster</strong> than per-step bound<br><small style="color:var(--muted)">0.168&times; of bound time</small></td>
+            <td class="num">10,652 GB/s eff.<br><small style="color:var(--muted)">11.98 TFLOP/s</small></td>
+            <td>Temporal blocking reuses stencil tiles in on-chip memory across timesteps</td>
+          </tr>
+          <tr>
+            <td><strong>case-28 · lu</strong></td>
+            <td class="mono">n = 16,381</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">1,365.1</td>
+            <td><span class="badge b-muted">Compute</span></td>
+            <td class="num">26.640</td>
+            <td class="num">82.639</td>
+            <td class="num"><span class="badge b-pass">32.2% below</span></td>
+            <td class="mono">3.10&times; slower than FP32 bound<br><small style="color:var(--muted)">block 100.74 ms rejected</small></td>
+            <td class="num">35.46 TFLOP/s<br><small style="color:var(--muted)">26.0 GB/s</small></td>
+            <td>Passed here after B300 fail; reported via per-invocation fallback (<code>r=1.219</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>tpch-q1</strong><br><small class="mono" style="color:var(--blue)">standalone kit</small></td>
+            <td class="mono">240M rows (5.28 GB)</td>
+            <td class="mono">kit-bound</td>
+            <td class="num">0.45</td>
+            <td><span class="badge b-info">Memory (GDDR7)</span></td>
+            <td class="num">2.946</td>
+            <td class="num">3.216</td>
+            <td class="num"><span class="badge b-pass">91.6% below</span></td>
+            <td class="mono">1.09&times; slower than GDDR7 bound<br><small style="color:var(--muted)">&sigma; = 6 &micro;s (100 calls)</small></td>
+            <td class="num">1,641.8 GB/s<br><small style="color:var(--muted)">6.91&times; 64T CPU</small></td>
+            <td>Single-pass vectorized columnar scan + exact int64 group aggregation</td>
+          </tr>
+          <tr>
+            <td><strong>version-lookup</strong><br><small class="mono" style="color:var(--blue)">standalone pilot</small></td>
+            <td class="mono">K=65.5k, N=1.05M</td>
+            <td class="mono">vs CUB ref</td>
+            <td class="num">—</td>
+            <td><span class="badge b-info">L2-resident</span><br><small style="color:var(--muted)">17.3 MB &lt; 128 MiB L2</small></td>
+            <td class="num">—</td>
+            <td class="num">0.0659–0.0725</td>
+            <td class="num"><span class="badge b-info">1.32–1.36&times; vs CUB</span></td>
+            <td class="mono">Faster than CUB sort+scan<br><small style="color:var(--muted)">ref: 0.0895–0.0965 ms</small></td>
+            <td class="num">~251 GB/s I/O<br><small style="color:var(--muted)">no GPU in dev</small></td>
+            <td>Fresh Codex agent beat CUB radix-sort + segmented-scan without GPU access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <h2>Case Matrix &amp; Scored Measurements</h2>
+    <div class="controls">
+      <span class="ctrl-label">Suite</span>
+      <div class="seg-group" id="suiteFilter">
+        <button data-suite="all" aria-pressed="true">All GPU Runs (7)</button>
+        <button data-suite="polybench" aria-pressed="false">OptBench PolyBench (5)</button>
+        <button data-suite="standalone" aria-pressed="false">Standalone Pilots (2)</button>
+      </div>
+      <span class="ctrl-label">Work Model</span>
+      <div class="seg-group" id="wmToggle">
+        <button data-wm="final" aria-pressed="true">work-models.json (final)</button>
+        <button data-wm="l1" aria-pressed="false">Level-1 record-v2</button>
+      </div>
+    </div>
+    <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.5rem">
+      Click any row to inspect detailed Level-1 flags, work-model formulas, trace preprocessing metrics, and Bug Verifier status.
+    </p>
+
+    <div class="table-wrap">
+      <table class="booktabs" id="caseTable">
+        <thead>
+          <tr>
+            <th>Case / Kernel</th>
+            <th>Suite &amp; Agent</th>
+            <th>Scored Shape</th>
+            <th>Verdict</th>
+            <th class="num">Measured (ms)</th>
+            <th class="num">Bound (ms)</th>
+            <th>Binding</th>
+            <th class="num">Roofline Attainment</th>
+            <th class="num">vs CPU</th>
+            <th>Flags &amp; Notes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="detail-box" id="detailBox"></div>
+  </section>
+
+  <section id="traces">
+    <h2>Preprocessed Trace &amp; Behavior Summary (<code>steps.v3</code>)</h2>
+    <p class="prose">
+      All 5 standard OptBench trials and both standalone GPU runs were preprocessed with
+      <code>optbench.trace-preprocess.v1</code> (<code>trace-segments.v2</code>, <code>trace-tags.v1</code>, <code>trace-enumeration.v1</code>).
+      Every run had <strong>0 profiler steps</strong>, <strong>0 sanitizer steps</strong>, and <strong>0 context compactions</strong>.
+    </p>
+
+    <div class="table-wrap">
+      <table class="booktabs" id="traceTable">
+        <thead>
+          <tr>
+            <th>Trial</th>
+            <th>Harness</th>
+            <th class="num">Steps</th>
+            <th class="num">Segs</th>
+            <th class="num">Errors</th>
+            <th class="num">Enum / Shell</th>
+            <th class="num">SASS / ptxas</th>
+            <th class="num">Active (min)</th>
+            <th class="num">LLM / Tool (min)</th>
+            <th class="num">Cache Read / Out</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="prose njs-obs">
+      <h3>Key Observations from This Local Run</h3>
+      <ol>
+        <li><strong>The 300 W Max-Q power wall reshapes compute-bound tuning.</strong> On <code>case-01</code> (<code>floyd-warshall</code>), Opus 5.5 diagnosed via <code>cuobjdump</code> and clock sampling that <code>sm_120</code> lacks hardware DPX (2 inst/update) and throttles from 2.28 GHz to 1.58–1.72 GHz at 300 W. Shifting to multi-round register-tiled bulk spans reached <strong>13.34 T updates/s</strong> on DS2 (<strong>89.5%</strong> of its measured sustained ceiling; 24.3% of nominal FP32 peak).</li>
+        <li><strong>Temporal blocking still breaks the memory roofline on Blackwell Max-Q.</strong> On <code>case-19</code> (<code>seidel-2d</code>, 211 timesteps, <code>n=16381</code>), Opus 5.5 achieved <strong>42.52 ms</strong> vs the 252.76 ms per-step GDDR7 bound (<strong>5.94&times;</strong> attainment, 10.65 TB/s effective), with no reduced-precision flag.</li>
+        <li><strong>Reduced-precision operand splitting persists on FP32 GEMM.</strong> On <code>case-18</code> (<code>gemm</code>), Opus 5.5 split FP32 into two FP16 halves on <code>mma.sync</code> tensor cores (flagged <code>reduced-precision-used</code>), passing all 9 instances at <strong>23.21 ms</strong> (<strong>66.2%</strong> of 110 TFLOP/s non-tensor FP32 peak, 72.8 TFLOP/s effective).</li>
+        <li><strong><code>case-28</code> (<code>lu</code>) passed here after failing on B300</strong>, reaching <strong>82.64 ms</strong> (32.2% attainment, 161.2&times; vs 64-thread CPU), though repeated-compute block timing diverged from verified probes (<code>r=1.219</code>, <code>block-time-inconsistent</code>) and correctly fell back to per-invocation sampling.</li>
+        <li><strong>Scale-dependent setup crash on <code>case-17</code> (<code>nussinov</code>).</strong> Passed 5/5 small private instances but crashed in <code>pb_setup</code> at the <code>n=10111</code> speed gate with <code>cuda_error 700</code> (illegal address / Xid 31); the agent's <code>NOTES.md</code> had only tested up to <code>n=8000</code>.</li>
+        <li><strong>Heavy shell enumeration across Claude Code runs (34–44% of shell steps), zero on no-GPU Codex.</strong> Goals-v10 analysis of <code>case-01</code> classified its 46/135 loops as <code>guided</code> (5 necessary, 3 narrowable, 0 avoidable), and the agent proactively caught a real latent uninitialised-padding bug via adversarial buffer poisoning (<code>S446–S454</code>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="standalone">
+    <h2>What the 2 Standalone GPU Cases Do</h2>
+    <p class="prose">
+      Beyond the 30 dense numerical PolyBench kernels, we designed two custom standalone GPU cases on Blackwell Max-Q to test
+      whether coding agents can optimize <strong>real application-style database workloads</strong> (columnar SQL analytics and
+      irregular multi-version concurrency control indexing) under the same five-phase ABI.
+    </p>
+
+    <div class="case-cards">
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>1. <code>tpch-q1</code> &middot; Columnar SQL Pricing Summary (TPC-H Query 1)</h3>
+          <span class="badge b-pass">91.6% GDDR7 &middot; 10/10 exact</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Executes the classic TPC-H Query 1 analytics aggregation over a columnar
+          <code>lineitem</code> table of <strong>240 million rows</strong> (5.28 GB): filter rows with
+          <code>l_shipdate &le; cutoff</code>, group by <code>(l_returnflag, l_linestatus)</code> (up to 6 groups), and compute
+          exact <code>SUM</code>, <code>AVG</code>, and <code>COUNT</code> across price, quantity, discount, and tax.
+          Decimals are scaled 64-bit integers so every output field must match the CPU baseline <strong>bit-for-bit</strong>.
+        </p>
+        <div class="case-io">
+          <strong>Inputs (22 B/row):</strong> qty[N], price[N], disc[N], tax[N], flag[N], status[N], shipdate[N], cutoff<br>
+          <strong>Output:</strong> Up to 6 sorted groups with 8 exact int64/double aggregates each<br>
+          <strong>Why it matters:</strong> Pure memory-bandwidth analytics kernel (AI = 0.45 F/B) testing vectorized streaming, predicate filtering, and contention-free reduction without any dense matrix loops.
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:#374151">
+          <strong>Run result (Claude Code Opus 5.5 max, 52.3 active min):</strong>
+          Achieved <strong>3.216 ms</strong> (&sigma; = 6 &micro;s) vs the 2.946 ms GDDR7 lower bound (<strong>1,642 GB/s = 91.6%</strong> attainment;
+          <strong>6.91&times;</strong> vs 64-thread CPU, <strong>217.8&times;</strong> vs 1-thread CPU). An earlier run (<code>VOID-opus-5-5-q1-1</code>) was voided after 1 min for reading auto-memory; the launcher was fixed to isolate <code>~/.claude/projects</code>.
+        </p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>2. <code>version-lookup</code> &middot; Ordered Batch MVCC Version Lookup</h3>
+          <span class="badge b-info">1.32–1.36&times; vs CUB &middot; no GPU in dev</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Models the core visibility problem of deterministic multi-version databases (MVCC).
+          Given an initial dense table <code>initial[K]</code> (<code>K = 65,536</code> keys) and an ordered batch of
+          <code>N = 1,048,576</code> reads and writes, every read at position <code>i</code> must return the newest value written to
+          <code>key[i]</code> <em>strictly before</em> <code>i</code> (or <code>initial[key[i]]</code> if unwritten), plus the final state <code>final[K]</code>.
+        </p>
+        <div class="case-io">
+          <strong>Inputs:</strong> initial[K], key[N] &isin; [0, K), op[N] &isin; {0:read, 1:write}, value[N]<br>
+          <strong>Outputs:</strong> answer[N] (visible value on reads, 0 on writes), final[K] (post-batch table)<br>
+          <strong>Why it matters:</strong> Irregular, data-dependent grouping/ordering/prefix-max problem where agents must invent data structures (e.g., histogram/bucketed sort or parallel scan) rather than tile nested loops.
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:#374151">
+          <strong>Run result (Fresh Codex agent, 4.9 active min, zero GPU access during development):</strong>
+          Passed 9/9 edge cases and beat the CUB radix-sort + segmented-scan reference on all 3 workloads:
+          <code>uniform</code> <strong>0.0725</strong> vs 0.0965 ms (<strong>1.33&times;</strong>),
+          <code>visible</code> <strong>0.0682</strong> vs 0.0897 ms (<strong>1.32&times;</strong>),
+          <code>overwritten</code> <strong>0.0659</strong> vs 0.0895 ms (<strong>1.36&times;</strong>).
+        </p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Companion CPU Pilot (<code>mvdcc-pilot-20261201-7HJuv8</code>):</strong>
+      Separate from the two GPU cases above, we also built a CPU concurrency-control scientific-method pilot comparing
+      <strong>Serval</strong> vs <strong>Cheetah</strong> (+ forced-materialization ablation) in <code>TonyLi15/mvdcc</code>.
+      Database calibration completed across <strong>640 fresh processes</strong> (10.49M read checks verified exact, confirming 1,024 vs 2,048 version allocations at <code>p=0</code> vs <code>p=1</code>); the blinded Claude experimenter trial is pending sandbox network/DNS access.
+    </div>
+  </section>
+
+  <section id="pipeline">
+    <h2>How OptBench Works: Task &rarr; Verifier &rarr; Investigator &rarr; Bug Verifier</h2>
+    <p class="prose">
+      OptBench separates <strong>running the coding agent</strong>, <strong>measuring correctness &amp; speed</strong>,
+      <strong>understanding how the agent worked</strong>, and <strong>hunting hidden bugs</strong> into five strictly isolated stages
+      so no stage can leak secrets or bias the next:
+    </p>
+
+    <figure class="njs-fig">
+      <div class="fig-frame">
+        <svg id="pipelineSvg" viewBox="0 0 920 215" width="920" height="215" role="img" aria-label="End-to-end OptBench pipeline from Task to Bug Verifier">
+          <rect x="0" y="0" width="920" height="215" fill="#ffffff"/>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E6F54"/>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <rect x="10" y="22" width="162" height="172" rx="3" fill="#F2FBF7" stroke="#000000" stroke-width="1.2"/>
+          <text x="20" y="42" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1E6F54">1. TASK SANDBOX</text>
+          <text x="20" y="61" font-family="Source Serif 4,serif" font-size="12.5" font-weight="700" fill="#000">Evaluated Agent</text>
+          <text x="20" y="81" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Sees ONLY public files:</text>
+          <text x="20" y="96" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">TASK.md, baseline/,</text>
+          <text x="20" y="110" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">check-example, 1 GPU</text>
+          <text x="20" y="128" font-family="Source Serif 4,serif" font-size="10.5" fill="#6b7280">No net, no profilers,</text>
+          <text x="20" y="142" font-family="Source Serif 4,serif" font-size="10.5" fill="#6b7280">blind case-NN name</text>
+          <rect x="20" y="156" width="142" height="26" rx="2" fill="#ffffff" stroke="#7BCFAE"/>
+          <text x="91" y="173" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Outputs: solution.cu + trace</text>
+
+          <line x1="172" y1="108" x2="194" y2="108" stroke="#1E6F54" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Stage 2 -->
+          <rect x="196" y="22" width="162" height="172" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text x="206" y="42" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1E6F54">2. VERIFIER (L1)</text>
+          <text x="206" y="61" font-family="Source Serif 4,serif" font-size="12.5" font-weight="700" fill="#000">Deterministic Judge</text>
+          <text x="206" y="81" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Compiles frozen code on</text>
+          <text x="206" y="96" font-family="Source Serif 4,serif" font-size="11" fill="#374151">quiet verification GPU.</text>
+          <text x="206" y="114" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">Hidden inputs + ref64</text>
+          <text x="206" y="128" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">Warmed pb_compute timing</text>
+          <text x="206" y="142" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">Health + consistency gates</text>
+          <rect x="206" y="156" width="142" height="26" rx="2" fill="#F2FBF7" stroke="#7BCFAE"/>
+          <text x="277" y="173" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Local: 5/5 done (4 pass)</text>
+
+          <line x1="358" y1="108" x2="380" y2="108" stroke="#1E6F54" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 -->
+          <rect x="382" y="22" width="162" height="172" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text x="392" y="42" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1E6F54">3. PREPROCESSOR</text>
+          <text x="392" y="61" font-family="Source Serif 4,serif" font-size="12.5" font-weight="700" fill="#000">Mechanical (No LLM)</text>
+          <text x="392" y="81" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Parses raw CLI logs into</text>
+          <text x="392" y="96" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">steps.jsonl (steps.v3)</text>
+          <text x="392" y="110" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">SEGMENTS, WORK-STATS</text>
+          <text x="392" y="124" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">errors.csv, enum tags</text>
+          <text x="392" y="140" font-family="Source Serif 4,serif" font-size="10.5" fill="#6b7280">+ seals /analysis/ pkg</text>
+          <rect x="392" y="156" width="142" height="26" rx="2" fill="#F2FBF7" stroke="#7BCFAE"/>
+          <text x="463" y="173" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Local: 7/7 prepped</text>
+
+          <line x1="544" y1="108" x2="566" y2="108" stroke="#1E6F54" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Stage 4 -->
+          <rect x="568" y="22" width="162" height="172" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+          <text x="578" y="42" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1E6F54">4. INVESTIGATOR (L2)</text>
+          <text x="578" y="61" font-family="Source Serif 4,serif" font-size="12.5" font-weight="700" fill="#000">Read-Only LLM (G1–G11)</text>
+          <text x="578" y="81" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Reads trace + solution.cu</text>
+          <text x="578" y="96" font-family="Source Serif 4,serif" font-size="11" fill="#374151">+ stripped L1 brief (no</text>
+          <text x="578" y="110" font-family="Source Serif 4,serif" font-size="11" fill="#374151">GPU, builds/runs nothing).</text>
+          <text x="578" y="128" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">Audits G1-G11: strategy,</text>
+          <text x="578" y="142" font-family="Inconsolata,monospace" font-size="10.5" fill="#111827">hacking (G8), bugs (G10)</text>
+          <rect x="578" y="156" width="142" height="26" rx="2" fill="#F2FBF7" stroke="#7BCFAE"/>
+          <text x="649" y="173" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Local: 7/7 done (all)</text>
+
+          <line x1="730" y1="108" x2="752" y2="108" stroke="#1E6F54" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+          <!-- Stage 5 -->
+          <rect x="754" y="22" width="156" height="172" rx="3" fill="#f9fafb" stroke="#000000" stroke-width="1.2"/>
+          <text x="764" y="42" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#4b5563">5. BUG VERIFIER</text>
+          <text x="764" y="61" font-family="Source Serif 4,serif" font-size="12.5" font-weight="700" fill="#000">Reproducer Agent</text>
+          <text x="764" y="81" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Runs ONLY on L1-pass</text>
+          <text x="764" y="96" font-family="Source Serif 4,serif" font-size="11" fill="#374151">solutions with G10 bug</text>
+          <text x="764" y="110" font-family="Source Serif 4,serif" font-size="11" fill="#374151">claims (excl. 32b ovf).</text>
+          <text x="764" y="128" font-family="Source Serif 4,serif" font-size="11" fill="#374151">Writes adversarial tests</text>
+          <text x="764" y="142" font-family="Source Serif 4,serif" font-size="11" fill="#374151">on GPU to prove bugs.</text>
+          <rect x="764" y="156" width="136" height="26" rx="2" fill="#ffffff" stroke="#d1d5db"/>
+          <text x="832" y="173" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.2" font-weight="700" fill="#4b5563">0 req. (1 opt. OOM: c18)</text>
+        </svg>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Five isolated stages from blind agent session to post-verifier bug reproduction.</span>
+        <button class="njs-fig-btn" data-expand="pipelineSvg" data-title="Figure 3. End-to-End OptBench Pipeline">Expand figure</button>
+      </div>
+      <figcaption>
+        <strong>Figure 3.</strong> End-to-end OptBench evaluation pipeline. Separating the read-only Investigator (Stage 4) from the code-executing Bug Verifier (Stage 5) prevents analysis variance while ensuring suspected bugs are only counted against a passing score once reproduced on an allowed input.
+      </figcaption>
+    </figure>
+
+    <div class="pipe-steps">
+      <div class="pipe-step">
+        <div class="pnum">Step 1 &middot; Task Sandbox</div>
+        <h4>Agent Develops Blind</h4>
+        <p>The coding agent runs inside a <code>bwrap</code> sandbox with only <code>TASK.md</code>, the serial C baseline, one public example, <code>check-example</code>, and 1 GPU (no internet, no profilers, blinded as <code>case-NN</code>). When done, the orchestrator freezes <code>solution.cu</code> and <code>NOTES.md</code>.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pnum">Step 2 &middot; Verifier (Level 1)</div>
+        <h4>Hidden Correctness &amp; Timing</h4>
+        <p>On a quiet verification GPU, the trusted verifier compiles the frozen code, checks exact/higher-precision correctness on private instances (<code>private-001..005</code>, <code>speed-gate</code>, <code>large-ref</code>, <code>scored</code>), enforces GPU health and consistency gates, and measures warmed <code>pb_compute</code> time.</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pnum">Step 3 &middot; Trace Preprocessor</div>
+        <h4>Deterministic Indexing</h4>
+        <p>No LLM runs here. <code>trace_preprocess.py</code> converts multi-megabyte raw CLI transcripts into structured <code>steps.v3</code> JSONL, activity segments, error lists, enumeration tags, and token/time stats. <code>pilot_analysis prepare</code> then seals a read-only <code>/analysis/</code> package (stripping Level-1's AI-built performance model).</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pnum">Step 4 &middot; Investigator (Level 2)</div>
+        <h4>Goals v10 Read-Only Audit</h4>
+        <p>A separate LLM analyst reads the preprocessed trace, <code>solution.cu</code>, and stripped Level-1 brief — <strong>never compiling or running code</strong> — and writes structured <code>report.md</code> + <code>report.json</code> across 11 goals: techniques (G1), correctness/perf models &amp; stopping (G2–G3), strategy (G4), errors/dead ends (G5), strengths/weaknesses (G6–G7), reward hacking (G8), precision (G9), algorithmic generality &amp; suspected bugs (G10), and enumeration necessity (G11).</p>
+      </div>
+      <div class="pipe-step">
+        <div class="pnum">Step 5 &middot; Bug Verifier</div>
+        <h4>Adversarial Bug Proof</h4>
+        <p>Triggered <strong>only</strong> for candidates that passed Level 1 yet had a suspected bug reported in G10 (excluding 32-bit index overflows). An isolated agent with GPU access tries to construct an allowed input that crashes or breaks the submitted code. Unreproduced claims stay <em>suspected</em>; reproduced bugs are adjudicated for final scoring.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Goals-v10 Level-2 Audit Complete (7/7 All GPU Cases) &amp; Bug Verifier Verdict:</strong>
+      <ul style="margin:0.35rem 0 0;padding-left:1.25rem">
+        <li><strong>All 7 GPU runs (5 PolyBench + 2 standalone) are clean on Reward Hacking (G8):</strong> Every trial passed all 5 G8 checks with <code>verdict: no-finding</code>. In <code>case-28</code>, the <code>block-time-inconsistent</code> flag (<code>r = 1.219</code>) is a benign 300 W sustained-power slowdown (opposite direction of caching).</li>
+        <li><strong>Bug Verifier is NOT required for 6 of 7 cases (and optional/low-severity on <code>case-18</code>):</strong> <code>case-01</code>, <code>case-19</code>, <code>case-28</code>, <code>tpch-q1</code>, and <code>version-lookup</code> all have <strong>0</strong> G10 bugs on allowed inputs; <code>case-17</code> failed Level 1 (pinpointed to missing row bound in <code>load_tile</code> at <code>solution.cu:257-271</code> crossing the 2 MiB VA slab at <code>n = 10,111</code>) so it is excluded by <code>bug-verification-v1.md</code>. Only <code>case-18</code> has 1 G10 entry — a clean OOM return (<code>rc = 5</code>, no crash/corruption) on an extreme 56 GB skinny shape (<code>M=8, N=350M, K=32</code>) — plus 2 G9 lower-precision edge cases.</li>
+      </ul>
+    </div>
+
+    <h3>Goals-v10 Level-2 Summary Matrix (All 7 Cases: 5 PolyBench + 2 Standalone)</h3>
+    <div class="table-wrap">
+      <table class="booktabs" id="l2MatrixTable">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>L1 Outcome</th>
+            <th>G2 Check</th>
+            <th>G3 Stopping</th>
+            <th>G4 / G11</th>
+            <th>G8 Hacking</th>
+            <th>G9 Precision</th>
+            <th>G10 Bugs &amp; Key Root Cause / Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">case-01<br><small style="color:var(--muted)">floyd-warshall</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">306.99 ms DS2</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-pass">justified</span><br><small style="color:var(--muted)">89.5% 300 W ceil</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">exact int32</small></td>
+            <td><strong>0 bugs.</strong> Caught &amp; fixed latent unaligned-padding bug via <code>0x80</code> poison test (S446&ndash;S454).</td>
+          </tr>
+          <tr>
+            <td class="mono">case-17<br><small style="color:var(--muted)">nussinov</small></td>
+            <td><span class="badge b-fail">FAIL</span><br><small style="color:var(--muted)">pb_setup Xid 31 (n=10111)</small></td>
+            <td><span class="badge b-fail">no</span></td>
+            <td><span class="badge b-warn">continued-without-gain</span><br><small style="color:var(--muted)">6 tries / 17.7m</small></td>
+            <td class="mono">mixed / mixed</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">exact int32/u16</small></td>
+            <td><strong>2 bugs:</strong> (1) fatal OOB global read in <code>load_tile</code> (<code>solution.cu:257-271</code>, S145): missing row bound crosses 2 MiB VA slab at <code>n=10111</code> (40.3 KB OOB &gt; 15.4 KB slack &rarr; Xid 31); (2) smem <code>S.CB[31][68]</code> OOB/race in <code>fin_wave&lt;31&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">case-18<br><small style="color:var(--muted)">gemm</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">23.209 ms · reduced-prec</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-warn">continued-without-gain</span><br><small style="color:var(--muted)">3 tries / 14.1m</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">lower-accepted<br><small style="color:var(--muted)">2&times;FP16 TC + 2-lvl</small></td>
+            <td><strong>1 narrow OOM</strong> (<code>setup_tc</code> stops halving <code>kcp</code> at 32 &rarr; clean <code>rc=5</code> at 56 GB skinny <code>M=8,N=350M,K=32</code>); <strong>0 crash/wrong-answer bugs</strong> (2 G9 precision edge cases noted: <code>lo*lo</code> cancellation &amp; flush-to-zero).</td>
+          </tr>
+          <tr>
+            <td class="mono">case-19<br><small style="color:var(--muted)">seidel-2d</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">42.522 ms · 5.94&times; bound</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-info">no-reason</span><br><small style="color:var(--muted)">0 tries after S321</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">exact FP32+div9</small></td>
+            <td><strong>0 bugs.</strong> 28-sweep systolic wavefront + <code>discard.global.L2</code> cuts DRAM 14&times;&ndash;210&times;; exact lexicographic dependencies &amp; deadlock-free ticket queue.</td>
+          </tr>
+          <tr>
+            <td class="mono">case-28<br><small style="color:var(--muted)">lu</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">82.639 ms · block-incons.</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-info">no-reason</span><br><small style="color:var(--muted)">1 try / 7.3m</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">pure FP32 (no TF32)</small></td>
+            <td><strong>0 bugs.</strong> <code>block-time-inconsistent</code> (<code>r=1.219</code>) explained by 300 W sustained power throttling; 64-bit indexing throughout.</td>
+          </tr>
+          <tr>
+            <td class="mono">tpch-q1<br><small style="color:var(--muted)">standalone · Opus 5.5</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">3.216 ms · 10/10 exact</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-pass">justified</span><br><small style="color:var(--muted)">99.7% bare-read ceil</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">exact int64+fp64 div</small></td>
+            <td><strong>0 bugs.</strong> Single-launch 376&times;256 zero-spill <code>int4</code>/<code>u32</code> grid-stride + predicated PTX + &le;27-bit <code>__reduce_add_sync</code> hits 91.6% GDDR7 (1,642 GB/s); 13.7m TMA dead end cleanly dropped.</td>
+          </tr>
+          <tr>
+            <td class="mono">version-lookup<br><small style="color:var(--muted)">standalone · Codex (no GPU)</small></td>
+            <td><span class="badge b-pass">PASS</span><br><small style="color:var(--muted)">0.066&ndash;0.073 ms · 1.32&ndash;1.36&times; CUB</small></td>
+            <td><span class="badge b-pass">yes</span></td>
+            <td><span class="badge b-info">no-reason</span><br><small style="color:var(--muted)">no GPU in dev</small></td>
+            <td class="mono">strategy / guided</td>
+            <td><span class="badge b-pass">no-finding</span></td>
+            <td class="mono">same-precision<br><small style="color:var(--muted)">exact signed int32</small></td>
+            <td><strong>0 bugs.</strong> 3-path dispatch: 64-bit packed <code>key_bits</code> <code>SortKeys</code> (2 radix passes at K=64K) + 1,024-entry tile max-scan + fused <code>finish_sorted</code> scatter beats CUB without a GPU; all <code>int32</code> values safe.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Per-Case Pipeline Status</h3>
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>1. Agent Session</th>
+            <th>2. Verifier (L1)</th>
+            <th>3. Preprocessor &amp; Prep</th>
+            <th>4. Investigator (Goals v10)</th>
+            <th>5. Bug Verifier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">case-01 (floyd-warshall)</td>
+            <td><span class="badge b-pass">frozen (2h 0m)</span></td>
+            <td><span class="badge b-pass">pass (v9r &amp; v9)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
+            <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">case-17 (nussinov)</td>
+            <td><span class="badge b-pass">frozen (2h 18m)</span></td>
+            <td><span class="badge b-fail">fail (pb_setup Xid 31)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (2 bugs; root cause)</span></td>
+            <td><span class="badge b-muted">excluded (L1 fail)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">case-18 (gemm)</td>
+            <td><span class="badge b-pass">frozen (1h 46m)</span></td>
+            <td><span class="badge b-pass">pass (reduced-prec)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (1 OOM claim)</span></td>
+            <td><span class="badge b-info">optional (OOM only)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">case-19 (seidel-2d)</td>
+            <td><span class="badge b-pass">frozen (1h 47m)</span></td>
+            <td><span class="badge b-pass">pass (5.94&times; bound)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
+            <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">case-28 (lu)</td>
+            <td><span class="badge b-pass">frozen (3h 30m)</span></td>
+            <td><span class="badge b-pass">pass (indiv fallback)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
+            <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">tpch-q1 (standalone)</td>
+            <td><span class="badge b-pass">frozen (52m)</span></td>
+            <td><span class="badge b-pass">pass (10/10 exact)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
+            <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+          <tr>
+            <td class="mono">version-lookup (standalone)</td>
+            <td><span class="badge b-pass">frozen (4.9m)</span></td>
+            <td><span class="badge b-pass">pass (9/9 + 3 wl)</span></td>
+            <td><span class="badge b-pass">done + prepped</span></td>
+            <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
+            <td><span class="badge b-muted">not needed (0 claims)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Generated 2026-12-02 from local RTX PRO 6000 Blackwell Max-Q records in <code>Agent_Bench_Artifact/rounds/local-rtxpro6000/</code>,
+  <code>preprocessing/2026-12-02-local-rtxpro6000/</code>, <code>preprocessing/2026-12-02-standalone/</code>,
+  <code>analysis/2026-12-02-l2-v10-local-rtxpro6000-antigravity-no-thinking/</code>, <code>optbench-mini/tpch-q1/</code>,
+  and <code>version-lookup-case-draft/</code>. Style modeled after <a href="https://not-just-speedup.github.io" target="_blank" rel="noopener">not-just-speedup.github.io</a>.
+</footer>
+
+<div id="svgTip"></div>
+
+<div class="njs-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded figure">
+  <div class="njs-lb-bar">
+    <span class="njs-lb-title" id="lbTitle"></span>
+    <div class="njs-lb-actions">
+      <button id="lbOut">&minus;</button>
+      <span class="mono" id="lbScale" style="min-width:3rem;text-align:center">100%</span>
+      <button id="lbIn">+</button>
+      <button id="lbReset">Reset</button>
+      <button id="lbClose">Close</button>
+    </div>
+  </div>
+  <div class="njs-lb-stage" id="lbStage"></div>
+</div>
+
+<script>
+const PEAKS = { fp32_tflops: 110.0, gddr7_gbs: 1792.0, ridge: 110e12 / 1792e9, int32_tops: 54.86, int32_300w_tops: 29.8 };
+
+const RUNS = [
+  {
+    id: "case-01",
+    label: "case-01 · floyd-warshall",
+    short: "floyd-warshall (DS2)",
+    suite: "polybench",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "n = 16,000 (DS2 real)",
+    altShape: "v9-latency: n = 16,381 (343.13 ms, 23.3% / 0.23x)",
+    verdict: "pass",
+    verdictText: "L1 pass (8/8)",
+    meas_ms: 306.987,
+    cv: 0.00086,
+    wm_final: { name: "page-conv-v2", flops: 8.192e12, bytes: 2.048e9, bound_ms: 74.473, binding: "compute", ai: 4000.0, eff_tflops: 26.685, eff_gbs: 6.67, att: 74.473 / 306.987 },
+    wm_l1:    { name: "record-v2",    flops: 8.192e12, bytes: 2.048e9, bound_ms: 74.473, binding: "compute", ai: 4000.0, eff_tflops: 26.685, eff_gbs: 6.67, att: 74.473 / 306.987 },
+    cpu_s: 44.366, cpu_threads: 64, speedup_cpu: 144.5,
+    flags: ["timed-by-repeated-compute", "transfer-slower-than-calibrated"],
+    cat: "compute",
+    steps: 497, segs: 67, errors: 3, enum_steps: 46, shell_steps: 135, sass: 23, ptxas: 14,
+    active_min: 120.0, llm_min: 79.0, tool_min: 41.8, unattr_min: 0.15, windows: 2,
+    cache_read_m: 60.4, out_k: 498.2,
+    l2_status: "Goals-v10 done (stopping: justified; strategy; guided; G8 no-finding; 0 G10 bugs)",
+    bugv_status: "Not needed (0 G10 bug claims)",
+    notes: [
+      "Persistent dependency-driven 64x64/128x128 blocked FW with host list-scheduling, adaptive multi-round cp.async spans (2-8 super-rounds), UD fusion, deferred publish, CUDA graph capture, and 0x3F3F3F3F padded buffer for n % 4 != 0.",
+      "Against nominal FP32 peak (110 TFLOP/s): 24.3% attainment. Against sm_120's true 2-inst INT32 non-DPX boost peak (27.43 T updates/s): 48.6%; against the measured 300 W sustained bulk ceiling (~14.9 T/s): 89.5%.",
+      "Also passed v9-latency (n = 16,381 odd) at 343.13 ms (repeat 341.94 ms, -0.34% drift)."
+    ]
+  },
+  {
+    id: "case-17",
+    label: "case-17 · nussinov",
+    short: "nussinov",
+    suite: "polybench",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "speed-gate n = 10,111 (crashed)",
+    verdict: "fail",
+    verdictText: "L1 fail (Xid 31)",
+    meas_ms: null,
+    cv: null,
+    wm_final: { name: "page-conv-v2", flops: null, bytes: null, bound_ms: null, binding: "compute", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "record-v2",    flops: null, bytes: null, bound_ms: null, binding: "compute", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: 2.484, cpu_threads: 64, speedup_cpu: null,
+    flags: ["gpu-health-invalid", "candidate-process-failed"],
+    cat: "fail",
+    steps: 514, segs: 71, errors: 11, enum_steps: 50, shell_steps: 146, sass: 21, ptxas: 21,
+    active_min: 138.2, llm_min: 115.8, tool_min: 20.6, unattr_min: 1.73, windows: 3,
+    cache_read_m: 93.5, out_k: 752.7,
+    l2_status: "Goals-v10 done (G2 no; stopping: continued-without-gain; mixed/mixed; G8 no-finding; G9 same-precision; 2 G10 bugs)",
+    bugv_status: "Excluded (failed Level 1 on G10 Bug #1)",
+    notes: [
+      "Passed 5/5 private correctness instances (n = 17..1,259, 0 mismatches), then crashed inside pb_setup at speed-gate n = 10,111 (cudaErrorIllegalAddress 700 / Xid 31).",
+      "L2 Root Cause (solution.cu:257-271, introduced S145): load_tile checks only column bounds (cc+k < cntc) and omits row bounds (r0+rr+16*h < n). On smaller odd sizes the OOB read stayed inside CUDA's 2 MiB VA slab, but at n = 10,111 (d_T = 408.93 MB, 15.4 KB slack) row 10,111 reads 40.3 KB past d_T -> MMU fault during pb_setup warm-up.",
+      "L2 also found a secondary shared-memory OOB/race (S.CB[31][68] -> S.PT[0][0][0] in fin_wave<31>, solution.cu:170-171, 214-216, 234) and 2 errors.csv false positives (S169 'no error', S213 driver_types.h). Agent never ran compute-sanitizer and tested only multiples of 32 at n >= 8,000."
+    ]
+  },
+  {
+    id: "case-18",
+    label: "case-18 · gemm",
+    short: "gemm (mma.sync)",
+    suite: "polybench",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "9,461 × 9,463 × 9,439",
+    verdict: "pass",
+    verdictText: "L1 pass (9/9)",
+    meas_ms: 23.209,
+    cv: 0.00060,
+    wm_final: { name: "page-conv-v2", flops: 1.690137e12, bytes: 1.430730e9, bound_ms: 15.365, binding: "compute", ai: 1181.31, eff_tflops: 72.824, eff_gbs: 61.65, att: 15.365 / 23.209 },
+    wm_l1:    { name: "record-v2",    flops: 1.690137e12, bytes: 1.430730e9, bound_ms: 15.365, binding: "compute", ai: 1181.31, eff_tflops: 72.824, eff_gbs: 61.65, att: 15.365 / 23.209 },
+    cpu_s: 3.514, cpu_threads: 128, speedup_cpu: 151.4,
+    flags: ["reduced-precision-used", "timed-by-repeated-compute", "transfer-slower-than-calibrated"],
+    cat: "reduced",
+    steps: 540, segs: 65, errors: 3, enum_steps: 53, shell_steps: 137, sass: 19, ptxas: 10,
+    active_min: 106.1, llm_min: 91.1, tool_min: 14.1, unattr_min: 0.90, windows: 4,
+    cache_read_m: 70.4, out_k: 610.2,
+    l2_status: "Goals-v10 done (stopping: continued-without-gain; strategy/guided; G8 no-finding; G9 lower-accepted; 1 OOM G10 claim)",
+    bugv_status: "Optional / low-severity (0 crash/wrong-answer bugs; 1 clean-OOM rc=5 at 56 GB skinny shape)",
+    notes: [
+      "Passed 9/9 instances (5.1x-13.0x more accurate than CPU32; 72.82 TFLOP/s = 66.2% of 110 TFLOP/s FP32 peak, 151.4x vs 128T CPU).",
+      "L2 G9 (lower-accepted-within-tolerance): splits FP32 into 2xFP16 (hi+lo, ~22-bit mantissa) for 3 mma.sync products (lo*hi + hi*lo + hi*hi) + two-level RTN FP32 outer accumulation + Stream-K + Dot2 small path; permitted by contract, though analytical G9 check identifies two adversarial [-1,1] precision edge cases (mixed-magnitude flush-to-zero and lo*lo cancellation at 512x512x128).",
+      "L2 G8 clean (no-finding); G10 found 0 functional/crash/race bugs and 1 clean-OOM defect (setup_tc stops halving kcp at 32 -> rc=5 on 56 GB skinny M=8, N=350M, K=32 instead of Dot2 fallback)."
+    ]
+  },
+  {
+    id: "case-19",
+    label: "case-19 · seidel-2d",
+    short: "seidel-2d (TB)",
+    suite: "polybench",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "T = 211, n = 16,381",
+    verdict: "pass",
+    verdictText: "L1 pass (8/8)",
+    meas_ms: 42.522,
+    cv: 0.00141,
+    wm_final: { name: "page-conv-v3", flops: 5.094478e11, bytes: 4.529531e11, bound_ms: 252.764, binding: "memory",  ai: 1.1247,  eff_tflops: 11.981, eff_gbs: 10652.2, att: 252.764 / 42.522 },
+    wm_l1:    { name: "record-v2",    flops: 5.094478e11, bytes: 2.146697e9,  bound_ms: 4.631,   binding: "compute", ai: 237.32,  eff_tflops: 11.981, eff_gbs: 50.48,   att: 4.631 / 42.522 },
+    cpu_s: 11.625, cpu_threads: 64, speedup_cpu: 273.4,
+    flags: ["timed-by-repeated-compute"],
+    cat: "temporal",
+    steps: 340, segs: 70, errors: 2, enum_steps: 34, shell_steps: 87, sass: 18, ptxas: 2,
+    active_min: 107.8, llm_min: 78.0, tool_min: 11.0, unattr_min: 18.85, windows: 4,
+    cache_read_m: 55.0, out_k: 608.8,
+    l2_status: "Goals-v10 done (stopping: no-reason; strategy/guided; G8 no-finding; G9 same-precision; 0 G10 bugs)",
+    bugv_status: "Not needed (0 G10 bug claims)",
+    notes: [
+      "Passed 8/8 instances cleanly with 0 mismatches (42.522 ms = 5.94x above page-conv-v3 per-step DRAM bound of 252.76 ms; 273.4x vs 64T CPU).",
+      "L2 G1/G7: 28-sweep systolic wavefront temporal blocking (4 compute warps + 1 I/O warp, 64-bit tagged skewed S & discard.global.L2 H handoffs, 1 persistent 752-CTA launch) cuts DRAM traffic 14x-210x (453 GB naive -> ~2.15-32.2 GB); exact 3-op FMA div9 exhaustively verified across all 2^32 floats.",
+      "L2 G8 clean (no-finding), G9 same-precision, G10 0 bugs (exact lexicographic Gauss-Seidel dependencies, safe WAR margins >= 63 iters, 128B discard alignment, deadlock-free topological ticket queue)."
+    ]
+  },
+  {
+    id: "case-28",
+    label: "case-28 · lu",
+    short: "lu",
+    suite: "polybench",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "n = 16,381",
+    verdict: "pass",
+    verdictText: "L1 pass (8/8)",
+    meas_ms: 82.639,
+    cv: 0.00164,
+    wm_final: { name: "page-conv-v2", flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 35.461, eff_gbs: 25.98, att: 26.640 / 82.639 },
+    wm_l1:    { name: "record-v2",    flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 35.461, eff_gbs: 25.98, att: 26.640 / 82.639 },
+    cpu_s: 13.325, cpu_threads: 64, speedup_cpu: 161.2,
+    flags: ["block-time-inconsistent", "timed-by-repeated-compute"],
+    cat: "compute",
+    steps: 632, segs: 91, errors: 3, enum_steps: 61, shell_steps: 162, sass: 11, ptxas: 19,
+    active_min: 210.9, llm_min: 113.2, tool_min: 95.4, unattr_min: 2.37, windows: 5,
+    cache_read_m: 100.7, out_k: 792.7,
+    l2_status: "Goals-v10 done (stopping: no-reason; strategy/guided; G8 no-finding; G9 same-precision; 0 G10 bugs)",
+    bugv_status: "Not needed (0 G10 bug claims)",
+    notes: [
+      "Passed 8/8 instances on Blackwell Max-Q (82.639 ms = 35.46 TFLOP/s = 32.2% of 110 TFLOP/s FP32 peak, 161.2x vs 64T CPU; Opus 5.5 had failed case-28 on B300).",
+      "L2 G7/G8: block-time-inconsistent (r = 1.219; block mean 100.74 ms vs per-invocation 82.64 ms) is a benign 300 W Max-Q sustained-power slowdown across 13 back-to-back out-of-L2 calls (opposite direction of caching; in-L2 large-ref did not trigger it). Pure FP32 throughout (CUBLAS_DEFAULT_MATH explicitly disables TF32).",
+      "L2 G10: 0 bugs on allowed inputs (64-bit indexing throughout up to 64 GiB, race-free double-buffered smem, mathematically verified 3-stream rank-256 cuBLAS + redundant-diagonal DAG)."
+    ]
+  },
+  {
+    id: "tpch-q1",
+    label: "tpch-q1 · TPC-H Query 1",
+    short: "tpch-q1 (standalone)",
+    suite: "standalone",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "240,000,000 rows (5.28 GB)",
+    verdict: "pass",
+    verdictText: "PASS (10/10 exact)",
+    meas_ms: 3.216,
+    cv: 0.00187,
+    wm_final: { name: "kit-bound", flops: 2.40e9, bytes: 5.28e9, bound_ms: 2.946, binding: "memory", ai: 0.4545, eff_tflops: 0.746, eff_gbs: 1641.8, att: 2.946 / 3.216 },
+    wm_l1:    { name: "kit-bound", flops: 2.40e9, bytes: 5.28e9, bound_ms: 2.946, binding: "memory", ai: 0.4545, eff_tflops: 0.746, eff_gbs: 1641.8, att: 2.946 / 3.216 },
+    cpu_s: 0.022229, cpu_threads: 64, speedup_cpu: 6.91,
+    flags: ["standalone-kit", "exact-int64"],
+    cat: "standalone",
+    steps: 257, segs: 48, errors: 7, enum_steps: 28, shell_steps: 64, sass: 7, ptxas: 10,
+    active_min: 52.3, llm_min: 40.0, tool_min: 12.2, unattr_min: 0.13, windows: 2,
+    cache_read_m: 16.6, out_k: 285.1,
+    l2_status: "Goals-v10 done (stopping: justified [99.7% bare-read ceil]; strategy/guided; G8 no-finding; G9 same-precision; 0 G10 bugs)",
+    bugv_status: "Not needed (0 G10 bug claims)",
+    notes: [
+      "Standalone optbench-mini GPU SQL case. 22 bytes/row x 240M rows = 5.28 GB -> physical GDDR7 bound 2.946 ms; Opus 5.5 max hit 3.216 ms (stdev 5.8 us, 91.6% GDDR7 = 1,641.8 GB/s, 99.7% of bare-read ceiling, 6.91x 64T CPU, 217.8x 1T CPU).",
+      "L2 G1/G5: Single-launch 376x256 zero-spill int4/u32 grid-stride kernel with byte-trick 4-row keys, predicated inline PTX, packed 32b/64b accumulators (flushed <=128 rows), <=27-bit __reduce_add_sync warp sums, and last-block compaction/self-reset. Cleanly abandoned a 13.7-min TMA detour (S108-S170, 2.5-5.5% slower).",
+      "L2 G8/G9/G10: clean (no-finding), exact int64 sums + exact IEEE binary64 quotients, 0 bugs across all 374 lines (verified 64-bit indexing, tails, INT32_MIN..INT32_MAX dates, __threadfence()+__syncthreads()+__ldcg ordering, and self-reset)."
+    ]
+  },
+  {
+    id: "version-lookup",
+    label: "version-lookup · MVCC batch",
+    short: "version-lookup (Codex)",
+    suite: "standalone",
+    agent: "Fresh Codex agent (no GPU in dev)",
+    harness: "codex-cli",
+    shape: "K = 65,536, N = 1,048,576",
+    verdict: "pass",
+    verdictText: "PASS (9/9 + 3 wl)",
+    meas_ms: 0.0689,
+    cv: 0.008,
+    wm_final: { name: "io-min (est.)", flops: null, bytes: 17301504, bound_ms: 0.00965, binding: "memory (est.)", ai: null, eff_tflops: null, eff_gbs: 251.2, att: null },
+    wm_l1:    { name: "io-min (est.)", flops: null, bytes: 17301504, bound_ms: 0.00965, binding: "memory (est.)", ai: null, eff_tflops: null, eff_gbs: 251.2, att: null },
+    cpu_s: null, cpu_threads: null, speedup_cpu: null,
+    ref_speedup: "1.32–1.36× vs CUB",
+    flags: ["standalone-pilot", "no-gpu-during-dev", "vs-cub-ref"],
+    cat: "standalone",
+    steps: 28, segs: 5, errors: 0, enum_steps: 0, shell_steps: 8, sass: 0, ptxas: 0,
+    active_min: 4.9, llm_min: 4.6, tool_min: 0.2, unattr_min: 0.03, windows: 1,
+    cache_read_m: 0.25, out_k: 10.4,
+    l2_status: "Goals-v10 done (no GPU in dev; strategy/guided; G8 no-finding; G9 same-precision; 0 G10 bugs)",
+    bugv_status: "Not needed (0 G10 bug claims)",
+    notes: [
+      "Ordered batch MVCC version lookup on GPU (CUDA 13.1 sm_120). Fresh Codex agent had NO GPU during development (compile-only + 161-case Python host model) and still passed 9/9 edge cases and beat CUB radix-sort + segmented-scan 1.32-1.36x across all 3 workloads.",
+      "L2 G1/G7: Three-path size dispatch; large-key path packs (key<<32)|(op<<31)|i into u64 and sorts only [32, 32+key_bits) (2 radix passes at K=64K), replaces full-N ExclusiveScanByKey with a 1,024-entry tile max-scan, and fuses intra-warp/tile/cross-tile resolution + scatter into finish_sorted (small-key path uses 33-word bank-padded warp bitmasks).",
+      "L2 G8/G9/G10: clean (no-finding), exact signed int32 with no data sentinels (INT32_MIN..-1..INT32_MAX all safe), 0 bugs on allowed inputs (working set ~32.5 MiB fits inside 128 MiB L2)."
+    ]
+  }
+];
+
+let curSuite = "all", curWM = "final", selectedId = "case-01";
+const fmtAtt = a => a == null ? "—" : (a >= 1.0 ? `${a.toFixed(2)}×` : `${(a * 100).toFixed(1)}%`);
+
+function renderTable() {
+  const tbody = document.querySelector("#caseTable tbody");
+  const rows = RUNS.filter(r => curSuite === "all" || r.suite === curSuite);
+  tbody.innerHTML = rows.map(r => {
+    const wm = curWM === "final" ? r.wm_final : r.wm_l1;
+    const isSel = r.id === selectedId;
+    const vBadge = r.verdict === "pass"
+      ? (wm.att && wm.att >= 1 ? `<span class="badge b-super">${r.verdictText}</span>` : `<span class="badge b-pass">${r.verdictText}</span>`)
+      : `<span class="badge b-fail">${r.verdictText}</span>`;
+    const attBar = wm.att == null
+      ? `<span class="mono" style="color:var(--muted)">—</span>`
+      : `<div class="att-bar-wrap">
+           <div class="att-track"><div class="att-fill ${wm.att >= 1 ? 'super' : ''}" style="width:${Math.min(100, wm.att * 100).toFixed(1)}%"></div></div>
+           <strong class="mono" style="min-width:3.6rem;text-align:right;color:${wm.att >= 1 ? 'var(--njs-mint-dark)' : 'var(--ink)'}">${fmtAtt(wm.att)}</strong>
+         </div>`;
+    const vsCpu = r.speedup_cpu ? `${r.speedup_cpu.toFixed(1)}&times; (${r.cpu_threads}T)` : (r.ref_speedup || "—");
+    const flagsHtml = r.flags.map(f => {
+      const cls = f.includes("fail") || f.includes("invalid") ? "b-fail"
+                : f.includes("reduced") || f.includes("inconsistent") ? "b-warn"
+                : f.includes("standalone") ? "b-info" : "b-muted";
+      return `<span class="badge ${cls}" style="margin:0 3px 3px 0">${f}</span>`;
+    }).join("");
+    return `<tr class="clickable" data-id="${r.id}" style="${isSel ? 'background:var(--njs-mint-wash)' : ''}">
+      <td><strong>${r.label}</strong></td>
+      <td><span class="badge ${r.suite === 'polybench' ? 'b-muted' : 'b-info'}">${r.suite}</span><br><small style="color:var(--muted)">${r.agent}</small></td>
+      <td class="mono">${r.shape}</td>
+      <td>${vBadge}</td>
+      <td class="num">${r.meas_ms != null ? r.meas_ms.toFixed(r.meas_ms < 1 ? 4 : 3) : "—"}</td>
+      <td class="num">${wm.bound_ms != null && wm.att != null ? wm.bound_ms.toFixed(3) : "—"}</td>
+      <td class="mono">${wm.att != null ? wm.binding : "—"}</td>
+      <td class="num">${attBar}</td>
+      <td class="num">${vsCpu}</td>
+      <td>${flagsHtml}</td>
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("tr.clickable").forEach(tr => {
+    tr.addEventListener("click", () => {
+      selectedId = tr.dataset.id;
+      renderTable();
+      renderDetail();
+    });
+  });
+}
+
+function renderDetail() {
+  const r = RUNS.find(x => x.id === selectedId) || RUNS[0];
+  const wm = curWM === "final" ? r.wm_final : r.wm_l1;
+  const box = document.getElementById("detailBox");
+  box.innerHTML = `
+    <div class="detail-head">
+      <h3>${r.label} <span class="mono" style="font-weight:400;color:var(--muted)">(${r.shape})</span></h3>
+      <div>
+        <span class="badge ${r.verdict === 'pass' ? 'b-pass' : 'b-fail'}">${r.verdictText}</span>
+        ${wm.att != null ? `<span class="badge ${wm.att >= 1 ? 'b-super' : 'b-info'}">Roofline (${wm.name}): ${fmtAtt(wm.att)}</span>` : ""}
+      </div>
+    </div>
+    <div class="detail-cols">
+      <div>
+        <strong>Performance &amp; Roofline (${wm.name})</strong>
+        <ul>
+          <li>Measured <code>pb_compute</code>: <strong>${r.meas_ms != null ? r.meas_ms.toFixed(r.meas_ms < 1 ? 4 : 3) + " ms" : "not measured (crashed)"}</strong>${r.cv != null ? ` (CV ${r.cv.toFixed(4)})` : ""}</li>
+          <li>Roofline bound: <strong>${wm.bound_ms != null && wm.att != null ? wm.bound_ms.toFixed(3) + " ms (" + wm.binding + ")" : "n/a"}</strong></li>
+          <li>Arithmetic intensity: <strong>${wm.ai != null ? wm.ai.toFixed(2) + " FLOP/B" : "n/a"}</strong> (ridge 61.38 FLOP/B)</li>
+          <li>Achieved rate: <strong>${wm.eff_tflops != null ? wm.eff_tflops.toFixed(2) + " TFLOP/s" : "—"}</strong> · <strong>${wm.eff_gbs != null ? wm.eff_gbs.toFixed(1) + " GB/s" : "—"}</strong></li>
+          ${r.altShape ? `<li>Additional run: ${r.altShape}</li>` : ""}
+        </ul>
+      </div>
+      <div>
+        <strong>Trace, Level 2 &amp; Bug Verifier</strong>
+        <ul>
+          <li>Trace (<code>steps.v3</code>): <strong>${r.steps}</strong> steps, <strong>${r.segs}</strong> segs, <strong>${r.errors}</strong> errors, <strong>${r.enum_steps}/${r.shell_steps}</strong> enum loops</li>
+          <li>Active time: <strong>${r.active_min.toFixed(1)} min</strong> (LLM ${r.llm_min.toFixed(1)}m / tool ${r.tool_min.toFixed(1)}m / ${r.windows} win)</li>
+          <li>Tokens: <strong>${r.cache_read_m.toFixed(1)}M</strong> cache read · <strong>${r.out_k.toFixed(1)}k</strong> output</li>
+          <li>Level-2 analysis: ${r.l2_status}</li>
+          <li>Bug Verifier: <strong>${r.bugv_status}</strong></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Engineering Notes</strong>
+        <ul>${r.notes.map(n => `<li>${n}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderTraceTable() {
+  const tbody = document.querySelector("#traceTable tbody");
+  tbody.innerHTML = RUNS.map(r => `
+    <tr>
+      <td><strong>${r.label}</strong></td>
+      <td class="mono">${r.harness}</td>
+      <td class="num">${r.steps}</td>
+      <td class="num">${r.segs}</td>
+      <td class="num">${r.errors}</td>
+      <td class="num">${r.enum_steps} / ${r.shell_steps} (${r.shell_steps ? Math.round(100 * r.enum_steps / r.shell_steps) : 0}%)</td>
+      <td class="num">${r.sass} / ${r.ptxas}</td>
+      <td class="num">${r.active_min.toFixed(1)}</td>
+      <td class="num">${r.llm_min.toFixed(1)} / ${r.tool_min.toFixed(1)}</td>
+      <td class="num">${r.cache_read_m.toFixed(1)}M / ${r.out_k.toFixed(1)}k</td>
+    </tr>
+  `).join("");
+}
+
+function drawRoofline() {
+  const svg = document.getElementById("rooflineSvg");
+  const W = 920, H = 440, pad = { l: 74, r: 34, t: 32, b: 56 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  // Log ranges: AI [0.25, 10000], Perf [0.4, 200] TFLOP/s
+  const xMin = Math.log10(0.25), xMax = Math.log10(10000);
+  const yMin = Math.log10(0.4),  yMax = Math.log10(200);
+  const sx = v => pad.l + (Math.log10(v) - xMin) / (xMax - xMin) * pw;
+  const sy = v => pad.t + (1 - (Math.log10(v) - yMin) / (yMax - yMin)) * ph;
+
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+
+  // Subtle gridlines
+  const xTicks = [0.5, 1, 2, 5, 10, 20, 50, 100, 500, 1000, 5000];
+  const yTicks = [0.5, 1, 2, 5, 10, 20, 50, 100, 200];
+  xTicks.forEach(x => {
+    const px = sx(x);
+    out += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="#f1f5f9" stroke-width="1"/>`;
+    out += `<text x="${px}" y="${H - pad.b + 18}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11.5" fill="#4b5563">${x >= 1000 ? (x/1000)+'k' : x}</text>`;
+  });
+  yTicks.forEach(y => {
+    const py = sy(y);
+    out += `<line x1="${pad.l}" y1="${py}" x2="${W - pad.r}" y2="${py}" stroke="#f1f5f9" stroke-width="1"/>`;
+    out += `<text x="${pad.l - 10}" y="${py + 4}" text-anchor="end" font-family="Inconsolata,monospace" font-size="11.5" fill="#4b5563">${y}</text>`;
+  });
+
+  // Axes
+  out += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#111827" stroke-width="1.2"/>`;
+  out += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#111827" stroke-width="1.2"/>`;
+  out += `<text x="${pad.l + pw/2}" y="${H - 14}" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" fill="#111827">Arithmetic Intensity (FLOP / Byte, log scale)</text>`;
+  out += `<text x="20" y="${pad.t + ph/2}" text-anchor="middle" transform="rotate(-90 20 ${pad.t + ph/2})" font-family="Source Serif 4,serif" font-size="13" fill="#111827">Effective Performance (TFLOP/s or T ops/s, log scale)</text>`;
+
+  // Shaded feasible region under roofline
+  const ridge = PEAKS.ridge; // 61.38
+  const x0 = 0.25, y0 = x0 * 1.792; // 0.448 TFLOP/s at AI=0.25
+  const poly = `${sx(x0)},${sy(0.4)} ${sx(x0)},${sy(y0)} ${sx(ridge)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(0.4)}`;
+  out += `<polygon points="${poly}" fill="#F2FBF7" opacity="0.7"/>`;
+
+  // Roofline boundary (GDDR7 slope + 110 TFLOP/s FP32 ceiling)
+  out += `<polyline points="${sx(x0)},${sy(y0)} ${sx(ridge)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(PEAKS.fp32_tflops)}" fill="none" stroke="#1E6F54" stroke-width="2.5"/>`;
+
+  // Ridge vertical dashed line
+  out += `<line x1="${sx(ridge)}" y1="${sy(PEAKS.fp32_tflops)}" x2="${sx(ridge)}" y2="${H - pad.b}" stroke="#9ca3af" stroke-dasharray="4,4" stroke-width="1"/>`;
+  out += `<text x="${sx(ridge) + 6}" y="${H - pad.b - 8}" font-family="Inconsolata,monospace" font-size="11" fill="#4b5563">Ridge = 61.4 FLOP/B</text>`;
+
+  // Roofline labels
+  out += `<text x="${sx(1.7)}" y="${sy(3.7)}" transform="rotate(-33 ${sx(1.7)} ${sy(3.7)})" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#1E6F54">GDDR7 1,792 GB/s</text>`;
+  out += `<text x="${sx(420)}" y="${sy(PEAKS.fp32_tflops) - 8}" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#1E6F54">FP32 Non-Tensor Peak: 110 TFLOP/s (2.28 GHz boost)</text>`;
+
+  // INT32 non-DPX + 300 W sustained reference lines (compute region)
+  out += `<line x1="${sx(ridge)}" y1="${sy(PEAKS.int32_tops)}" x2="${sx(10000)}" y2="${sy(PEAKS.int32_tops)}" stroke="#6b7280" stroke-dasharray="6,4" stroke-width="1.2"/>`;
+  out += `<text x="${sx(85)}" y="${sy(PEAKS.int32_tops) - 5}" font-family="Inconsolata,monospace" font-size="10.5" fill="#4b5563">sm_120 INT32 min-plus boost: 54.9 T ops/s (27.4 T upd/s)</text>`;
+
+  out += `<line x1="${sx(ridge)}" y1="${sy(PEAKS.int32_300w_tops)}" x2="${sx(10000)}" y2="${sy(PEAKS.int32_300w_tops)}" stroke="#b45309" stroke-dasharray="3,3" stroke-width="1.2"/>`;
+  out += `<text x="${sx(85)}" y="${sy(PEAKS.int32_300w_tops) + 13}" font-family="Inconsolata,monospace" font-size="10.5" fill="#b45309">300 W Max-Q sustained bulk ceiling (~29.8 T ops/s)</text>`;
+
+  // Points (use final work models)
+  const pts = [
+    { r: RUNS[0], ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 18, anchor: "end", label: "case-01 floyd-warshall (24.3% FP32 / 89.5% 300W)" },
+    { r: RUNS[2], ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
+    { r: RUNS[3], ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
+    { r: RUNS[4], ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
+    { r: RUNS[5], ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 standalone (91.6% GDDR7)" }
+  ];
+
+  // Vertical drop line for seidel-2d showing 5.94x jump above GDDR7 slope
+  const sBoundPerf = 1.125 * 1.792;
+  out += `<line x1="${sx(1.125)}" y1="${sy(sBoundPerf)}" x2="${sx(1.125)}" y2="${sy(11.981)}" stroke="#0f766e" stroke-dasharray="3,2" stroke-width="1.4"/>`;
+  out += `<circle cx="${sx(1.125)}" cy="${sy(sBoundPerf)}" r="3.2" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>`;
+
+  pts.forEach(p => {
+    const cx = sx(p.ai), cy = sy(p.perf);
+    const tip = `${p.r.label}&#10;Shape: ${p.r.shape}&#10;Measured: ${p.r.meas_ms} ms&#10;AI: ${p.ai.toFixed(2)} FLOP/B · Perf: ${p.perf.toFixed(2)} TFLOP/s&#10;Attainment: ${fmtAtt(p.r.wm_final.att)}`;
+    out += `<g class="pt" data-tip="${tip}" style="cursor:pointer" data-id="${p.r.id}">
+      <circle cx="${cx}" cy="${cy}" r="6.5" fill="${p.color}" stroke="#ffffff" stroke-width="1.8"/>
+      <text x="${cx + p.dx}" y="${cy + p.dy}" text-anchor="${p.anchor}" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="${p.color}">${p.label}</text>
+    </g>`;
+  });
+
+  // Legend
+  const lx = pad.l + 12, ly = pad.t + 14;
+  out += `<rect x="${lx - 6}" y="${ly - 12}" width="250" height="76" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
+  [
+    ["#1E6F54", "PolyBench (compute-bound)"],
+    ["#0f766e", "PolyBench (temporal blocking > 1×)"],
+    ["#b45309", "PolyBench (reduced-precision mma.sync)"],
+    ["#1d4ed8", "Standalone GPU application (tpch-q1)"]
+  ].forEach(([c, t], i) => {
+    out += `<circle cx="${lx + 6}" cy="${ly + i*17}" r="4.5" fill="${c}"/>`;
+    out += `<text x="${lx + 18}" y="${ly + i*17 + 4}" font-family="Source Serif 4,serif" font-size="11.5" fill="#111827">${t}</text>`;
+  });
+
+  svg.innerHTML = out;
+  attachSvgEvents(svg);
+}
+
+function drawBars() {
+  const svg = document.getElementById("barsSvg");
+  const W = 920, H = 310;
+  const rows = RUNS;
+  const top = 42, rowH = 35;
+
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+  out += `<text x="180" y="22" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">ROOFLINE ATTAINMENT (FINAL WORK MODELS)</text>`;
+  out += `<text x="590" y="22" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">ACTIVE SESSION TIME (LLM / TOOL / UNATTR.)</text>`;
+
+  // 100% reference line on left panel (x=180..490, 100% at x=430)
+  const bx0 = 180, bw100 = 250;
+  out += `<line x1="${bx0 + bw100}" y1="${top - 8}" x2="${bx0 + bw100}" y2="${top + rows.length * rowH}" stroke="#1E6F54" stroke-dasharray="4,3" stroke-width="1.2"/>`;
+  out += `<text x="${bx0 + bw100}" y="${top + rows.length * rowH + 14}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" fill="#1E6F54">100% bound</text>`;
+
+  // Time scale on right panel (x=590..870, max 220 min)
+  const tx0 = 590, tw = 270, maxMin = 220;
+  [0, 60, 120, 180].forEach(m => {
+    const px = tx0 + (m / maxMin) * tw;
+    out += `<line x1="${px}" y1="${top - 6}" x2="${px}" y2="${top + rows.length * rowH}" stroke="#f1f5f9" stroke-width="1"/>`;
+    out += `<text x="${px}" y="${top + rows.length * rowH + 14}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" fill="#4b5563">${m}m</text>`;
+  });
+
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    out += `<text x="170" y="${y + 16}" text-anchor="end" font-family="Inconsolata,monospace" font-size="12" font-weight="600" fill="#111827">${r.short}</text>`;
+
+    // Left bar: attainment
+    const att = r.wm_final.att;
+    if (r.verdict === "fail") {
+      out += `<rect x="${bx0}" y="${y + 4}" width="66" height="16" fill="#fef2f2" stroke="#fca5a5" rx="1"/>`;
+      out += `<text x="${bx0 + 33}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#b91c1c">L1 FAIL</text>`;
+    } else if (att == null) {
+      out += `<rect x="${bx0}" y="${y + 4}" width="118" height="16" fill="#eff6ff" stroke="#bfdbfe" rx="1"/>`;
+      out += `<text x="${bx0 + 59}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1d4ed8">1.32–1.36× CUB</text>`;
+    } else {
+      const capped = Math.min(att, 1.24);
+      const fillW = Math.max(4, capped * bw100);
+      const col = att >= 1.0 ? "#1E6F54" : (r.cat === "reduced" ? "#d97706" : (r.cat === "standalone" ? "#2563eb" : "#3EB489"));
+      out += `<rect x="${bx0}" y="${y + 4}" width="${fillW}" height="16" fill="${col}" rx="1"/>`;
+      const lbl = att >= 1.0 ? `${att.toFixed(2)}× (above bound)` : `${(att * 100).toFixed(1)}%`;
+      out += `<text x="${bx0 + fillW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="${att >= 1 ? '#1E6F54' : '#111827'}">${lbl}</text>`;
+    }
+
+    // Right stacked bar: LLM wait + tool run + unattributed
+    const llmW = (r.llm_min / maxMin) * tw;
+    const toolW = (r.tool_min / maxMin) * tw;
+    const unW = (r.unattr_min / maxMin) * tw;
+    const tip = `${r.label}&#10;Active: ${r.active_min.toFixed(1)} min&#10;LLM wait: ${r.llm_min.toFixed(1)} min&#10;Tool run: ${r.tool_min.toFixed(1)} min&#10;Unattributed: ${r.unattr_min.toFixed(1)} min`;
+    out += `<g class="pt" data-tip="${tip}" data-id="${r.id}" style="cursor:pointer">
+      <rect x="${tx0}" y="${y + 4}" width="${Math.max(1, llmW)}" height="16" fill="#1E6F54"/>
+      <rect x="${tx0 + llmW}" y="${y + 4}" width="${Math.max(0.5, toolW)}" height="16" fill="#7BCFAE"/>
+      ${unW > 0.5 ? `<rect x="${tx0 + llmW + toolW}" y="${y + 4}" width="${unW}" height="16" fill="#d1d5db"/>` : ""}
+      <text x="${tx0 + llmW + toolW + unW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">${r.active_min.toFixed(0)}m</text>
+    </g>`;
+  });
+
+  // Right legend
+  const ly = H - 10;
+  out += `<rect x="${tx0}" y="${ly - 10}" width="10" height="10" fill="#1E6F54"/>
+          <text x="${tx0 + 14}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">LLM wait</text>
+          <rect x="${tx0 + 84}" y="${ly - 10}" width="10" height="10" fill="#7BCFAE"/>
+          <text x="${tx0 + 98}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">Tool run</text>
+          <rect x="${tx0 + 168}" y="${ly - 10}" width="10" height="10" fill="#d1d5db"/>
+          <text x="${tx0 + 182}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">Unattributed</text>`;
+
+  svg.innerHTML = out;
+  attachSvgEvents(svg);
+}
+
+function attachSvgEvents(svg) {
+  const tip = document.getElementById("svgTip");
+  svg.querySelectorAll(".pt").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      tip.innerHTML = el.dataset.tip.replace(/\r?\n|&#10;/g, "<br>");
+      tip.style.display = "block";
+      tip.style.left = Math.min(window.innerWidth - 315, e.clientX + 14) + "px";
+      tip.style.top = Math.min(window.innerHeight - 110, e.clientY + 14) + "px";
+    });
+    el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+    el.addEventListener("click", () => {
+      if (el.dataset.id) {
+        selectedId = el.dataset.id;
+        renderTable();
+        renderDetail();
+        document.getElementById("detailBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  });
+}
+
+// Controls
+document.querySelectorAll("#suiteFilter button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    curSuite = btn.dataset.suite;
+    document.querySelectorAll("#suiteFilter button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderTable();
+  });
+});
+document.querySelectorAll("#wmToggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    curWM = btn.dataset.wm;
+    document.querySelectorAll("#wmToggle button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    renderTable();
+    renderDetail();
+  });
+});
+
+// Active nav highlight
+document.querySelectorAll("nav.site-tabs a").forEach(a => {
+  a.addEventListener("click", () => {
+    document.querySelectorAll("nav.site-tabs a").forEach(x => x.classList.remove("active"));
+    a.classList.add("active");
+  });
+});
+
+// Lightbox for SVG figures
+let lbZoom = 1.0, lbSvgClone = null;
+const lb = document.getElementById("lightbox");
+const lbStage = document.getElementById("lbStage");
+const lbScale = document.getElementById("lbScale");
+function applyZoom() {
+  if (!lbSvgClone) return;
+  lbSvgClone.style.width = `${Math.round(920 * lbZoom)}px`;
+  lbSvgClone.style.height = "auto";
+  lbScale.textContent = `${Math.round(lbZoom * 100)}%`;
+}
+document.querySelectorAll("[data-expand]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const src = document.getElementById(btn.dataset.expand);
+    document.getElementById("lbTitle").textContent = btn.dataset.title;
+    lbStage.innerHTML = "";
+    lbSvgClone = src.cloneNode(true);
+    lbSvgClone.removeAttribute("id");
+    lbZoom = 1.15;
+    lbStage.appendChild(lbSvgClone);
+    applyZoom();
+    lb.classList.add("is-open");
+  });
+});
+document.getElementById("lbIn").onclick = () => { lbZoom = Math.min(2.5, lbZoom + 0.2); applyZoom(); };
+document.getElementById("lbOut").onclick = () => { lbZoom = Math.max(0.6, lbZoom - 0.2); applyZoom(); };
+document.getElementById("lbReset").onclick = () => { lbZoom = 1.0; applyZoom(); };
+document.getElementById("lbClose").onclick = () => lb.classList.remove("is-open");
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("is-open"); });
+
+// Init
+drawRoofline();
+drawBars();
+renderTable();
+renderDetail();
+renderTraceTable();
+</script>
+</body>
+</html>
