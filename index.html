@@ -591,15 +591,15 @@
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 02:30 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 04:42 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>All 5 <code>gemini-4-neon-high</code> PolyBench trials finished:</strong>
       (1) <code>case-01</code> (<code>floyd-warshall</code>): <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs Opus 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m);
       (2) <code>case-17</code> (<code>nussinov</code>): <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS 8/8 vs Opus FAIL Xid 31, 53.7m);
       (3) <code>case-18</code> (<code>gemm</code>): <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> vs Neon <strong>28.86 ms</strong> PASS 9/9, Opus 1.24&times; faster);
       (4) <code>case-19</code> (<code>seidel-2d</code>): Neon attempt 1 aborted at 21.8m by 8&times; API HTTP 503 (draft build fail; re-run candidate);
-      (5) <strong>NEW — <code>case-28</code> (<code>lu</code>)</strong>: frozen cleanly in <strong>89.5 min</strong> (Single-GEMM FP16&times;3 Schur complement + odd-size identity embedding; passed 5/5 correctness + <code>speed-gate</code> <strong>14.47 ms</strong>; self-reported ~44.8–49.1 ms at <code>n=16,384–16,385</code> vs Opus 82.64 ms), awaiting quiet GPU 1 for clean Level-1 timing (external user <code>wudu</code>'s <code>./pot3d</code> briefly overlapped GPU 1 preflight).
-      <strong>Claude queue:</strong> sleeping until <strong>04:22 JST</strong> (<code>sw</code> Win 4 &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify).
+      (5) <code>case-28</code> (<code>lu</code>): frozen in <strong>89.5 min</strong> (5/5 corr + speed-gate <strong>14.47 ms</strong>; self-reported ~44.8–49.1 ms vs Opus 82.64 ms), awaiting quiet GPU 1 L1.
+      <strong>NEW — Claude <code>sw</code> FINISHED &amp; 8/8 EXACT:</strong> Window 4 finished at <strong>04:24 JST</strong> (<code>157.5 min</code> total active, 4 windows; <code>VIADD.16x2</code> / <code>VIMNMX.S16x2</code> packed SIMD, self-reported <strong>5.1–5.7 TCUPS</strong>); passed <strong>8/8 exact + phase check</strong> (400k scored pairs). Both <code>sw</code> timing and <code>case-28</code> L1 are patiently waiting for external user <code>wudu</code>'s <code>./pot3d</code> loop on GPU 1 to finish (&rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify).
     </div>
   </section>
 
@@ -902,16 +902,16 @@
           </tr>
           <tr>
             <td><strong>sw</strong> &middot; Smith-Waterman<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
-            <td class="mono">protein DB (Gotoh affine)</td>
-            <td class="mono">in progress</td>
+            <td class="mono">4&times;100k proteins (Gotoh)</td>
+            <td class="mono">8/8 exact + phase OK</td>
             <td class="num">—</td>
-            <td><span class="badge b-warn">Win 3 done</span></td>
+            <td><span class="badge b-pass">Compute SIMD</span><br><small style="color:var(--muted)">VIADD.16x2 / VIMNMX</small></td>
             <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num"><span class="badge b-warn">sleeping &rarr; 04:22</span></td>
-            <td class="mono">155.5m active; 41.8 KB + NOTES.md<br><small style="color:var(--muted)">resumes Win 4 at 04:22 JST</small></td>
-            <td class="num">—</td>
-            <td>Protein local alignment; updated <code>solution.cu</code> + <code>NOTES.md</code> before 5h limit</td>
+            <td class="num"><em>~10–45*</em></td>
+            <td class="num"><span class="badge b-warn">awaits quiet GPU 1</span></td>
+            <td class="mono">8/8 exact (400k scores, phase OK)<br><small style="color:var(--muted)">waiting on ext. <code>./pot3d</code></small></td>
+            <td class="num"><em>5.1–5.7 TCUPS*</em><br><small style="color:var(--muted)">agent self-report</small></td>
+            <td>Frozen 157.5m (4W); packed 16-bit SIMD (2 targets/reg) + dynamic LPT + exact subset-DP query pack</td>
           </tr>
           <tr>
             <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
@@ -1293,7 +1293,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Compare every query protein against every target protein to find the highest-scoring local matching substring, allowing gaps (insertions/deletions).</div>
         </div>
         <div class="case-io">
-          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 3 ran 23:22&ndash;00:01 JST (<strong>155.5 min</strong> total active; updated <code>solution.cu</code> to 41.8 KB + 8.1 KB <code>NOTES.md</code>), hit 5-hour Claude usage limit, sleeping until <strong>04:22 JST</strong> for Window 4 wrap-up &amp; verification.
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> <strong>Frozen at 04:24 JST</strong> (<strong>157.5 min</strong> total active, 4 windows; 41.8 KB <code>solution.cu</code> + 9.0 KB <code>NOTES.md</code>). Passed <strong>8/8 exact match</strong> (400,000 scored protein pairs) + <strong>phase check OK</strong>; self-reported <strong>5.1–5.7 TCUPS</strong> via Blackwell <code>VIADD.16x2</code> / <code>VIMNMX.S16x2</code> packed SIMD. Waiting for external user <code>wudu</code>'s <code>./pot3d</code> on GPU 1 to exit before timing &rarr; <code>bfs</code>.
         </div>
       </div>
 
@@ -1705,9 +1705,9 @@
           </tr>
           <tr>
             <td class="mono">sw (optbench-mini)</td>
-            <td><span class="badge b-warn">Win 3 done (155.5m)</span></td>
-            <td><span class="badge b-muted">resumes 04:22 JST</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-pass">frozen (157.5m, 4W)</span></td>
+            <td><span class="badge b-warn">8/8 exact · awaits quiet GPU 1</span></td>
+            <td><span class="badge b-muted">after timing</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
           </tr>
