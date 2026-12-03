@@ -591,12 +591,12 @@
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 23:04 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 23:41 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>Head-to-head PolyBench (GPU 1):</strong> <strong><code>gemini-4-neon-high</code></strong> is <strong>2–0</strong> vs Opus 5.5 max —
       (1) <strong><code>case-01</code> (<code>floyd-warshall</code>)</strong>: PASS 8/8 in <strong>43.5 min</strong> at <strong>235.75 ms</strong> DS2 (<strong>1.30&times; faster</strong> than Opus's 306.99 ms) / <strong>260.77 ms</strong> <code>v9</code> (<strong>1.32&times; faster</strong>);
       (2) <strong><code>case-17</code> (<code>nussinov</code>)</strong>: <strong>PASS 8/8 bitwise-exact in 53.7 min</strong> at <strong>78.06 ms</strong> on <code>n=16,381</code> (<code>18.77 TOPS</code>, <strong>307&times; vs 64T CPU</strong>, 0 anomalies) where Opus 5.5 max crashed in <code>pb_setup</code> (Xid 31)!
-      <strong>Active queues on GPU 1 (sleep-interleaved pause/resume):</strong> <code>gemini-4-neon-high</code> <code>case-18</code> (<code>gemm</code>) checkpointed Window 1 cleanly at <strong>22:47 JST</strong> (<code>52.3 min</code> active, 120 steps, resumable) to yield GPU 1 before Claude wakes at <strong>23:22 JST</strong> (<code>sw</code> Win 3 &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify); <code>case-18</code> Win 2 &rarr; <code>case-19</code> &rarr; <code>case-28</code> will auto-resume immediately on Claude's next usage-limit sleep window or completion.
+      <strong>LIVE on GPU 1 (sleep-interleaved pause/resume):</strong> Claude's <code>optbench-mini</code> queue resumed <strong><code>sw</code> Window 3 at 23:22 JST</strong> (actively optimizing <code>39.9 KB</code> <code>solution.cu</code>, ~135 min cumulative active &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify). Meanwhile <code>gemini-4-neon-high</code> <code>case-18</code> (<code>gemm</code>) is cleanly checkpointed at Window 1 (<code>52.3 min</code>, 120 steps) and will auto-resume Window 2 &rarr; <code>case-19</code> &rarr; <code>case-28</code> the instant Claude hits its next usage limit or finishes.
     </div>
   </section>
 
@@ -863,13 +863,13 @@
             <td class="mono">protein DB (Gotoh affine)</td>
             <td class="mono">in progress</td>
             <td class="num">—</td>
-            <td><span class="badge b-warn">Win 2 done</span></td>
+            <td><span class="badge b-warn">Win 3 active</span></td>
             <td class="num">—</td>
             <td class="num">—</td>
-            <td class="num"><span class="badge b-warn">sleeping &rarr; 23:22</span></td>
-            <td class="mono">116.2m active; 37.5 KB + NOTES.md<br><small style="color:var(--muted)">resumes Win 3 at 23:22 JST</small></td>
+            <td class="num"><span class="badge b-warn">running on GPU 1</span></td>
+            <td class="mono">~135m active; 39.9 KB + NOTES.md<br><small style="color:var(--muted)">resumed Win 3 at 23:22 JST</small></td>
             <td class="num">—</td>
-            <td>Protein local alignment; wrote final <code>solution.cu</code> + <code>NOTES.md</code> right before 5h limit</td>
+            <td>Protein local alignment; refining <code>solution.cu</code> in Window 3 before verification</td>
           </tr>
           <tr>
             <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
@@ -1251,7 +1251,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Compare every query protein against every target protein to find the highest-scoring local matching substring, allowing gaps (insertions/deletions).</div>
         </div>
         <div class="case-io">
-          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 2 ran 18:22&ndash;19:28 JST (<strong>116.2 min</strong> total active; wrote 37.5 KB <code>solution.cu</code> + 6.9 KB <code>NOTES.md</code>), hit 5-hour Claude usage limit, sleeping until <strong>23:22 JST</strong> for Window 3 wrap-up &amp; verification.
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 3 <strong>actively running on GPU 1 since 23:22 JST</strong> (~135 min cumulative active; updated <code>solution.cu</code> to 39.9 KB + 6.9 KB <code>NOTES.md</code>), heading toward verification &rarr; <code>bfs</code>.
         </div>
       </div>
 
@@ -1655,8 +1655,8 @@
           </tr>
           <tr>
             <td class="mono">sw (optbench-mini)</td>
-            <td><span class="badge b-warn">Win 2 done (116.2m)</span></td>
-            <td><span class="badge b-muted">resumes 23:22 JST</span></td>
+            <td><span class="badge b-warn">running W3 (23:22 JST)</span></td>
+            <td><span class="badge b-muted">after W3 finishes</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
