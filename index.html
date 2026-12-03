@@ -384,8 +384,8 @@
     /* Standalone case explainer cards */
     .case-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.05rem;
       margin: 1rem 0 1.4rem;
     }
     .case-card {
@@ -407,6 +407,26 @@
       flex-wrap: wrap;
     }
     .case-card-head h3 { margin: 0; font-size: 1.02rem; }
+    .case-fig {
+      border: 1px solid #d1e7dd;
+      border-radius: 2px;
+      background: #fbfefd;
+      padding: 0.45rem 0.5rem 0.4rem;
+    }
+    .case-fig svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .case-ex {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #d1e7dd;
+      font-size: 0.81rem;
+      line-height: 1.42;
+      color: #1f2937;
+    }
+    .case-ex strong { color: var(--njs-mint-dark); }
     .case-io {
       font-family: var(--mono);
       font-size: 0.8rem;
@@ -922,19 +942,60 @@
     </p>
 
     <div class="case-cards">
+      <!-- 1. spmv -->
       <div class="case-card">
         <div class="case-card-head">
           <h3>1. <code>spmv</code> &middot; Sparse Matrix-Vector Product (CSR FP32)</h3>
           <span class="badge b-pass">94.6% GDDR7 &middot; 8/8 pass</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Computes <code>y = A x</code> in single precision for irregular CSR sparse
-          matrices (empty rows, millions of short rows, and huge rows with millions of nonzeros, scored on real circuit
-          simulation matrix <code>circuit5M</code>: <strong>5.56M rows, 59.5M nonzeros, 542.9 MB</strong>).
-        </p>
-        <div class="case-io">
-          <strong>Inputs:</strong> row_ptr[n_rows+1], col_idx[nnz], val[nnz], x[n_cols] &rarr; <strong>Output:</strong> y[n_rows]<br>
-          <strong>Why it matters:</strong> Classic load-imbalance + irregular gather benchmark; row-per-warp stalls on power-law/circuit rows while binning costs memory traffic.
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="SpMV CSR 3x3 visual example">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Matrix A -->
+            <text x="64" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Sparse A (CSR)</text>
+            <g font-family="Inconsolata,monospace" font-size="11" text-anchor="middle">
+              <!-- Row 0: [3, 0, 5] -->
+              <rect x="16" y="22" width="30" height="24" fill="#d1fae5" stroke="#1E6F54"/><text x="31" y="38" font-weight="700" fill="#111827">3</text>
+              <rect x="48" y="22" width="30" height="24" fill="#f9fafb" stroke="#e5e7eb"/><text x="63" y="38" fill="#9ca3af">0</text>
+              <rect x="80" y="22" width="30" height="24" fill="#d1fae5" stroke="#1E6F54"/><text x="95" y="38" font-weight="700" fill="#111827">5</text>
+              <!-- Row 1: empty -->
+              <rect x="16" y="48" width="30" height="24" fill="#f9fafb" stroke="#e5e7eb"/><text x="31" y="64" fill="#9ca3af">0</text>
+              <rect x="48" y="48" width="30" height="24" fill="#f9fafb" stroke="#e5e7eb"/><text x="63" y="64" fill="#9ca3af">0</text>
+              <rect x="80" y="48" width="30" height="24" fill="#f9fafb" stroke="#e5e7eb"/><text x="95" y="64" fill="#9ca3af">0</text>
+              <!-- Row 2: [0, 4, 2] -->
+              <rect x="16" y="74" width="30" height="24" fill="#f9fafb" stroke="#e5e7eb"/><text x="31" y="90" fill="#9ca3af">0</text>
+              <rect x="48" y="74" width="30" height="24" fill="#d1fae5" stroke="#1E6F54"/><text x="63" y="90" font-weight="700" fill="#111827">4</text>
+              <rect x="80" y="74" width="30" height="24" fill="#d1fae5" stroke="#1E6F54"/><text x="95" y="90" font-weight="700" fill="#111827">2</text>
+            </g>
+            <!-- multiply sign -->
+            <text x="128" y="65" text-anchor="middle" font-family="Source Serif 4,serif" font-size="16" font-weight="700" fill="#4b5563">&times;</text>
+            <!-- Vector x -->
+            <text x="162" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">x</text>
+            <g font-family="Inconsolata,monospace" font-size="11" text-anchor="middle">
+              <rect x="146" y="22" width="32" height="24" fill="#eff6ff" stroke="#1d4ed8"/><text x="162" y="38" font-weight="700" fill="#1d4ed8">2</text>
+              <rect x="146" y="48" width="32" height="24" fill="#eff6ff" stroke="#1d4ed8"/><text x="162" y="64" font-weight="700" fill="#1d4ed8">5</text>
+              <rect x="146" y="74" width="32" height="24" fill="#eff6ff" stroke="#1d4ed8"/><text x="162" y="90" font-weight="700" fill="#1d4ed8">1</text>
+            </g>
+            <!-- equals -->
+            <text x="196" y="65" text-anchor="middle" font-family="Source Serif 4,serif" font-size="16" font-weight="700" fill="#4b5563">=</text>
+            <!-- Output y -->
+            <text x="234" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">y = Ax</text>
+            <g font-family="Inconsolata,monospace" font-size="11" text-anchor="middle">
+              <rect x="214" y="22" width="40" height="24" fill="#F2FBF7" stroke="#1E6F54" stroke-width="1.4"/><text x="234" y="38" font-weight="700" fill="#1E6F54">11</text>
+              <rect x="214" y="48" width="40" height="24" fill="#F2FBF7" stroke="#1E6F54" stroke-width="1.4"/><text x="234" y="64" font-weight="700" fill="#6b7280">0</text>
+              <rect x="214" y="74" width="40" height="24" fill="#F2FBF7" stroke="#1E6F54" stroke-width="1.4"/><text x="234" y="90" font-weight="700" fill="#1E6F54">22</text>
+            </g>
+            <!-- Computation callout -->
+            <g font-family="Inconsolata,monospace" font-size="10" fill="#374151">
+              <text x="266" y="37">3&middot;2 + 5&middot;1 = 11</text>
+              <text x="266" y="63" fill="#6b7280">(empty row) = 0</text>
+              <text x="266" y="89">4&middot;5 + 2&middot;1 = 22</text>
+            </g>
+            <!-- CSR storage strip -->
+            <rect x="16" y="106" width="398" height="20" rx="2" fill="#ffffff" stroke="#e5e7eb"/>
+            <text x="215" y="120" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" fill="#374151">Only nonzeros stored: val=[3,5,4,2] · col=[0,2,1,2] · row_ptr=[0,2,2,4]</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Multiply a huge mostly-zero matrix by a vector when some rows are empty and others have millions of entries (<code>circuit5M</code>: 5.56M rows, 59.5M nonzeros).</div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
           <strong>Run result (Opus 5.5 max, 2 win, 51.1 active min):</strong>
@@ -944,20 +1005,47 @@
         </p>
       </div>
 
+      <!-- 2. tpch-q1 -->
       <div class="case-card">
         <div class="case-card-head">
-          <h3>2. <code>tpch-q1</code> &middot; Columnar SQL Pricing Summary (TPC-H Query 1)</h3>
+          <h3>2. <code>tpch-q1</code> &middot; Columnar SQL Summary (TPC-H Query 1)</h3>
           <span class="badge b-pass">91.6% GDDR7 &middot; 10/10 exact</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Executes TPC-H Query 1 over a columnar <code>lineitem</code> table of
-          <strong>240 million rows</strong> (5.28 GB): filter <code>l_shipdate &le; cutoff</code>, group by
-          <code>(l_returnflag, l_linestatus)</code> (&le;6 groups), and compute exact 64-bit integer <code>SUM</code>/<code>COUNT</code>
-          and bit-exact IEEE <code>double</code> averages.
-        </p>
-        <div class="case-io">
-          <strong>Inputs (22 B/row):</strong> qty, price, disc, tax, flag, status, shipdate, cutoff &rarr; <strong>Output:</strong> &le;6 sorted groups<br>
-          <strong>Why it matters:</strong> Pure memory-bandwidth analytics kernel (AI = 0.45 F/B) testing vectorized streaming, filtering, and zero-spill reduction.
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="TPC-H Query 1 filter and group-by visual example">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Input table -->
+            <text x="102" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">lineitem (240M rows)</text>
+            <g font-family="Inconsolata,monospace" font-size="9.8">
+              <rect x="8" y="20" width="188" height="18" fill="#eff6ff" stroke="#bfdbfe"/>
+              <text x="14" y="32" font-weight="700" fill="#1d4ed8">shipdate  grp  qty  price</text>
+              <rect x="8" y="38" width="188" height="19" fill="#ffffff" stroke="#e5e7eb"/>
+              <text x="14" y="51" fill="#111827">98-08-10  A,F   10   $500</text>
+              <rect x="8" y="57" width="188" height="19" fill="#fef2f2" stroke="#fecaca"/>
+              <text x="14" y="70" fill="#b91c1c" text-decoration="line-through">98-11-01  A,F   20   $900</text>
+              <rect x="8" y="76" width="188" height="19" fill="#ffffff" stroke="#e5e7eb"/>
+              <text x="14" y="89" fill="#111827">98-07-04  A,F    5   $200</text>
+              <rect x="8" y="95" width="188" height="19" fill="#ffffff" stroke="#e5e7eb"/>
+              <text x="14" y="108" fill="#111827">98-06-15  N,O    8   $400</text>
+            </g>
+            <!-- Filter arrow -->
+            <path d="M 200 66 L 236 66" stroke="#1E6F54" stroke-width="1.8"/>
+            <polygon points="236,62 244,66 236,70" fill="#1E6F54"/>
+            <text x="220" y="54" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.8" font-weight="700" fill="#b91c1c">&le; 98-09</text>
+            <text x="220" y="80" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.8" fill="#1E6F54">GROUP BY</text>
+            <!-- Output summary -->
+            <text x="336" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#1E6F54">Exact Summary (&le;6 grps)</text>
+            <g font-family="Inconsolata,monospace" font-size="9.8">
+              <rect x="248" y="28" width="174" height="18" fill="#F2FBF7" stroke="#7BCFAE"/>
+              <text x="254" y="40" font-weight="700" fill="#1E6F54">grp   cnt  sum_q  sum_p</text>
+              <rect x="248" y="46" width="174" height="24" fill="#ffffff" stroke="#1E6F54"/>
+              <text x="254" y="61" font-weight="700" fill="#111827">A,F    2     15    $700</text>
+              <rect x="248" y="70" width="174" height="24" fill="#ffffff" stroke="#1E6F54"/>
+              <text x="254" y="85" font-weight="700" fill="#111827">N,O    1      8    $400</text>
+            </g>
+            <text x="335" y="114" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" fill="#4b5563">+ exact int64 disc/tax &amp; fp64 avg</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Scan 240M sales rows (5.28 GB), drop rows shipped after a cutoff date, and sum quantities/prices into up to 6 buckets — exact to the last bit.</div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
           <strong>Run result (Opus 5.5 max, 2 win, 52.3 active min):</strong>
@@ -966,41 +1054,102 @@
         </p>
       </div>
 
+      <!-- 3. tpch-q3 -->
       <div class="case-card">
         <div class="case-card-head">
-          <h3>3. <code>tpch-q3</code> &middot; 3-Table SQL Join, Group &amp; Sort (TPC-H Query 3)</h3>
+          <h3>3. <code>tpch-q3</code> &middot; 3-Table SQL Join &amp; Sort (TPC-H Query 3)</h3>
           <span class="badge b-warn">9/9 exact &middot; re-verify queued</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Joins three columnar tables (<code>customer</code>, <code>orders</code>,
-          <code>lineitem</code>; SF20 = 3M / 30M / 120M rows) on arbitrary unsorted <code>int32</code> keys, filters by segment
-          and dates, sums exact 64-bit revenue per order, and returns all qualifying rows sorted by
-          <code>(revenue DESC, orderdate ASC, orderkey ASC)</code>.
-        </p>
-        <div class="case-io">
-          <strong>Pipeline:</strong> 512-part customer hash &rarr; warp-reserved orders &rarr; 2048-part 32B-sector order hash &rarr; lineitem probes &rarr; 16K-bin rank sort (1 CUDA graph)<br>
-          <strong>Why it matters:</strong> End-to-end multi-stage database operator balancing DRAM streaming against random 32B L2 probe throughput (~130 G/s).
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="TPC-H Query 3 three-table join and sort visual example">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Table 1: Customer -->
+            <rect x="8" y="18" width="92" height="58" rx="2" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="54" y="32" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1d4ed8">Customer</text>
+            <text x="54" y="45" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.8" fill="#374151">seg = BLDG</text>
+            <text x="54" y="59" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9" font-weight="700" fill="#111827">c_id: {42}</text>
+            <text x="54" y="71" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.2" fill="#6b7280">(3M rows)</text>
+            <!-- Join arrow 1 -->
+            <text x="112" y="51" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" font-weight="700" fill="#1E6F54">&#8904;</text>
+            <!-- Table 2: Orders -->
+            <rect x="124" y="18" width="102" height="58" rx="2" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="175" y="32" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1d4ed8">Orders</text>
+            <text x="175" y="45" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.8" fill="#374151">date &lt; 95-03</text>
+            <text x="175" y="59" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9" font-weight="700" fill="#111827">o7(c42), o9(c42)</text>
+            <text x="175" y="71" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.2" fill="#6b7280">(30M rows)</text>
+            <!-- Join arrow 2 -->
+            <text x="238" y="51" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" font-weight="700" fill="#1E6F54">&#8904;</text>
+            <!-- Table 3: Lineitem -->
+            <rect x="250" y="18" width="106" height="58" rx="2" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="303" y="32" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1d4ed8">Lineitem</text>
+            <text x="303" y="45" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.8" fill="#374151">ship &gt; 95-03</text>
+            <text x="303" y="59" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9" font-weight="700" fill="#111827">o7:+$30, o9:+$80</text>
+            <text x="303" y="71" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.2" fill="#6b7280">(120M rows)</text>
+            <!-- Arrow down to sorted output -->
+            <path d="M 380 47 L 395 47 L 395 104 L 368 104" fill="none" stroke="#1E6F54" stroke-width="1.6"/>
+            <polygon points="368,100 360,104 368,108" fill="#1E6F54"/>
+            <text x="396" y="39" text-anchor="middle" font-family="Inconsolata,monospace" font-size="8.5" font-weight="700" fill="#1E6F54">SORT</text>
+            <!-- Sorted output strip -->
+            <rect x="8" y="88" width="350" height="34" rx="2" fill="#F2FBF7" stroke="#1E6F54" stroke-width="1.3"/>
+            <text x="18" y="102" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1E6F54">Sorted Output (rev &darr;, date &uarr;, key &uarr;):</text>
+            <text x="18" y="116" font-family="Inconsolata,monospace" font-size="10" fill="#111827">#1: order=o9, rev=$80   &rarr;   #2: order=o7, rev=$30</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Find unshipped orders for one customer segment by joining 3 shuffled tables (153M rows total), summing revenue per order, and sorting highest-revenue first.</div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
           <strong>Run result (Opus 5.5 max, 4 win, 121.5 active min):</strong>
-          Passed <strong>9/9 exact</strong> (including SF20 scrambled: 227,091 rows). Initial verifier flagged a false positive in phase-check
-          (missed CUDA graph nodes); <code>reverify-after-queue.sh</code> is queued to record official timing (agent self-reported <strong>1.20–1.21 ms</strong> rested / <strong>~1.38 ms</strong> sustained vs ~5–6 s CPU).
+          Passed <strong>9/9 exact</strong> (SF20 scrambled: 227,091 rows). Initial verifier hit a CUDA-graph phase-check bug; <code>reverify-after-queue.sh</code> is queued for official timing (agent self-reported <strong>1.20–1.21 ms</strong> rested / <strong>~1.38 ms</strong> sustained vs ~5–6 s CPU).
         </p>
       </div>
 
+      <!-- 4. version-lookup -->
       <div class="case-card">
         <div class="case-card-head">
-          <h3>4. <code>version-lookup</code> &middot; Ordered Batch MVCC Version Lookup</h3>
+          <h3>4. <code>version-lookup</code> &middot; Ordered Batch MVCC Lookup</h3>
           <span class="badge b-info">1.32–1.36&times; vs CUB &middot; no GPU in dev</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Models deterministic MVCC visibility: given <code>initial[K]</code> (<code>K = 65,536</code>)
-          and an ordered batch of <code>N = 1,048,576</code> reads/writes, every read returns the newest value written to its key
-          <em>strictly before</em> that position, plus the final state <code>final[K]</code>.
-        </p>
-        <div class="case-io">
-          <strong>Inputs:</strong> initial[K], key[N], op[N], value[N] &rarr; <strong>Outputs:</strong> answer[N], final[K] (all signed int32 valid)<br>
-          <strong>Why it matters:</strong> Irregular data-dependent grouping &amp; prefix-max problem requiring custom data structures.
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Ordered batch MVCC version lookup visual timeline">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Initial value box -->
+            <rect x="8" y="24" width="66" height="44" rx="2" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="41" y="40" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.5" font-weight="700" fill="#1d4ed8">initial[k0]</text>
+            <text x="41" y="58" text-anchor="middle" font-family="Inconsolata,monospace" font-size="13" font-weight="700" fill="#111827">10</text>
+            <!-- Timeline ops -->
+            <path d="M 74 46 L 86 46" stroke="#6b7280" stroke-width="1.4"/>
+            <g font-family="Inconsolata,monospace" text-anchor="middle">
+              <!-- op 0: Read -->
+              <rect x="88" y="18" width="64" height="56" rx="2" fill="#F2FBF7" stroke="#1E6F54"/>
+              <text x="120" y="31" font-size="8.8" fill="#6b7280">op 0</text>
+              <text x="120" y="45" font-size="10.2" font-weight="700" fill="#1E6F54">READ k0</text>
+              <text x="120" y="63" font-size="10.5" font-weight="700" fill="#111827">&rarr; 10</text>
+              <!-- op 1: Write 42 -->
+              <rect x="158" y="18" width="64" height="56" rx="2" fill="#fffbeb" stroke="#d97706"/>
+              <text x="190" y="31" font-size="8.8" fill="#6b7280">op 1</text>
+              <text x="190" y="45" font-size="10" font-weight="700" fill="#b45309">WRITE 42</text>
+              <text x="190" y="63" font-size="10" fill="#6b7280">ans: 0</text>
+              <!-- op 2: Read -->
+              <rect x="228" y="18" width="64" height="56" rx="2" fill="#F2FBF7" stroke="#1E6F54"/>
+              <text x="260" y="31" font-size="8.8" fill="#6b7280">op 2</text>
+              <text x="260" y="45" font-size="10.2" font-weight="700" fill="#1E6F54">READ k0</text>
+              <text x="260" y="63" font-size="10.5" font-weight="700" fill="#b45309">&rarr; 42</text>
+              <!-- op 3: Write 99 -->
+              <rect x="298" y="18" width="64" height="56" rx="2" fill="#fffbeb" stroke="#d97706"/>
+              <text x="330" y="31" font-size="8.8" fill="#6b7280">op 3</text>
+              <text x="330" y="45" font-size="10" font-weight="700" fill="#b45309">WRITE 99</text>
+              <text x="330" y="63" font-size="10" fill="#6b7280">ans: 0</text>
+            </g>
+            <!-- Final box -->
+            <path d="M 362 46 L 372 46" stroke="#1E6F54" stroke-width="1.4"/>
+            <rect x="374" y="24" width="48" height="44" rx="2" fill="#F2FBF7" stroke="#1E6F54" stroke-width="1.4"/>
+            <text x="398" y="40" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9" font-weight="700" fill="#1E6F54">final</text>
+            <text x="398" y="58" text-anchor="middle" font-family="Inconsolata,monospace" font-size="13" font-weight="700" fill="#1E6F54">99</text>
+            <!-- Output array summary -->
+            <rect x="8" y="88" width="414" height="34" rx="2" fill="#ffffff" stroke="#e5e7eb"/>
+            <text x="215" y="102" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.6" fill="#374151">All 1.05M ops arrive together in one batch across 65,536 keys:</text>
+            <text x="215" y="116" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1E6F54">answer = [10, 0, 42, 0]   ·   final[k0] = 99</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Given 1M ordered database reads &amp; writes at once, every read must return the latest write to its key <em>strictly before</em> it (like executing them one by one, but in parallel).</div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
           <strong>Run result (Fresh Codex agent, 4.9 active min, zero GPU in dev):</strong>
@@ -1009,29 +1158,107 @@
         </p>
       </div>
 
+      <!-- 5. sw -->
       <div class="case-card">
         <div class="case-card-head">
-          <h3>5. <code>sw</code> &middot; Smith-Waterman Protein DB Search (Gotoh Affine Gaps)</h3>
+          <h3>5. <code>sw</code> &middot; Smith-Waterman Protein Search (Gotoh Affine)</h3>
           <span class="badge b-warn">In progress &middot; resumes 18:22 JST</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Exact local sequence alignment score (Gotoh affine gap recurrence) for every query
-          protein against every target sequence (24-residue alphabet, arbitrary <code>int8</code> substitution matrix, lengths from 1 to tens of thousands).
-        </p>
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Smith-Waterman local sequence alignment DP matrix visual example">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Mini DP matrix -->
+            <text x="106" y="14" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.2" font-weight="700" fill="#1E6F54">DP Score Grid (diagonal waves)</text>
+            <g font-family="Inconsolata,monospace" font-size="10" text-anchor="middle">
+              <!-- Target header -->
+              <text x="58" y="30" font-weight="700" fill="#1d4ed8">T</text>
+              <text x="86" y="30" font-weight="700" fill="#1d4ed8">A</text>
+              <text x="114" y="30" font-weight="700" fill="#1d4ed8">C</text>
+              <text x="142" y="30" font-weight="700" fill="#1d4ed8">W</text>
+              <text x="170" y="30" font-weight="700" fill="#1d4ed8">G</text>
+              <!-- Query labels -->
+              <text x="32" y="49" font-weight="700" fill="#b45309">A</text>
+              <text x="32" y="71" font-weight="700" fill="#b45309">C</text>
+              <text x="32" y="93" font-weight="700" fill="#b45309">G</text>
+              <!-- Row A -->
+              <rect x="44" y="35" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="58" y="49" fill="#9ca3af">0</text>
+              <rect x="72" y="35" width="28" height="20" fill="#d1fae5" stroke="#1E6F54"/><text x="86" y="49" font-weight="700" fill="#1E6F54">3</text>
+              <rect x="100" y="35" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="114" y="49" fill="#9ca3af">0</text>
+              <rect x="128" y="35" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="142" y="49" fill="#9ca3af">0</text>
+              <rect x="156" y="35" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="170" y="49" fill="#9ca3af">0</text>
+              <!-- Row C -->
+              <rect x="44" y="57" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="58" y="71" fill="#9ca3af">0</text>
+              <rect x="72" y="57" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="86" y="71" fill="#9ca3af">0</text>
+              <rect x="100" y="57" width="28" height="20" fill="#d1fae5" stroke="#1E6F54"/><text x="114" y="71" font-weight="700" fill="#1E6F54">6</text>
+              <rect x="128" y="57" width="28" height="20" fill="#fffbeb" stroke="#d97706"/><text x="142" y="71" font-weight="700" fill="#b45309">4</text>
+              <rect x="156" y="57" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="170" y="71" fill="#9ca3af">3</text>
+              <!-- Row G -->
+              <rect x="44" y="79" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="58" y="93" fill="#9ca3af">0</text>
+              <rect x="72" y="79" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="86" y="93" fill="#9ca3af">0</text>
+              <rect x="100" y="79" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="114" y="93" fill="#6b7280">4</text>
+              <rect x="128" y="79" width="28" height="20" fill="#ffffff" stroke="#e5e7eb"/><text x="142" y="93" fill="#6b7280">4</text>
+              <rect x="156" y="79" width="28" height="20" fill="#1E6F54" stroke="#1E6F54"/><text x="170" y="93" font-weight="700" fill="#ffffff">7</text>
+            </g>
+            <!-- Alignment box on right -->
+            <rect x="200" y="20" width="222" height="82" rx="2" fill="#ffffff" stroke="#d1d5db"/>
+            <text x="210" y="36" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1E6F54">Best Local Match (score = 7):</text>
+            <text x="210" y="55" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="#b45309">Query :   A  C  -  G</text>
+            <text x="210" y="69" font-family="Inconsolata,monospace" font-size="11" fill="#1E6F54">          |  |     |</text>
+            <text x="210" y="83" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">Target: T A  C  W  G</text>
+            <text x="210" y="97" font-family="Inconsolata,monospace" font-size="8.8" fill="#6b7280">match +3 · gap open -2 · extend -1</text>
+            <text x="215" y="120" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" fill="#4b5563">Compute exact max score for EVERY (query, target) protein pair</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Compare every query protein against every target protein to find the highest-scoring local matching substring, allowing gaps (insertions/deletions).</div>
+        </div>
         <div class="case-io">
           <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 1 ran 13:32&ndash;14:21 JST (<strong>49.5 min</strong>, wrote 18.4 KB <code>solution.cu</code>, tuning registers 70&ndash;255), hit 5-hour Claude usage limit, sleeping automatically until <strong>18:22 JST</strong> for Window 2.
         </div>
       </div>
 
+      <!-- 6. bfs -->
       <div class="case-card">
         <div class="case-card-head">
           <h3>6. <code>bfs</code> &middot; Undirected CSR Breadth-First Search</h3>
           <span class="badge b-muted">Queued next</span>
         </div>
-        <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Exact shortest-path hop level <code>level[v]</code> from a source vertex on arbitrary
-          undirected CSR graphs (power-law, high-diameter grids, disconnected components, isolated vertices).
-        </p>
+        <div class="case-fig">
+          <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Undirected graph BFS shortest hop levels visual example">
+            <rect width="430" height="132" fill="#fbfefd"/>
+            <!-- Edges -->
+            <g stroke="#9ca3af" stroke-width="1.8">
+              <line x1="56" y1="54" x2="132" y2="28"/>
+              <line x1="56" y1="54" x2="132" y2="80"/>
+              <line x1="132" y1="28" x2="210" y2="54"/>
+              <line x1="132" y1="80" x2="210" y2="54"/>
+            </g>
+            <!-- Level rings / labels -->
+            <text x="56" y="103" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" font-weight="700" fill="#1E6F54">lvl 0</text>
+            <text x="132" y="103" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">lvl 1</text>
+            <text x="210" y="103" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" font-weight="700" fill="#b45309">lvl 2</text>
+            <text x="278" y="103" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" font-weight="700" fill="#6b7280">lvl -1</text>
+            <!-- Nodes -->
+            <circle cx="56" cy="54" r="16" fill="#1E6F54" stroke="#000000" stroke-width="1.2"/>
+            <text x="56" y="58" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="#ffffff">v0</text>
+            <circle cx="132" cy="28" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="132" y="32" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1d4ed8">v1</text>
+            <circle cx="132" cy="80" r="15" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="132" y="84" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1d4ed8">v2</text>
+            <circle cx="210" cy="54" r="15" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="210" y="58" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#b45309">v3</text>
+            <!-- Disconnected node -->
+            <circle cx="278" cy="54" r="15" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="3,2" stroke-width="1.4"/>
+            <text x="278" y="58" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#6b7280">v4</text>
+            <!-- Result box -->
+            <rect x="308" y="18" width="114" height="84" rx="2" fill="#F2FBF7" stroke="#1E6F54"/>
+            <text x="365" y="34" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.8" font-weight="700" fill="#1E6F54">Output level[v]</text>
+            <text x="320" y="51" font-family="Inconsolata,monospace" font-size="9.8" fill="#111827">v0 (src) &rarr;  0</text>
+            <text x="320" y="65" font-family="Inconsolata,monospace" font-size="9.8" fill="#1d4ed8">v1, v2   &rarr;  1</text>
+            <text x="320" y="79" font-family="Inconsolata,monospace" font-size="9.8" fill="#b45309">v3       &rarr;  2</text>
+            <text x="320" y="93" font-family="Inconsolata,monospace" font-size="9.8" fill="#6b7280">v4 (iso) &rarr; -1</text>
+            <text x="215" y="122" text-anchor="middle" font-family="Inconsolata,monospace" font-size="9.2" fill="#4b5563">Expand frontier wave-by-wave (handles hubs, grids &amp; disconnected nodes)</text>
+          </svg>
+          <div class="case-ex"><strong>10-sec takeaway:</strong> Starting at source vertex <code>v0</code>, label every node in a graph with its minimum number of hops from <code>v0</code> (or <code>-1</code> if unreachable).</div>
+        </div>
         <div class="case-io">
           <strong>Status:</strong> Queued in <code>run-queue.sh</code> immediately behind <code>sw</code> (starts automatically once <code>sw</code> completes &amp; verifies).
         </div>
