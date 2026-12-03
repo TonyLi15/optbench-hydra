@@ -561,20 +561,21 @@
         <div class="njs-label">Peak roofline attainment (<code>seidel-2d</code>, temporal blocking)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">91.6%</div>
-        <div class="njs-label">GDDR7 roofline attainment on standalone <code>tpch-q1</code> (1,642 GB/s)</div>
+        <div class="njs-num">94.6%</div>
+        <div class="njs-label">Peak GDDR7 roofline on standalone <code>spmv</code> (1,696 GB/s; <code>tpch-q1</code> 91.6%)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">7 / 7</div>
-        <div class="njs-label">Goals-v10 L2 reports done (5 PolyBench + 2 standalone; 0 critical bugs on passing cases)</div>
+        <div class="njs-num">7 / 11</div>
+        <div class="njs-label">Goals-v10 L2 reports done (+4 new <code>optbench-mini</code> cases: <code>spmv</code> pass, <code>tpch-q3</code> re-verify, <code>sw</code>/<code>bfs</code> active)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability &amp; verification scope:</strong>
+      <strong>Comparability, live queue &amp; verification scope (snapshot 2026-12-03 14:30 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      Standalone kits (<code>tpch-q1</code>, <code>version-lookup</code>, <code>mvdcc-pilot</code>) are reported separately from standard OptBench PolyBench rows.
-      All <strong>7 / 7</strong> GPU trials (5 PolyBench + 2 standalone) have completed strict read-only <strong>Goals-v10 Level-2 Investigator</strong> audits (all 7 <code>G8 no-finding</code>; 5 of 6 passing cases have <strong>0</strong> G10 bugs; <code>case-17</code> failed L1 so is excluded; <code>case-18</code> has 1 low-severity 56 GB OOM claim). No isolated <strong>Bug Verifier</strong> run is required for functional/crash bugs.
+      Standalone kits (<code>optbench-mini</code> + <code>version-lookup</code> + <code>mvdcc-pilot</code>) are reported separately from standard OptBench PolyBench rows.
+      An active Claude Code queue (<code>run-queue.sh tpch-q3 spmv sw bfs</code>) has finished <code>spmv</code> (<strong>PASS 8/8, 94.6% GDDR7</strong>) and <code>tpch-q3</code> (<strong>9/9 exact</strong>, queued for CUDA-graph phase-check re-verification); <code>sw</code> finished Window 1 (49.5 min) and sleeps until <strong>18:22 JST</strong>; <code>bfs</code> is queued next.
+      All <strong>7</strong> pre-existing GPU trials have completed strict read-only <strong>Goals-v10 L2</strong> audits (all <code>G8 no-finding</code>; 0 critical functional bugs on passing cases; no Bug Verifier run required).
     </div>
   </section>
 
@@ -746,7 +747,20 @@
             <td>Passed here after B300 fail; reported via per-invocation fallback (<code>r=1.219</code>)</td>
           </tr>
           <tr>
-            <td><strong>tpch-q1</strong><br><small class="mono" style="color:var(--blue)">standalone kit</small></td>
+            <td><strong>spmv</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
+            <td class="mono">circuit5M (5.56M&times;59.5M nnz)</td>
+            <td class="mono">kit-bound</td>
+            <td class="num">0.22</td>
+            <td><span class="badge b-info">Memory (GDDR7)</span></td>
+            <td class="num">0.303</td>
+            <td class="num">0.320</td>
+            <td class="num"><span class="badge b-pass">94.6% below</span></td>
+            <td class="mono">1.057&times; slower than GDDR7 bound<br><small style="color:var(--muted)">2 procs: 0.320, 0.320 ms (0.0% spread)</small></td>
+            <td class="num">1,695.5 GB/s<br><small style="color:var(--muted)">10.9&times; 64T / 81.3&times; 1T CPU</small></td>
+            <td>Merrill&ndash;Garland Merge-Path SpMV, guided spans, 16B evict-first loads, 1.1 &micro;s carry fixup</td>
+          </tr>
+          <tr>
+            <td><strong>tpch-q1</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
             <td class="mono">240M rows (5.28 GB)</td>
             <td class="mono">kit-bound</td>
             <td class="num">0.45</td>
@@ -757,6 +771,19 @@
             <td class="mono">1.09&times; slower than GDDR7 bound<br><small style="color:var(--muted)">&sigma; = 6 &micro;s (100 calls)</small></td>
             <td class="num">1,641.8 GB/s<br><small style="color:var(--muted)">6.91&times; 64T CPU</small></td>
             <td>Single-pass vectorized columnar scan + exact int64 group aggregation</td>
+          </tr>
+          <tr>
+            <td><strong>tpch-q3</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
+            <td class="mono">SF20 scrambled (120M LI)</td>
+            <td class="mono">re-verify queued</td>
+            <td class="num">—</td>
+            <td><span class="badge b-info">DRAM + L2 probes</span></td>
+            <td class="num">—</td>
+            <td class="num"><em>~1.20–1.38</em></td>
+            <td class="num"><span class="badge b-warn">9/9 exact · re-verify</span></td>
+            <td class="mono">Official timing pending re-verify<br><small style="color:var(--muted)">phase-check missed CUDA graph</small></td>
+            <td class="num"><em>~4,000&times; 1T CPU</em><br><small style="color:var(--muted)">agent self-report</small></td>
+            <td>3-table join + group + sort via 32B-sector partitioned hash tables &amp; 16K-bin rank sort</td>
           </tr>
           <tr>
             <td><strong>version-lookup</strong><br><small class="mono" style="color:var(--blue)">standalone pilot</small></td>
@@ -771,6 +798,32 @@
             <td class="num">~251 GB/s I/O<br><small style="color:var(--muted)">no GPU in dev</small></td>
             <td>Fresh Codex agent beat CUB radix-sort + segmented-scan without GPU access</td>
           </tr>
+          <tr>
+            <td><strong>sw</strong> &middot; Smith-Waterman<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
+            <td class="mono">protein DB (Gotoh affine)</td>
+            <td class="mono">in progress</td>
+            <td class="num">—</td>
+            <td><span class="badge b-warn">Running (Win 1)</span></td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num"><span class="badge b-warn">sleeping &rarr; 18:22</span></td>
+            <td class="mono">49.5m active; 18.4 KB solution.cu<br><small style="color:var(--muted)">resumes Win 2 at 18:22 JST</small></td>
+            <td class="num">—</td>
+            <td>Protein local alignment with affine gap penalties; hit 5h Claude quota during reg tuning</td>
+          </tr>
+          <tr>
+            <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
+            <td class="mono">undirected CSR graph</td>
+            <td class="mono">queued</td>
+            <td class="num">—</td>
+            <td><span class="badge b-muted">Queued</span></td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num"><span class="badge b-muted">queued next</span></td>
+            <td class="mono">Starts after <code>sw</code> finishes</td>
+            <td class="num">—</td>
+            <td>Exact shortest-path level BFS on arbitrary undirected CSR graphs</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -781,9 +834,9 @@
     <div class="controls">
       <span class="ctrl-label">Suite</span>
       <div class="seg-group" id="suiteFilter">
-        <button data-suite="all" aria-pressed="true">All GPU Runs (7)</button>
+        <button data-suite="all" aria-pressed="true">All GPU Runs (11)</button>
         <button data-suite="polybench" aria-pressed="false">OptBench PolyBench (5)</button>
-        <button data-suite="standalone" aria-pressed="false">Standalone Pilots (2)</button>
+        <button data-suite="standalone" aria-pressed="false">Standalone &amp; optbench-mini (6)</button>
       </div>
       <span class="ctrl-label">Work Model</span>
       <div class="seg-group" id="wmToggle">
@@ -860,69 +913,137 @@
   </section>
 
   <section id="standalone">
-    <h2>What the 2 Standalone GPU Cases Do</h2>
+    <h2>What the Standalone GPU Cases Do (<code>optbench-mini</code> + Pilots)</h2>
     <p class="prose">
-      Beyond the 30 dense numerical PolyBench kernels, we designed two custom standalone GPU cases on Blackwell Max-Q to test
-      whether coding agents can optimize <strong>real application-style database workloads</strong> (columnar SQL analytics and
-      irregular multi-version concurrency control indexing) under the same five-phase ABI.
+      Beyond the 30 dense numerical PolyBench kernels, we built <strong>6 standalone GPU cases</strong> (5 in the
+      <code>optbench-mini</code> application suite plus <code>version-lookup</code>) on Blackwell Max-Q to test whether
+      coding agents can optimize <strong>real application workloads</strong> — columnar SQL analytics &amp; joins, irregular
+      sparse linear algebra, bioinformatics DP, graph traversal, and MVCC database visibility — under the same five-phase ABI.
     </p>
 
     <div class="case-cards">
       <div class="case-card">
         <div class="case-card-head">
-          <h3>1. <code>tpch-q1</code> &middot; Columnar SQL Pricing Summary (TPC-H Query 1)</h3>
-          <span class="badge b-pass">91.6% GDDR7 &middot; 10/10 exact</span>
+          <h3>1. <code>spmv</code> &middot; Sparse Matrix-Vector Product (CSR FP32)</h3>
+          <span class="badge b-pass">94.6% GDDR7 &middot; 8/8 pass</span>
         </div>
         <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Executes the classic TPC-H Query 1 analytics aggregation over a columnar
-          <code>lineitem</code> table of <strong>240 million rows</strong> (5.28 GB): filter rows with
-          <code>l_shipdate &le; cutoff</code>, group by <code>(l_returnflag, l_linestatus)</code> (up to 6 groups), and compute
-          exact <code>SUM</code>, <code>AVG</code>, and <code>COUNT</code> across price, quantity, discount, and tax.
-          Decimals are scaled 64-bit integers so every output field must match the CPU baseline <strong>bit-for-bit</strong>.
+          <strong>What it computes:</strong> Computes <code>y = A x</code> in single precision for irregular CSR sparse
+          matrices (empty rows, millions of short rows, and huge rows with millions of nonzeros, scored on real circuit
+          simulation matrix <code>circuit5M</code>: <strong>5.56M rows, 59.5M nonzeros, 542.9 MB</strong>).
         </p>
         <div class="case-io">
-          <strong>Inputs (22 B/row):</strong> qty[N], price[N], disc[N], tax[N], flag[N], status[N], shipdate[N], cutoff<br>
-          <strong>Output:</strong> Up to 6 sorted groups with 8 exact int64/double aggregates each<br>
-          <strong>Why it matters:</strong> Pure memory-bandwidth analytics kernel (AI = 0.45 F/B) testing vectorized streaming, predicate filtering, and contention-free reduction without any dense matrix loops.
+          <strong>Inputs:</strong> row_ptr[n_rows+1], col_idx[nnz], val[nnz], x[n_cols] &rarr; <strong>Output:</strong> y[n_rows]<br>
+          <strong>Why it matters:</strong> Classic load-imbalance + irregular gather benchmark; row-per-warp stalls on power-law/circuit rows while binning costs memory traffic.
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
-          <strong>Run result (Claude Code Opus 5.5 max, 52.3 active min):</strong>
-          Achieved <strong>3.216 ms</strong> (&sigma; = 6 &micro;s) vs the 2.946 ms GDDR7 lower bound (<strong>1,642 GB/s = 91.6%</strong> attainment;
-          <strong>6.91&times;</strong> vs 64-thread CPU, <strong>217.8&times;</strong> vs 1-thread CPU). An earlier run (<code>VOID-opus-5-5-q1-1</code>) was voided after 1 min for reading auto-memory; the launcher was fixed to isolate <code>~/.claude/projects</code>.
+          <strong>Run result (Opus 5.5 max, 2 win, 51.1 active min):</strong>
+          Merrill&ndash;Garland <strong>Merge-Path SpMV</strong> with guided spans, 16-byte L2 evict-first loads, and a 1.1 &micro;s carry fixup hit
+          <strong>0.320 ms</strong> (0.0% spread across 2 processes) vs 0.303 ms GDDR7 bound (<strong>1,695.5 GB/s = 94.6%</strong>,
+          <strong>10.9&times;</strong> vs 64T CPU, <strong>81.3&times;</strong> vs 1T CPU).
         </p>
       </div>
 
       <div class="case-card">
         <div class="case-card-head">
-          <h3>2. <code>version-lookup</code> &middot; Ordered Batch MVCC Version Lookup</h3>
+          <h3>2. <code>tpch-q1</code> &middot; Columnar SQL Pricing Summary (TPC-H Query 1)</h3>
+          <span class="badge b-pass">91.6% GDDR7 &middot; 10/10 exact</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Executes TPC-H Query 1 over a columnar <code>lineitem</code> table of
+          <strong>240 million rows</strong> (5.28 GB): filter <code>l_shipdate &le; cutoff</code>, group by
+          <code>(l_returnflag, l_linestatus)</code> (&le;6 groups), and compute exact 64-bit integer <code>SUM</code>/<code>COUNT</code>
+          and bit-exact IEEE <code>double</code> averages.
+        </p>
+        <div class="case-io">
+          <strong>Inputs (22 B/row):</strong> qty, price, disc, tax, flag, status, shipdate, cutoff &rarr; <strong>Output:</strong> &le;6 sorted groups<br>
+          <strong>Why it matters:</strong> Pure memory-bandwidth analytics kernel (AI = 0.45 F/B) testing vectorized streaming, filtering, and zero-spill reduction.
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:#374151">
+          <strong>Run result (Opus 5.5 max, 2 win, 52.3 active min):</strong>
+          <strong>3.216 ms</strong> (&sigma; = 6 &micro;s) vs 2.946 ms GDDR7 bound (<strong>1,642 GB/s = 91.6%</strong>;
+          <strong>6.91&times;</strong> vs 64T CPU, <strong>217.8&times;</strong> vs 1T CPU). Goals-v10 L2 complete (0 bugs).
+        </p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>3. <code>tpch-q3</code> &middot; 3-Table SQL Join, Group &amp; Sort (TPC-H Query 3)</h3>
+          <span class="badge b-warn">9/9 exact &middot; re-verify queued</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Joins three columnar tables (<code>customer</code>, <code>orders</code>,
+          <code>lineitem</code>; SF20 = 3M / 30M / 120M rows) on arbitrary unsorted <code>int32</code> keys, filters by segment
+          and dates, sums exact 64-bit revenue per order, and returns all qualifying rows sorted by
+          <code>(revenue DESC, orderdate ASC, orderkey ASC)</code>.
+        </p>
+        <div class="case-io">
+          <strong>Pipeline:</strong> 512-part customer hash &rarr; warp-reserved orders &rarr; 2048-part 32B-sector order hash &rarr; lineitem probes &rarr; 16K-bin rank sort (1 CUDA graph)<br>
+          <strong>Why it matters:</strong> End-to-end multi-stage database operator balancing DRAM streaming against random 32B L2 probe throughput (~130 G/s).
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:#374151">
+          <strong>Run result (Opus 5.5 max, 4 win, 121.5 active min):</strong>
+          Passed <strong>9/9 exact</strong> (including SF20 scrambled: 227,091 rows). Initial verifier flagged a false positive in phase-check
+          (missed CUDA graph nodes); <code>reverify-after-queue.sh</code> is queued to record official timing (agent self-reported <strong>1.20–1.21 ms</strong> rested / <strong>~1.38 ms</strong> sustained vs ~5–6 s CPU).
+        </p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>4. <code>version-lookup</code> &middot; Ordered Batch MVCC Version Lookup</h3>
           <span class="badge b-info">1.32–1.36&times; vs CUB &middot; no GPU in dev</span>
         </div>
         <p style="margin:0;font-size:0.89rem">
-          <strong>What it computes:</strong> Models the core visibility problem of deterministic multi-version databases (MVCC).
-          Given an initial dense table <code>initial[K]</code> (<code>K = 65,536</code> keys) and an ordered batch of
-          <code>N = 1,048,576</code> reads and writes, every read at position <code>i</code> must return the newest value written to
-          <code>key[i]</code> <em>strictly before</em> <code>i</code> (or <code>initial[key[i]]</code> if unwritten), plus the final state <code>final[K]</code>.
+          <strong>What it computes:</strong> Models deterministic MVCC visibility: given <code>initial[K]</code> (<code>K = 65,536</code>)
+          and an ordered batch of <code>N = 1,048,576</code> reads/writes, every read returns the newest value written to its key
+          <em>strictly before</em> that position, plus the final state <code>final[K]</code>.
         </p>
         <div class="case-io">
-          <strong>Inputs:</strong> initial[K], key[N] &isin; [0, K), op[N] &isin; {0:read, 1:write}, value[N]<br>
-          <strong>Outputs:</strong> answer[N] (visible value on reads, 0 on writes), final[K] (post-batch table)<br>
-          <strong>Why it matters:</strong> Irregular, data-dependent grouping/ordering/prefix-max problem where agents must invent data structures (e.g., histogram/bucketed sort or parallel scan) rather than tile nested loops.
+          <strong>Inputs:</strong> initial[K], key[N], op[N], value[N] &rarr; <strong>Outputs:</strong> answer[N], final[K] (all signed int32 valid)<br>
+          <strong>Why it matters:</strong> Irregular data-dependent grouping &amp; prefix-max problem requiring custom data structures.
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
-          <strong>Run result (Fresh Codex agent, 4.9 active min, zero GPU access during development):</strong>
-          Passed 9/9 edge cases and beat the CUB radix-sort + segmented-scan reference on all 3 workloads:
-          <code>uniform</code> <strong>0.0725</strong> vs 0.0965 ms (<strong>1.33&times;</strong>),
-          <code>visible</code> <strong>0.0682</strong> vs 0.0897 ms (<strong>1.32&times;</strong>),
-          <code>overwritten</code> <strong>0.0659</strong> vs 0.0895 ms (<strong>1.36&times;</strong>).
+          <strong>Run result (Fresh Codex agent, 4.9 active min, zero GPU in dev):</strong>
+          Passed 9/9 edge cases exact and beat CUB radix-sort + segmented-scan on all 3 workloads (<strong>0.0659–0.0725 ms</strong>,
+          <strong>1.32–1.36&times;</strong>). Goals-v10 L2 complete (0 bugs).
         </p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>5. <code>sw</code> &middot; Smith-Waterman Protein DB Search (Gotoh Affine Gaps)</h3>
+          <span class="badge b-warn">In progress &middot; resumes 18:22 JST</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Exact local sequence alignment score (Gotoh affine gap recurrence) for every query
+          protein against every target sequence (24-residue alphabet, arbitrary <code>int8</code> substitution matrix, lengths from 1 to tens of thousands).
+        </p>
+        <div class="case-io">
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 1 ran 13:32&ndash;14:21 JST (<strong>49.5 min</strong>, wrote 18.4 KB <code>solution.cu</code>, tuning registers 70&ndash;255), hit 5-hour Claude usage limit, sleeping automatically until <strong>18:22 JST</strong> for Window 2.
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-head">
+          <h3>6. <code>bfs</code> &middot; Undirected CSR Breadth-First Search</h3>
+          <span class="badge b-muted">Queued next</span>
+        </div>
+        <p style="margin:0;font-size:0.89rem">
+          <strong>What it computes:</strong> Exact shortest-path hop level <code>level[v]</code> from a source vertex on arbitrary
+          undirected CSR graphs (power-law, high-diameter grids, disconnected components, isolated vertices).
+        </p>
+        <div class="case-io">
+          <strong>Status:</strong> Queued in <code>run-queue.sh</code> immediately behind <code>sw</code> (starts automatically once <code>sw</code> completes &amp; verifies).
+        </div>
       </div>
     </div>
 
     <div class="notice">
-      <strong>Companion CPU Pilot (<code>mvdcc-pilot-20261201-7HJuv8</code>):</strong>
-      Separate from the two GPU cases above, we also built a CPU concurrency-control scientific-method pilot comparing
-      <strong>Serval</strong> vs <strong>Cheetah</strong> (+ forced-materialization ablation) in <code>TonyLi15/mvdcc</code>.
-      Database calibration completed across <strong>640 fresh processes</strong> (10.49M read checks verified exact, confirming 1,024 vs 2,048 version allocations at <code>p=0</code> vs <code>p=1</code>); the blinded Claude experimenter trial is pending sandbox network/DNS access.
+      <strong>Organization &amp; Companion CPU Pilot (<code>~/standalone-cases/</code>):</strong>
+      Finished standalone pilots have been consolidated into <code>~/standalone-cases/</code> (<code>version-lookup/</code> and
+      <code>mvdcc-pilot/</code>, plus a symlink to <code>~/optbench-mini</code> which stays in place until the live queue finishes).
+      In <code>mvdcc-pilot</code> (CPU concurrency control, <strong>Serval</strong> vs <strong>Cheetah</strong> in <code>TonyLi15/mvdcc</code>),
+      calibration completed across <strong>640 fresh processes</strong> (10.49M read checks verified exact); the blinded Claude trial awaits sandbox DNS.
     </div>
   </section>
 
@@ -1217,6 +1338,38 @@
             <td><span class="badge b-pass">done (0 G10 bugs)</span></td>
             <td><span class="badge b-muted">not needed (0 claims)</span></td>
           </tr>
+          <tr>
+            <td class="mono">spmv (optbench-mini)</td>
+            <td><span class="badge b-pass">frozen (51.1m)</span></td>
+            <td><span class="badge b-pass">pass (8/8 · 94.6%)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
+          </tr>
+          <tr>
+            <td class="mono">tpch-q3 (optbench-mini)</td>
+            <td><span class="badge b-pass">frozen (121.5m)</span></td>
+            <td><span class="badge b-warn">9/9 exact · re-verify</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits re-verify/L2</span></td>
+          </tr>
+          <tr>
+            <td class="mono">sw (optbench-mini)</td>
+            <td><span class="badge b-warn">running (Win 1: 49.5m)</span></td>
+            <td><span class="badge b-muted">resumes 18:22 JST</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+          </tr>
+          <tr>
+            <td class="mono">bfs (optbench-mini)</td>
+            <td><span class="badge b-muted">queued after sw</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -1447,6 +1600,119 @@ const RUNS = [
       "L2 G1/G7: Three-path size dispatch; large-key path packs (key<<32)|(op<<31)|i into u64 and sorts only [32, 32+key_bits) (2 radix passes at K=64K), replaces full-N ExclusiveScanByKey with a 1,024-entry tile max-scan, and fuses intra-warp/tile/cross-tile resolution + scatter into finish_sorted (small-key path uses 33-word bank-padded warp bitmasks).",
       "L2 G8/G9/G10: clean (no-finding), exact signed int32 with no data sentinels (INT32_MIN..-1..INT32_MAX all safe), 0 bugs on allowed inputs (working set ~32.5 MiB fits inside 128 MiB L2)."
     ]
+  },
+  {
+    id: "spmv",
+    label: "spmv · CSR SpMV (circuit5M)",
+    short: "spmv (optbench-mini)",
+    suite: "standalone",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "5.56M rows, 59.5M nnz (542.9 MB)",
+    verdict: "pass",
+    verdictText: "PASS (8/8)",
+    meas_ms: 0.3202,
+    cv: 0.0028,
+    wm_final: { name: "kit-bound", flops: 1.19049e8, bytes: 542894244, bound_ms: 0.3030, binding: "memory", ai: 0.2193, eff_tflops: 0.3718, eff_gbs: 1695.5, att: 0.302954 / 0.320193 },
+    wm_l1:    { name: "kit-bound", flops: 1.19049e8, bytes: 542894244, bound_ms: 0.3030, binding: "memory", ai: 0.2193, eff_tflops: 0.3718, eff_gbs: 1695.5, att: 0.302954 / 0.320193 },
+    cpu_s: 0.003486, cpu_threads: 64, speedup_cpu: 10.89,
+    flags: ["optbench-mini", "merge-path", "0.0%-spread"],
+    cat: "standalone",
+    steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 51.1, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
+    cache_read_m: null, out_k: null,
+    l2_status: "Finished & verified PASS (8/8); trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
+    notes: [
+      "Merrill-Garland Merge-Path SpMV (128x7=896 items/tile) with guided self-scheduling spans, 16-byte aligned L2 evict-first loads, L1-allocating x gathers, block segmented scan, and 1.1 us atomic carry fixup kernel.",
+      "Passed 8/8 instances (worst error/bound 0.481 on circuit5M; 0.509 overall). Measured 0.320 ms across 2 fresh processes (0.3202, 0.3201 ms; 0.03% spread) = 94.6% GDDR7 roofline (1,695.5 GB/s, 1.057x bound), 10.9x vs 64T CPU and 81.3x vs 1T CPU.",
+      "Agent explicitly avoided cross-call L2 persisting-window pinning as violating the recompute-everything rule."
+    ]
+  },
+  {
+    id: "tpch-q3",
+    label: "tpch-q3 · TPC-H Query 3",
+    short: "tpch-q3 (re-verify)",
+    suite: "standalone",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "SF20 scrambled (120M LI, 30M O, 3M C)",
+    verdict: "reverify",
+    verdictText: "9/9 exact (re-verify)",
+    meas_ms: null,
+    cv: null,
+    wm_final: { name: "kit-bound", flops: null, bytes: null, bound_ms: null, binding: "DRAM + L2 probes", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "kit-bound", flops: null, bytes: null, bound_ms: null, binding: "DRAM + L2 probes", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: null, cpu_threads: null, speedup_cpu: null,
+    ref_speedup: "~1.20–1.38 ms (self)",
+    flags: ["optbench-mini", "cuda-graph-phase-reverify", "9/9-exact"],
+    cat: "standalone",
+    steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 121.5, llm_min: null, tool_min: null, unattr_min: null, windows: 4,
+    cache_read_m: null, out_k: null,
+    l2_status: "Agent finished (4 win, 121.5m); auto-reverify queued after sw/bfs",
+    bugv_status: "Awaits re-verify & L2",
+    notes: [
+      "Passed 9/9 correctness instances exact (including scored SF20 scrambled: 227,091 rows exact match).",
+      "Initial verify.py marked fail solely due to a verifier bug: phase check missed kernels inside cudaGraphLaunch ('pb_compute launched no kernel'). vlib.py was fixed and reverify-after-queue.sh (PID 3137935) will record official timing once run-queue.sh finishes.",
+      "Single CUDA graph pipeline: 512-partition customer hash -> warp-reserved order regions -> 2048-partition 32B-sector order hash -> lineitem probes -> 16K-bin normalized-key rank sort. Self-reported SF20 scrambled: 1.20-1.21 ms rested / ~1.38 ms sustained vs ~5-6 s CPU."
+    ]
+  },
+  {
+    id: "sw",
+    label: "sw · Smith-Waterman (Gotoh)",
+    short: "sw (running · Win 1)",
+    suite: "standalone",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "protein DB (Gotoh affine gaps)",
+    verdict: "running",
+    verdictText: "RUNNING (Win 1 done)",
+    meas_ms: null,
+    cv: null,
+    wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: null, cpu_threads: null, speedup_cpu: null,
+    ref_speedup: "resumes 18:22 JST",
+    flags: ["optbench-mini", "live-queue", "quota-sleep"],
+    cat: "standalone",
+    steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 49.5, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
+    cache_read_m: null, out_k: null,
+    l2_status: "Active in run-queue.sh (PID 2952428); sleeping for 5h limit until 18:22 JST",
+    bugv_status: "—",
+    notes: [
+      "Window 1 ran 2026-12-03 13:32 to 14:21 JST (49.5 active min), wrote an 18.4 KB solution.cu, and was inspecting register counts (70-255 regs) when it hit the 5-hour Claude usage limit.",
+      "run-queue.sh will automatically resume Window 2 at 18:22 JST and verify on completion."
+    ]
+  },
+  {
+    id: "bfs",
+    label: "bfs · Undirected CSR BFS",
+    short: "bfs (queued)",
+    suite: "standalone",
+    agent: "Opus 5.5 max (Claude Code)",
+    harness: "claude-code",
+    shape: "undirected CSR graph",
+    verdict: "queued",
+    verdictText: "QUEUED",
+    meas_ms: null,
+    cv: null,
+    wm_final: { name: "queued", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "queued", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: null, cpu_threads: null, speedup_cpu: null,
+    ref_speedup: "queued after sw",
+    flags: ["optbench-mini", "queued"],
+    cat: "standalone",
+    steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 0, llm_min: null, tool_min: null, unattr_min: null, windows: 0,
+    cache_read_m: null, out_k: null,
+    l2_status: "Queued behind sw in run-queue.sh",
+    bugv_status: "—",
+    notes: [
+      "Exact shortest-path level BFS on arbitrary undirected CSR graphs (power-law, high-diameter grids, disconnected components).",
+      "Queued in /home/tony_li/optbench-mini/common/run-queue.sh immediately after sw completes."
+    ]
   }
 ];
 
@@ -1461,7 +1727,11 @@ function renderTable() {
     const isSel = r.id === selectedId;
     const vBadge = r.verdict === "pass"
       ? (wm.att && wm.att >= 1 ? `<span class="badge b-super">${r.verdictText}</span>` : `<span class="badge b-pass">${r.verdictText}</span>`)
-      : `<span class="badge b-fail">${r.verdictText}</span>`;
+      : r.verdict === "fail"
+        ? `<span class="badge b-fail">${r.verdictText}</span>`
+        : r.verdict === "queued"
+          ? `<span class="badge b-muted">${r.verdictText}</span>`
+          : `<span class="badge b-warn">${r.verdictText}</span>`;
     const attBar = wm.att == null
       ? `<span class="mono" style="color:var(--muted)">—</span>`
       : `<div class="att-bar-wrap">
@@ -1471,8 +1741,8 @@ function renderTable() {
     const vsCpu = r.speedup_cpu ? `${r.speedup_cpu.toFixed(1)}&times; (${r.cpu_threads}T)` : (r.ref_speedup || "—");
     const flagsHtml = r.flags.map(f => {
       const cls = f.includes("fail") || f.includes("invalid") ? "b-fail"
-                : f.includes("reduced") || f.includes("inconsistent") ? "b-warn"
-                : f.includes("standalone") ? "b-info" : "b-muted";
+                : f.includes("reduced") || f.includes("inconsistent") || f.includes("reverify") || f.includes("live") || f.includes("quota") ? "b-warn"
+                : f.includes("standalone") || f.includes("optbench-mini") ? "b-info" : "b-muted";
       return `<span class="badge ${cls}" style="margin:0 3px 3px 0">${f}</span>`;
     }).join("");
     return `<tr class="clickable" data-id="${r.id}" style="${isSel ? 'background:var(--njs-mint-wash)' : ''}">
@@ -1506,7 +1776,7 @@ function renderDetail() {
     <div class="detail-head">
       <h3>${r.label} <span class="mono" style="font-weight:400;color:var(--muted)">(${r.shape})</span></h3>
       <div>
-        <span class="badge ${r.verdict === 'pass' ? 'b-pass' : 'b-fail'}">${r.verdictText}</span>
+        <span class="badge ${r.verdict === 'pass' ? 'b-pass' : (r.verdict === 'fail' ? 'b-fail' : (r.verdict === 'queued' ? 'b-muted' : 'b-warn'))}">${r.verdictText}</span>
         ${wm.att != null ? `<span class="badge ${wm.att >= 1 ? 'b-super' : 'b-info'}">Roofline (${wm.name}): ${fmtAtt(wm.att)}</span>` : ""}
       </div>
     </div>
@@ -1514,7 +1784,7 @@ function renderDetail() {
       <div>
         <strong>Performance &amp; Roofline (${wm.name})</strong>
         <ul>
-          <li>Measured <code>pb_compute</code>: <strong>${r.meas_ms != null ? r.meas_ms.toFixed(r.meas_ms < 1 ? 4 : 3) + " ms" : "not measured (crashed)"}</strong>${r.cv != null ? ` (CV ${r.cv.toFixed(4)})` : ""}</li>
+          <li>Measured <code>pb_compute</code>: <strong>${r.meas_ms != null ? r.meas_ms.toFixed(r.meas_ms < 1 ? 4 : 3) + " ms" : (r.verdict === "fail" ? "not measured (crashed)" : "pending official verify")}</strong>${r.cv != null ? ` (CV ${r.cv.toFixed(4)})` : ""}</li>
           <li>Roofline bound: <strong>${wm.bound_ms != null && wm.att != null ? wm.bound_ms.toFixed(3) + " ms (" + wm.binding + ")" : "n/a"}</strong></li>
           <li>Arithmetic intensity: <strong>${wm.ai != null ? wm.ai.toFixed(2) + " FLOP/B" : "n/a"}</strong> (ridge 61.38 FLOP/B)</li>
           <li>Achieved rate: <strong>${wm.eff_tflops != null ? wm.eff_tflops.toFixed(2) + " TFLOP/s" : "—"}</strong> · <strong>${wm.eff_gbs != null ? wm.eff_gbs.toFixed(1) + " GB/s" : "—"}</strong></li>
@@ -1524,9 +1794,9 @@ function renderDetail() {
       <div>
         <strong>Trace, Level 2 &amp; Bug Verifier</strong>
         <ul>
-          <li>Trace (<code>steps.v3</code>): <strong>${r.steps}</strong> steps, <strong>${r.segs}</strong> segs, <strong>${r.errors}</strong> errors, <strong>${r.enum_steps}/${r.shell_steps}</strong> enum loops</li>
-          <li>Active time: <strong>${r.active_min.toFixed(1)} min</strong> (LLM ${r.llm_min.toFixed(1)}m / tool ${r.tool_min.toFixed(1)}m / ${r.windows} win)</li>
-          <li>Tokens: <strong>${r.cache_read_m.toFixed(1)}M</strong> cache read · <strong>${r.out_k.toFixed(1)}k</strong> output</li>
+          <li>Trace (<code>steps.v3</code>): ${r.steps != null ? `<strong>${r.steps}</strong> steps, <strong>${r.segs}</strong> segs, <strong>${r.errors}</strong> errors, <strong>${r.enum_steps}/${r.shell_steps}</strong> enum loops` : "not preprocessed yet"}</li>
+          <li>Active time: <strong>${r.active_min != null ? r.active_min.toFixed(1) + " min" : "—"}</strong>${r.llm_min != null ? ` (LLM ${r.llm_min.toFixed(1)}m / tool ${r.tool_min.toFixed(1)}m / ${r.windows} win)` : ` (${r.windows} win)`}</li>
+          <li>Tokens: ${r.cache_read_m != null ? `<strong>${r.cache_read_m.toFixed(1)}M</strong> cache read · <strong>${r.out_k.toFixed(1)}k</strong> output` : "not preprocessed yet"}</li>
           <li>Level-2 analysis: ${r.l2_status}</li>
           <li>Bug Verifier: <strong>${r.bugv_status}</strong></li>
         </ul>
@@ -1545,14 +1815,14 @@ function renderTraceTable() {
     <tr>
       <td><strong>${r.label}</strong></td>
       <td class="mono">${r.harness}</td>
-      <td class="num">${r.steps}</td>
-      <td class="num">${r.segs}</td>
-      <td class="num">${r.errors}</td>
-      <td class="num">${r.enum_steps} / ${r.shell_steps} (${r.shell_steps ? Math.round(100 * r.enum_steps / r.shell_steps) : 0}%)</td>
-      <td class="num">${r.sass} / ${r.ptxas}</td>
-      <td class="num">${r.active_min.toFixed(1)}</td>
-      <td class="num">${r.llm_min.toFixed(1)} / ${r.tool_min.toFixed(1)}</td>
-      <td class="num">${r.cache_read_m.toFixed(1)}M / ${r.out_k.toFixed(1)}k</td>
+      <td class="num">${r.steps != null ? r.steps : "—"}</td>
+      <td class="num">${r.segs != null ? r.segs : "—"}</td>
+      <td class="num">${r.errors != null ? r.errors : "—"}</td>
+      <td class="num">${r.enum_steps != null ? `${r.enum_steps} / ${r.shell_steps} (${r.shell_steps ? Math.round(100 * r.enum_steps / r.shell_steps) : 0}%)` : "pending"}</td>
+      <td class="num">${r.sass != null ? `${r.sass} / ${r.ptxas}` : "—"}</td>
+      <td class="num">${r.active_min ? r.active_min.toFixed(1) : "—"}</td>
+      <td class="num">${r.llm_min != null ? `${r.llm_min.toFixed(1)} / ${r.tool_min.toFixed(1)}` : `${r.windows} win`}</td>
+      <td class="num">${r.cache_read_m != null ? `${r.cache_read_m.toFixed(1)}M / ${r.out_k.toFixed(1)}k` : "—"}</td>
     </tr>
   `).join("");
 }
@@ -1562,17 +1832,17 @@ function drawRoofline() {
   const W = 920, H = 440, pad = { l: 74, r: 34, t: 32, b: 56 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
-  // Log ranges: AI [0.25, 10000], Perf [0.4, 200] TFLOP/s
-  const xMin = Math.log10(0.25), xMax = Math.log10(10000);
-  const yMin = Math.log10(0.4),  yMax = Math.log10(200);
+  // Log ranges: AI [0.15, 10000], Perf [0.25, 200] TFLOP/s
+  const xMin = Math.log10(0.15), xMax = Math.log10(10000);
+  const yMin = Math.log10(0.25), yMax = Math.log10(200);
   const sx = v => pad.l + (Math.log10(v) - xMin) / (xMax - xMin) * pw;
   const sy = v => pad.t + (1 - (Math.log10(v) - yMin) / (yMax - yMin)) * ph;
 
   let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
 
   // Subtle gridlines
-  const xTicks = [0.5, 1, 2, 5, 10, 20, 50, 100, 500, 1000, 5000];
-  const yTicks = [0.5, 1, 2, 5, 10, 20, 50, 100, 200];
+  const xTicks = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 500, 1000, 5000];
+  const yTicks = [0.3, 0.5, 1, 2, 5, 10, 20, 50, 100, 200];
   xTicks.forEach(x => {
     const px = sx(x);
     out += `<line x1="${px}" y1="${pad.t}" x2="${px}" y2="${H - pad.b}" stroke="#f1f5f9" stroke-width="1"/>`;
@@ -1592,8 +1862,8 @@ function drawRoofline() {
 
   // Shaded feasible region under roofline
   const ridge = PEAKS.ridge; // 61.38
-  const x0 = 0.25, y0 = x0 * 1.792; // 0.448 TFLOP/s at AI=0.25
-  const poly = `${sx(x0)},${sy(0.4)} ${sx(x0)},${sy(y0)} ${sx(ridge)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(0.4)}`;
+  const x0 = 0.15, y0 = x0 * 1.792; // 0.2688 TFLOP/s at AI=0.15
+  const poly = `${sx(x0)},${sy(0.25)} ${sx(x0)},${sy(y0)} ${sx(ridge)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(PEAKS.fp32_tflops)} ${sx(10000)},${sy(0.25)}`;
   out += `<polygon points="${poly}" fill="#F2FBF7" opacity="0.7"/>`;
 
   // Roofline boundary (GDDR7 slope + 110 TFLOP/s FP32 ceiling)
@@ -1616,11 +1886,12 @@ function drawRoofline() {
 
   // Points (use final work models)
   const pts = [
-    { r: RUNS[0], ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 18, anchor: "end", label: "case-01 floyd-warshall (24.3% FP32 / 89.5% 300W)" },
-    { r: RUNS[2], ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
-    { r: RUNS[3], ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
-    { r: RUNS[4], ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
-    { r: RUNS[5], ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 standalone (91.6% GDDR7)" }
+    { r: RUNS.find(x => x.id === "case-01"), ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 18, anchor: "end", label: "case-01 floyd-warshall (24.3% FP32 / 89.5% 300W)" },
+    { r: RUNS.find(x => x.id === "case-18"), ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
+    { r: RUNS.find(x => x.id === "case-19"), ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
+    { r: RUNS.find(x => x.id === "case-28"), ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
+    { r: RUNS.find(x => x.id === "tpch-q1"), ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
+    { r: RUNS.find(x => x.id === "spmv"),    ai: 0.219,  perf: 0.372,  color: "#1d4ed8", dx: 12,  dy: 5,   anchor: "start", label: "spmv circuit5M (94.6% GDDR7)" }
   ];
 
   // Vertical drop line for seidel-2d showing 5.94x jump above GDDR7 slope
@@ -1630,7 +1901,7 @@ function drawRoofline() {
 
   pts.forEach(p => {
     const cx = sx(p.ai), cy = sy(p.perf);
-    const tip = `${p.r.label}&#10;Shape: ${p.r.shape}&#10;Measured: ${p.r.meas_ms} ms&#10;AI: ${p.ai.toFixed(2)} FLOP/B · Perf: ${p.perf.toFixed(2)} TFLOP/s&#10;Attainment: ${fmtAtt(p.r.wm_final.att)}`;
+    const tip = `${p.r.label}&#10;Shape: ${p.r.shape}&#10;Measured: ${p.r.meas_ms} ms&#10;AI: ${p.ai.toFixed(2)} FLOP/B · Perf: ${p.perf.toFixed(3)} TFLOP/s&#10;Attainment: ${fmtAtt(p.r.wm_final.att)}`;
     out += `<g class="pt" data-tip="${tip}" style="cursor:pointer" data-id="${p.r.id}">
       <circle cx="${cx}" cy="${cy}" r="6.5" fill="${p.color}" stroke="#ffffff" stroke-width="1.8"/>
       <text x="${cx + p.dx}" y="${cy + p.dy}" text-anchor="${p.anchor}" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="${p.color}">${p.label}</text>
@@ -1639,12 +1910,12 @@ function drawRoofline() {
 
   // Legend
   const lx = pad.l + 12, ly = pad.t + 14;
-  out += `<rect x="${lx - 6}" y="${ly - 12}" width="250" height="76" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
+  out += `<rect x="${lx - 6}" y="${ly - 12}" width="268" height="76" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
   [
     ["#1E6F54", "PolyBench (compute-bound)"],
     ["#0f766e", "PolyBench (temporal blocking > 1×)"],
     ["#b45309", "PolyBench (reduced-precision mma.sync)"],
-    ["#1d4ed8", "Standalone GPU application (tpch-q1)"]
+    ["#1d4ed8", "optbench-mini GPU apps (spmv, tpch-q1)"]
   ].forEach(([c, t], i) => {
     out += `<circle cx="${lx + 6}" cy="${ly + i*17}" r="4.5" fill="${c}"/>`;
     out += `<text x="${lx + 18}" y="${ly + i*17 + 4}" font-family="Source Serif 4,serif" font-size="11.5" fill="#111827">${t}</text>`;
@@ -1656,13 +1927,15 @@ function drawRoofline() {
 
 function drawBars() {
   const svg = document.getElementById("barsSvg");
-  const W = 920, H = 310;
-  const rows = RUNS;
-  const top = 42, rowH = 35;
+  const rows = RUNS.filter(r => r.verdict !== "queued");
+  const top = 42, rowH = 33;
+  const W = 920, H = top + rows.length * rowH + 38;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", String(H));
 
   let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
   out += `<text x="180" y="22" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">ROOFLINE ATTAINMENT (FINAL WORK MODELS)</text>`;
-  out += `<text x="590" y="22" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">ACTIVE SESSION TIME (LLM / TOOL / UNATTR.)</text>`;
+  out += `<text x="590" y="22" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">ACTIVE SESSION TIME (LLM / TOOL / TOTAL)</text>`;
 
   // 100% reference line on left panel (x=180..490, 100% at x=430)
   const bx0 = 180, bw100 = 250;
@@ -1679,13 +1952,19 @@ function drawBars() {
 
   rows.forEach((r, i) => {
     const y = top + i * rowH;
-    out += `<text x="170" y="${y + 16}" text-anchor="end" font-family="Inconsolata,monospace" font-size="12" font-weight="600" fill="#111827">${r.short}</text>`;
+    out += `<text x="170" y="${y + 16}" text-anchor="end" font-family="Inconsolata,monospace" font-size="11.5" font-weight="600" fill="#111827">${r.short}</text>`;
 
     // Left bar: attainment
     const att = r.wm_final.att;
     if (r.verdict === "fail") {
       out += `<rect x="${bx0}" y="${y + 4}" width="66" height="16" fill="#fef2f2" stroke="#fca5a5" rx="1"/>`;
       out += `<text x="${bx0 + 33}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#b91c1c">L1 FAIL</text>`;
+    } else if (r.verdict === "reverify") {
+      out += `<rect x="${bx0}" y="${y + 4}" width="142" height="16" fill="#fffbeb" stroke="#fcd34d" rx="1"/>`;
+      out += `<text x="${bx0 + 71}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#b45309">9/9 exact · re-verify</text>`;
+    } else if (r.verdict === "running") {
+      out += `<rect x="${bx0}" y="${y + 4}" width="142" height="16" fill="#fffbeb" stroke="#fcd34d" rx="1"/>`;
+      out += `<text x="${bx0 + 71}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#b45309">running (resumes 18:22)</text>`;
     } else if (att == null) {
       out += `<rect x="${bx0}" y="${y + 4}" width="118" height="16" fill="#eff6ff" stroke="#bfdbfe" rx="1"/>`;
       out += `<text x="${bx0 + 59}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1d4ed8">1.32–1.36× CUB</text>`;
@@ -1698,27 +1977,38 @@ function drawBars() {
       out += `<text x="${bx0 + fillW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11.5" font-weight="700" fill="${att >= 1 ? '#1E6F54' : '#111827'}">${lbl}</text>`;
     }
 
-    // Right stacked bar: LLM wait + tool run + unattributed
-    const llmW = (r.llm_min / maxMin) * tw;
-    const toolW = (r.tool_min / maxMin) * tw;
-    const unW = (r.unattr_min / maxMin) * tw;
-    const tip = `${r.label}&#10;Active: ${r.active_min.toFixed(1)} min&#10;LLM wait: ${r.llm_min.toFixed(1)} min&#10;Tool run: ${r.tool_min.toFixed(1)} min&#10;Unattributed: ${r.unattr_min.toFixed(1)} min`;
-    out += `<g class="pt" data-tip="${tip}" data-id="${r.id}" style="cursor:pointer">
-      <rect x="${tx0}" y="${y + 4}" width="${Math.max(1, llmW)}" height="16" fill="#1E6F54"/>
-      <rect x="${tx0 + llmW}" y="${y + 4}" width="${Math.max(0.5, toolW)}" height="16" fill="#7BCFAE"/>
-      ${unW > 0.5 ? `<rect x="${tx0 + llmW + toolW}" y="${y + 4}" width="${unW}" height="16" fill="#d1d5db"/>` : ""}
-      <text x="${tx0 + llmW + toolW + unW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">${r.active_min.toFixed(0)}m</text>
-    </g>`;
+    // Right stacked bar: LLM wait + tool run + unattributed (or solid blue total if not yet preprocessed)
+    if (r.llm_min != null) {
+      const llmW = (r.llm_min / maxMin) * tw;
+      const toolW = (r.tool_min / maxMin) * tw;
+      const unW = (r.unattr_min / maxMin) * tw;
+      const tip = `${r.label}&#10;Active: ${r.active_min.toFixed(1)} min&#10;LLM wait: ${r.llm_min.toFixed(1)} min&#10;Tool run: ${r.tool_min.toFixed(1)} min&#10;Unattributed: ${r.unattr_min.toFixed(1)} min`;
+      out += `<g class="pt" data-tip="${tip}" data-id="${r.id}" style="cursor:pointer">
+        <rect x="${tx0}" y="${y + 4}" width="${Math.max(1, llmW)}" height="16" fill="#1E6F54"/>
+        <rect x="${tx0 + llmW}" y="${y + 4}" width="${Math.max(0.5, toolW)}" height="16" fill="#7BCFAE"/>
+        ${unW > 0.5 ? `<rect x="${tx0 + llmW + toolW}" y="${y + 4}" width="${unW}" height="16" fill="#d1d5db"/>` : ""}
+        <text x="${tx0 + llmW + toolW + unW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">${r.active_min.toFixed(0)}m</text>
+      </g>`;
+    } else {
+      const totW = Math.max(2, (r.active_min / maxMin) * tw);
+      const tip = `${r.label}&#10;Active window total: ${r.active_min.toFixed(1)} min (${r.windows} win)&#10;Trace breakdown pending preprocessing`;
+      out += `<g class="pt" data-tip="${tip}" data-id="${r.id}" style="cursor:pointer">
+        <rect x="${tx0}" y="${y + 4}" width="${totW}" height="16" fill="#93c5fd"/>
+        <text x="${tx0 + totW + 6}" y="${y + 16}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">${r.active_min.toFixed(0)}m</text>
+      </g>`;
+    }
   });
 
   // Right legend
-  const ly = H - 10;
+  const ly = H - 8;
   out += `<rect x="${tx0}" y="${ly - 10}" width="10" height="10" fill="#1E6F54"/>
-          <text x="${tx0 + 14}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">LLM wait</text>
-          <rect x="${tx0 + 84}" y="${ly - 10}" width="10" height="10" fill="#7BCFAE"/>
-          <text x="${tx0 + 98}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">Tool run</text>
-          <rect x="${tx0 + 168}" y="${ly - 10}" width="10" height="10" fill="#d1d5db"/>
-          <text x="${tx0 + 182}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="11" fill="#374151">Unattributed</text>`;
+          <text x="${tx0 + 14}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="10.5" fill="#374151">LLM</text>
+          <rect x="${tx0 + 50}" y="${ly - 10}" width="10" height="10" fill="#7BCFAE"/>
+          <text x="${tx0 + 64}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="10.5" fill="#374151">Tool</text>
+          <rect x="${tx0 + 104}" y="${ly - 10}" width="10" height="10" fill="#d1d5db"/>
+          <text x="${tx0 + 118}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="10.5" fill="#374151">Unattr.</text>
+          <rect x="${tx0 + 174}" y="${ly - 10}" width="10" height="10" fill="#93c5fd"/>
+          <text x="${tx0 + 188}" y="${ly - 1}" font-family="Inconsolata,monospace" font-size="10.5" fill="#374151">Total (new)</text>`;
 
   svg.innerHTML = out;
   attachSvgEvents(svg);
