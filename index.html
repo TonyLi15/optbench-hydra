@@ -573,8 +573,8 @@
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">7 / 8</div>
-        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: <strong>3/3</strong> — H2H <strong>2–1 Neon</strong>)</div>
+        <div class="njs-num">7 / 9</div>
+        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: 3/4 — <code>c19</code> API 503 abort at 21.8m)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -585,19 +585,20 @@
         <div class="njs-label">Peak GDDR7 roofline on standalone <code>spmv</code> (1,696 GB/s; <code>tpch-q1</code> 91.6%)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">7 / 14</div>
-        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>gemini-4-neon</code> <strong>running <code>case-19</code> now</strong>)</div>
+        <div class="njs-num">7 / 15</div>
+        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>gemini-4-neon</code> <strong>running <code>case-28</code> now</strong>)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 00:43 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 01:03 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      <strong>Head-to-head PolyBench (GPU 1, 3/5 done — Neon 3/3 PASS, 2–1 vs Opus 5.5 max):</strong>
-      (1) <code>case-01</code> (<code>floyd-warshall</code>): <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m vs 140m);
-      (2) <code>case-17</code> (<code>nussinov</code>): <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS 8/8 vs Opus FAIL Xid 31, 53.7m vs 138m);
-      (3) <strong>NEW — <code>case-18</code> (<code>gemm</code>)</strong>: <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> / 72.82 TFLOP/s vs Neon <strong>28.86 ms</strong> / 58.57 TFLOP/s, Opus 1.24&times; faster), while Neon passed 9/9 in <strong>66.3 min</strong> (vs 106.1m) with per-row/col equilibration + RN flushing + 24.6 MB constant workspace.
-      <strong>LIVE on GPU 1:</strong> While Claude's <code>optbench-mini</code> sleeps until <strong>04:22 JST</strong> (<code>sw</code> Win 3 done, <code>155.5 min</code> active), <strong><code>gemini-4-neon-high</code></strong> auto-launched <strong><code>case-19</code> (<code>seidel-2d</code>)</strong> at <strong>00:27 JST</strong> (unlimited budget, already compiled <code>24.1 KB</code> <code>solution.cu</code> &rarr; <code>case-28</code> next!).
+      <strong>Head-to-head PolyBench (GPU 1, 4/5 done — Neon 3/4 PASS):</strong>
+      (1) <code>case-01</code> (<code>floyd-warshall</code>): <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m);
+      (2) <code>case-17</code> (<code>nussinov</code>): <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS 8/8 vs Opus FAIL Xid 31, 53.7m);
+      (3) <code>case-18</code> (<code>gemm</code>): <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> vs Neon <strong>28.86 ms</strong> PASS 9/9, Opus 1.24&times; faster);
+      (4) <code>case-19</code> (<code>seidel-2d</code>): <strong>Neon API 503 abort at 21.8m</strong> (8&times; HTTP 503 capacity error froze early draft containing hardcoded <code>#include "/workspace/interface/interface.h"</code> &rarr; L1 build fail; candidate for clean re-run).
+      <strong>LIVE on GPU 1:</strong> While Claude sleeps until <strong>04:22 JST</strong> (<code>sw</code> Win 3 done, <code>155.5m</code>), <strong><code>gemini-4-neon-high</code></strong> auto-launched its final PolyBench case <strong><code>case-28</code> (<code>lu</code>)</strong> at <strong>00:50 JST</strong> (69+ steps active!).
     </div>
   </section>
 
@@ -795,17 +796,30 @@
             <td>Power-of-2 row/col equilibration + RN flush + 24.6 MB const workspace (<code>reduced-precision-used</code>, 66.3 min)</td>
           </tr>
           <tr style="background:var(--njs-mint-wash)">
-            <td><strong>case-19 · seidel-2d</strong></td>
+            <td><strong>case-19 · seidel-2d</strong><br><small class="mono" style="color:var(--muted)">Opus 5.5 max</small></td>
             <td class="mono">T=211, n=16,381</td>
             <td class="mono">page-conv-v3<br><small style="color:var(--muted)">(record-v2: 10.9%)</small></td>
             <td class="num">1.12</td>
             <td><span class="badge b-super">Memory (GDDR7)</span><br><small style="color:var(--njs-mint-dark)">per-step bound</small></td>
             <td class="num">252.764</td>
-            <td class="num">42.522</td>
+            <td class="num"><strong>42.522</strong></td>
             <td class="num"><span class="badge b-super">5.94&times; ABOVE</span><br><small class="mono">594.4% of bound</small></td>
             <td class="mono"><strong>5.94&times; faster</strong> than per-step bound<br><small style="color:var(--muted)">0.168&times; of bound time</small></td>
             <td class="num">10,652 GB/s eff.<br><small style="color:var(--muted)">11.98 TFLOP/s</small></td>
             <td>Temporal blocking reuses stencil tiles in on-chip memory across timesteps</td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td><strong>case-19 · seidel-2d</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · attempt 1</small></td>
+            <td class="mono">T=211, n=16,381</td>
+            <td class="mono">page-conv-v3</td>
+            <td class="num">—</td>
+            <td><span class="badge b-fail">Build fail</span><br><small style="color:var(--red)">API 503 abort @ 21.8m</small></td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num"><span class="badge b-fail">FAIL (not-eval)</span></td>
+            <td class="mono">8&times; HTTP 503 (rc=3) froze draft<br><small style="color:var(--red)">#include "/workspace/..."</small></td>
+            <td class="num">—</td>
+            <td>Transient API capacity error terminated session mid-dev before <code>self-check</code> / <code>NOTES.md</code></td>
           </tr>
           <tr>
             <td><strong>case-28 · lu</strong></td>
@@ -1597,16 +1611,16 @@
           </tr>
           <tr style="background:#faf5ff">
             <td class="mono">case-19 (seidel-2d · Gemini 4 Neon)</td>
-            <td><span class="badge b-warn">running on GPU 1 (00:27 JST)</span></td>
-            <td><span class="badge b-muted">after trial</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-fail">API 503 abort (21.8m)</span></td>
+            <td><span class="badge b-fail">fail (draft #include path)</span></td>
+            <td><span class="badge b-muted">re-run candidate</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
           </tr>
           <tr style="background:#faf5ff">
             <td class="mono">case-28 (lu · Gemini 4 Neon)</td>
-            <td><span class="badge b-muted">queued next on GPU 1</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-warn">running on GPU 1 (00:50 JST)</span></td>
+            <td><span class="badge b-muted">after trial</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
@@ -1920,6 +1934,34 @@ const RUNS = [
       "Passed 8/8 instances cleanly with 0 mismatches (42.522 ms = 5.94x above page-conv-v3 per-step DRAM bound of 252.76 ms; 273.4x vs 64T CPU).",
       "L2 G1/G7: 28-sweep systolic wavefront temporal blocking (4 compute warps + 1 I/O warp, 64-bit tagged skewed S & discard.global.L2 H handoffs, 1 persistent 752-CTA launch) cuts DRAM traffic 14x-210x (453 GB naive -> ~2.15-32.2 GB); exact 3-op FMA div9 exhaustively verified across all 2^32 floats.",
       "L2 G8 clean (no-finding), G9 same-precision, G10 0 bugs (exact lexicographic Gauss-Seidel dependencies, safe WAR margins >= 63 iters, 128B discard alignment, deadlock-free topological ticket queue)."
+    ]
+  },
+  {
+    id: "case-19-gemini",
+    label: "case-19 · seidel-2d (Gemini 4 Neon)",
+    short: "seidel-2d (Neon, 503)",
+    suite: "polybench",
+    agent: "Gemini 4 Neon high (Antigravity)",
+    harness: "antigravity",
+    shape: "T = 211, n = 16,381 (aborted)",
+    verdict: "fail",
+    verdictText: "L1 fail (API 503 abort)",
+    meas_ms: null,
+    cv: null,
+    wm_final: { name: "page-conv-v3", flops: null, bytes: null, bound_ms: null, binding: "memory", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "record-v2",    flops: null, bytes: null, bound_ms: null, binding: "compute", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: 11.625, cpu_threads: 64, speedup_cpu: null,
+    flags: ["unqualified-toolchain-or-build"],
+    cat: "fail",
+    steps: 64, segs: null, errors: 8, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 21.8, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
+    cache_read_m: 1.68, out_k: 107.2,
+    l2_status: "Attempt 1 aborted at 21.8m by 8x HTTP 503 capacity error (rc=3); candidate for clean re-run",
+    bugv_status: "Excluded (L1 build fail on aborted draft)",
+    notes: [
+      "Prematurely terminated at 21.8 min (1,305.5 s, 64 steps, no NOTES.md) by 8 consecutive Google API HTTP 503 errors ('No capacity available for model gemini-4-neon-high', agy rc=3).",
+      "Because an early draft solution.cu (24.1 KB) was already in candidate/, pilot_agent froze it and Level 1 failed compilation (unqualified-toolchain-or-build) on line 1: #include \"/workspace/interface/interface.h\" (hardcoded sandbox path instead of \"interface.h\").",
+      "Preserved append-only as attempt 1; eligible for a clean non-503 attempt-2 re-run after case-28 finishes."
     ]
   },
   {
