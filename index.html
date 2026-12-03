@@ -586,17 +586,17 @@
       </div>
       <div class="njs-card">
         <div class="njs-num">7 / 13</div>
-        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>gemini-4-neon</code> <strong>running <code>case-18</code> now</strong>)</div>
+        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>case-18</code> Neon W1 checkpointed)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 22:02 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 23:04 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>Head-to-head PolyBench (GPU 1):</strong> <strong><code>gemini-4-neon-high</code></strong> is <strong>2–0</strong> vs Opus 5.5 max —
       (1) <strong><code>case-01</code> (<code>floyd-warshall</code>)</strong>: PASS 8/8 in <strong>43.5 min</strong> at <strong>235.75 ms</strong> DS2 (<strong>1.30&times; faster</strong> than Opus's 306.99 ms) / <strong>260.77 ms</strong> <code>v9</code> (<strong>1.32&times; faster</strong>);
-      (2) <strong>NEW — <code>case-17</code> (<code>nussinov</code>)</strong>: <strong>PASS 8/8 bitwise-exact in 53.7 min</strong> at <strong>78.06 ms</strong> on <code>n=16,381</code> (<code>18.77 TOPS</code>, <strong>307&times; vs 64T CPU</strong>, 0 anomalies) where Opus 5.5 max crashed in <code>pb_setup</code> (Xid 31)!
-      <strong>LIVE on GPU 1 (sleep-interleaved scheduler):</strong> Immediately after <code>case-17</code> passed at <strong>21:54 JST</strong>, <strong><code>gemini-4-neon-high</code></strong> auto-launched <strong><code>case-18</code> (<code>gemm</code>)</strong> (<code>soft=52m / hard=67m</code>, capped safely before Claude wakes at <strong>23:22 JST</strong> for <code>sw</code> Win 3 &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify).
+      (2) <strong><code>case-17</code> (<code>nussinov</code>)</strong>: <strong>PASS 8/8 bitwise-exact in 53.7 min</strong> at <strong>78.06 ms</strong> on <code>n=16,381</code> (<code>18.77 TOPS</code>, <strong>307&times; vs 64T CPU</strong>, 0 anomalies) where Opus 5.5 max crashed in <code>pb_setup</code> (Xid 31)!
+      <strong>Active queues on GPU 1 (sleep-interleaved pause/resume):</strong> <code>gemini-4-neon-high</code> <code>case-18</code> (<code>gemm</code>) checkpointed Window 1 cleanly at <strong>22:47 JST</strong> (<code>52.3 min</code> active, 120 steps, resumable) to yield GPU 1 before Claude wakes at <strong>23:22 JST</strong> (<code>sw</code> Win 3 &rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify); <code>case-18</code> Win 2 &rarr; <code>case-19</code> &rarr; <code>case-28</code> will auto-resume immediately on Claude's next usage-limit sleep window or completion.
     </div>
   </section>
 
@@ -1575,8 +1575,8 @@
           </tr>
           <tr style="background:#faf5ff">
             <td class="mono">case-18 (gemm · Gemini 4 Neon)</td>
-            <td><span class="badge b-warn">running on GPU 1 (21:54 JST)</span></td>
-            <td><span class="badge b-muted">after trial</span></td>
+            <td><span class="badge b-warn">paused W1 (52.3m; resumes next sleep)</span></td>
+            <td><span class="badge b-muted">after W2 freeze</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
