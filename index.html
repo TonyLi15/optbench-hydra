@@ -591,10 +591,10 @@
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 18:42 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-03 19:42 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>NEW — Head-to-head on <code>case-01</code> (<code>floyd-warshall</code>, GPU 1):</strong> <strong><code>gemini-4-neon-high</code></strong> (Antigravity <code>agy 1.5.21</code>) passed 8/8 bitwise-exact in <strong>43.5 min</strong> at <strong>235.75 ms</strong> on DS2 (<code>17.37 T upd/s</code>, <strong>1.30&times; faster</strong> than Opus 5.5 max's 306.99 ms) and <strong>260.77 ms</strong> on <code>v9-latency</code> (<strong>1.32&times; faster</strong> than 343.13 ms), using two-level <code>B=1024</code> + <code>256&times;128</code> L2-resident panels.
-      <strong>Active queues on GPU 1:</strong> Claude's <code>optbench-mini</code> queue resumed <code>sw</code> Window 2 on schedule at <strong>18:22 JST</strong> (actively running, ~70m total active; followed by <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify); once complete, <code>gemini-4-neon-high</code> <code>batch-1</code> (<code>case-17/18/19/28</code>) launches automatically.
+      <strong>Active queues on GPU 1:</strong> Claude's <code>optbench-mini</code> queue finished <code>sw</code> Window 2 at <strong>19:28 JST</strong> (<code>116.2 min</code> total active, 37.5 KB <code>solution.cu</code> + 6.9 KB <code>NOTES.md</code> written) and is sleeping until <strong>23:22 JST</strong> for Window 3 wrap-up (&rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify); once complete, <code>gemini-4-neon-high</code> <code>batch-1</code> (<code>case-17/18/19/28</code>) launches automatically.
     </div>
   </section>
 
@@ -848,13 +848,13 @@
             <td class="mono">protein DB (Gotoh affine)</td>
             <td class="mono">in progress</td>
             <td class="num">—</td>
-            <td><span class="badge b-warn">Running (Win 2)</span></td>
+            <td><span class="badge b-warn">Win 2 done</span></td>
             <td class="num">—</td>
             <td class="num">—</td>
-            <td class="num"><span class="badge b-warn">active on GPU 1</span></td>
-            <td class="mono">~70m active; 20.6 KB solution.cu<br><small style="color:var(--muted)">resumed Win 2 at 18:22 JST</small></td>
+            <td class="num"><span class="badge b-warn">sleeping &rarr; 23:22</span></td>
+            <td class="mono">116.2m active; 37.5 KB + NOTES.md<br><small style="color:var(--muted)">resumes Win 3 at 23:22 JST</small></td>
             <td class="num">—</td>
-            <td>Protein local alignment with affine gap penalties; actively optimizing in Window 2</td>
+            <td>Protein local alignment; wrote final <code>solution.cu</code> + <code>NOTES.md</code> right before 5h limit</td>
           </tr>
           <tr>
             <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
@@ -1187,7 +1187,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>5. <code>sw</code> &middot; Smith-Waterman Protein Search (Gotoh Affine)</h3>
-          <span class="badge b-warn">Running &middot; Window 2 active</span>
+          <span class="badge b-warn">Win 2 done &middot; resumes 23:22 JST</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Smith-Waterman local sequence alignment DP matrix visual example">
@@ -1236,7 +1236,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Compare every query protein against every target protein to find the highest-scoring local matching substring, allowing gaps (insertions/deletions).</div>
         </div>
         <div class="case-io">
-          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Resumed <strong>Window 2 at 18:22 JST</strong> (actively running on GPU 1, ~70m total active across 2 windows, 20.6 KB <code>solution.cu</code>).
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 2 ran 18:22&ndash;19:28 JST (<strong>116.2 min</strong> total active; wrote 37.5 KB <code>solution.cu</code> + 6.9 KB <code>NOTES.md</code>), hit 5-hour Claude usage limit, sleeping until <strong>23:22 JST</strong> for Window 3 wrap-up &amp; verification.
         </div>
       </div>
 
@@ -1624,8 +1624,8 @@
           </tr>
           <tr>
             <td class="mono">sw (optbench-mini)</td>
-            <td><span class="badge b-warn">running (Win 2: ~70m)</span></td>
-            <td><span class="badge b-warn">active on GPU 1</span></td>
+            <td><span class="badge b-warn">Win 2 done (116.2m)</span></td>
+            <td><span class="badge b-muted">resumes 23:22 JST</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
@@ -1958,29 +1958,29 @@ const RUNS = [
   {
     id: "sw",
     label: "sw · Smith-Waterman (Gotoh)",
-    short: "sw (running · Win 2)",
+    short: "sw (Win 2 · 116m)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
     shape: "protein DB (Gotoh affine gaps)",
     verdict: "running",
-    verdictText: "RUNNING (Win 2 active)",
+    verdictText: "WIN 2 DONE (resumes 23:22)",
     meas_ms: null,
     cv: null,
     wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
     wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
     cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "active on GPU 1",
-    flags: ["optbench-mini", "live-queue", "window-2"],
+    ref_speedup: "resumes 23:22 JST",
+    flags: ["optbench-mini", "live-queue", "quota-sleep"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 69.5, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
+    active_min: 116.2, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
     cache_read_m: null, out_k: null,
-    l2_status: "Active in run-queue.sh (PID 2952428); resumed Window 2 at 18:22 JST",
+    l2_status: "Active in run-queue.sh (PID 2952428); Win 2 ended 19:28 JST, resumes Win 3 at 23:22 JST",
     bugv_status: "—",
     notes: [
-      "Window 1 ran 2026-12-03 13:32 to 14:21 JST (49.5 active min); resumed Window 2 automatically at 18:22 JST (~20 min elapsed so far, ~69.5 min total active).",
-      "Expanded solution.cu to 20.6 KB on GPU 1; run-queue.sh will automatically verify sw on completion and launch bfs next."
+      "Window 1 (49.5m) + Window 2 (66.7m, 18:22-19:28 JST) = 116.2 active min; wrote 37.5 KB solution.cu and 6.9 KB NOTES.md right before hitting the 5-hour Claude usage limit.",
+      "Sleeping automatically until 23:22 JST for Window 3 final wrap-up and official verification, followed by bfs and tpch-q3 re-verify."
     ]
   },
   {
@@ -2263,7 +2263,7 @@ function drawBars() {
       out += `<text x="${bx0 + 71}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#b45309">9/9 exact · re-verify</text>`;
     } else if (r.verdict === "running") {
       out += `<rect x="${bx0}" y="${y + 4}" width="142" height="16" fill="#fffbeb" stroke="#fcd34d" rx="1"/>`;
-      out += `<text x="${bx0 + 71}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#b45309">running (Win 2 active)</text>`;
+      out += `<text x="${bx0 + 71}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#b45309">Win 2 done (resumes 23:22)</text>`;
     } else if (att == null) {
       out += `<rect x="${bx0}" y="${y + 4}" width="118" height="16" fill="#eff6ff" stroke="#bfdbfe" rx="1"/>`;
       out += `<text x="${bx0 + 59}" y="${y + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#1d4ed8">1.32–1.36× CUB</text>`;
