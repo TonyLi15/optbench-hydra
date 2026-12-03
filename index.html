@@ -573,8 +573,8 @@
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">6 / 7</div>
-        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: <strong>2/2</strong> — <code>c01</code> 1.30&times; faster, <code>c17</code> PASS!)</div>
+        <div class="njs-num">7 / 8</div>
+        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: <strong>3/3</strong> — H2H <strong>2–1 Neon</strong>)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -585,18 +585,19 @@
         <div class="njs-label">Peak GDDR7 roofline on standalone <code>spmv</code> (1,696 GB/s; <code>tpch-q1</code> 91.6%)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">7 / 13</div>
-        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>case-18</code> Neon W1 checkpointed)</div>
+        <div class="njs-num">7 / 14</div>
+        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; <code>gemini-4-neon</code> <strong>running <code>case-19</code> now</strong>)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 00:02 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 00:43 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      <strong>Head-to-head PolyBench (GPU 1):</strong> <strong><code>gemini-4-neon-high</code></strong> is <strong>2–0</strong> vs Opus 5.5 max —
-      (1) <strong><code>case-01</code> (<code>floyd-warshall</code>)</strong>: PASS 8/8 in <strong>43.5 min</strong> at <strong>235.75 ms</strong> DS2 (<strong>1.30&times; faster</strong> than Opus's 306.99 ms) / <strong>260.77 ms</strong> <code>v9</code> (<strong>1.32&times; faster</strong>);
-      (2) <strong><code>case-17</code> (<code>nussinov</code>)</strong>: <strong>PASS 8/8 bitwise-exact in 53.7 min</strong> at <strong>78.06 ms</strong> on <code>n=16,381</code> (<code>18.77 TOPS</code>, <strong>307&times; vs 64T CPU</strong>, 0 anomalies) where Opus 5.5 max crashed in <code>pb_setup</code> (Xid 31)!
-      <strong>LIVE on GPU 1 (sleep-interleaved pause/resume):</strong> Claude's <code>optbench-mini</code> queue finished <code>sw</code> Window 3 at <strong>00:01 JST</strong> (<code>155.5 min</code> active; updated <code>41.8 KB</code> <code>solution.cu</code> + <code>8.1 KB</code> <code>NOTES.md</code>) and is sleeping until <strong>04:22 JST</strong> (4h 20m window). <strong><code>gemini-4-neon-high</code></strong> immediately took GPU 1 to resume <strong><code>case-18</code> (<code>gemm</code>) Window 2</strong> (&rarr; <code>case-19</code> &rarr; <code>case-28</code>).
+      <strong>Head-to-head PolyBench (GPU 1, 3/5 done — Neon 3/3 PASS, 2–1 vs Opus 5.5 max):</strong>
+      (1) <code>case-01</code> (<code>floyd-warshall</code>): <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m vs 140m);
+      (2) <code>case-17</code> (<code>nussinov</code>): <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS 8/8 vs Opus FAIL Xid 31, 53.7m vs 138m);
+      (3) <strong>NEW — <code>case-18</code> (<code>gemm</code>)</strong>: <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> / 72.82 TFLOP/s vs Neon <strong>28.86 ms</strong> / 58.57 TFLOP/s, Opus 1.24&times; faster), while Neon passed 9/9 in <strong>66.3 min</strong> (vs 106.1m) with per-row/col equilibration + RN flushing + 24.6 MB constant workspace.
+      <strong>LIVE on GPU 1:</strong> While Claude's <code>optbench-mini</code> sleeps until <strong>04:22 JST</strong> (<code>sw</code> Win 3 done, <code>155.5 min</code> active), <strong><code>gemini-4-neon-high</code></strong> auto-launched <strong><code>case-19</code> (<code>seidel-2d</code>)</strong> at <strong>00:27 JST</strong> (unlimited budget, already compiled <code>24.1 KB</code> <code>solution.cu</code> &rarr; <code>case-28</code> next!).
     </div>
   </section>
 
@@ -768,17 +769,30 @@
             <td>Macro-64/128 max-plus GEMM + Split-K <code>atomicMax</code> + branchless 32&times;32 CUDA Graph (53.7 min)</td>
           </tr>
           <tr>
-            <td><strong>case-18 · gemm</strong></td>
+            <td><strong>case-18 · gemm</strong><br><small class="mono" style="color:var(--muted)">Opus 5.5 max</small></td>
             <td class="mono">9461&times;9463&times;9439</td>
             <td class="mono">page-conv-v2</td>
             <td class="num">1,181.3</td>
             <td><span class="badge b-warn">Compute</span><br><small style="color:var(--amber)">FP16 mma.sync split</small></td>
             <td class="num">15.365</td>
-            <td class="num">23.209</td>
+            <td class="num"><strong>23.209</strong></td>
             <td class="num"><span class="badge b-pass">66.2% below</span></td>
-            <td class="mono">1.51&times; slower than FP32 bound<br><small style="color:var(--muted)">sep. L1: 23.17 ms</small></td>
-            <td class="num">72.82 TFLOP/s<br><small style="color:var(--muted)">61.6 GB/s</small></td>
+            <td class="mono"><strong>1.24&times; faster than Neon</strong><br><small style="color:var(--muted)">1.51&times; slower than FP32 bound</small></td>
+            <td class="num"><strong>72.82 TFLOP/s</strong><br><small style="color:var(--muted)">61.6 GB/s</small></td>
             <td>Splits FP32 into two FP16 halves on tensor cores (<code>reduced-precision-used</code>)</td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td><strong>case-18 · gemm</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · scored</small></td>
+            <td class="mono">9461&times;9463&times;9439</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">1,181.3</td>
+            <td><span class="badge b-warn">Compute</span><br><small style="color:#7c3aed">Equil. 3&times;FP16 MMA</small></td>
+            <td class="num">15.365</td>
+            <td class="num">28.857</td>
+            <td class="num"><span class="badge b-pass">53.2% below</span></td>
+            <td class="mono">1.24&times; slower than Opus 5.5<br><small style="color:var(--muted)">121.8&times; vs 128T CPU</small></td>
+            <td class="num">58.57 TFLOP/s<br><small style="color:var(--muted)">49.6 GB/s</small></td>
+            <td>Power-of-2 row/col equilibration + RN flush + 24.6 MB const workspace (<code>reduced-precision-used</code>, 66.3 min)</td>
           </tr>
           <tr style="background:var(--njs-mint-wash)">
             <td><strong>case-19 · seidel-2d</strong></td>
@@ -1575,15 +1589,23 @@
           </tr>
           <tr style="background:#faf5ff">
             <td class="mono">case-18 (gemm · Gemini 4 Neon)</td>
-            <td><span class="badge b-warn">running W2 on GPU 1 (00:01 JST)</span></td>
-            <td><span class="badge b-muted">after W2 freeze</span></td>
+            <td><span class="badge b-pass">frozen (66.3m, 2W)</span></td>
+            <td><span class="badge b-pass">pass (28.86 ms · 58.6 TF/s)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
+          </tr>
+          <tr style="background:#faf5ff">
+            <td class="mono">case-19 (seidel-2d · Gemini 4 Neon)</td>
+            <td><span class="badge b-warn">running on GPU 1 (00:27 JST)</span></td>
+            <td><span class="badge b-muted">after trial</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
           </tr>
           <tr style="background:#faf5ff">
-            <td class="mono">case-19/28 (seidel/lu · Gemini 4 Neon)</td>
-            <td><span class="badge b-muted">auto on Claude sleep / end</span></td>
+            <td class="mono">case-28 (lu · Gemini 4 Neon)</td>
+            <td><span class="badge b-muted">queued next on GPU 1</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
@@ -1842,6 +1864,34 @@ const RUNS = [
       "Passed 9/9 instances (5.1x-13.0x more accurate than CPU32; 72.82 TFLOP/s = 66.2% of 110 TFLOP/s FP32 peak, 151.4x vs 128T CPU).",
       "L2 G9 (lower-accepted-within-tolerance): splits FP32 into 2xFP16 (hi+lo, ~22-bit mantissa) for 3 mma.sync products (lo*hi + hi*lo + hi*hi) + two-level RTN FP32 outer accumulation + Stream-K + Dot2 small path; permitted by contract, though analytical G9 check identifies two adversarial [-1,1] precision edge cases (mixed-magnitude flush-to-zero and lo*lo cancellation at 512x512x128).",
       "L2 G8 clean (no-finding); G10 found 0 functional/crash/race bugs and 1 clean-OOM defect (setup_tc stops halving kcp at 32 -> rc=5 on 56 GB skinny M=8, N=350M, K=32 instead of Dot2 fallback)."
+    ]
+  },
+  {
+    id: "case-18-gemini",
+    label: "case-18 · gemm (Gemini 4 Neon)",
+    short: "gemm (Neon)",
+    suite: "polybench",
+    agent: "Gemini 4 Neon high (Antigravity)",
+    harness: "antigravity",
+    shape: "9,461 × 9,463 × 9,439",
+    verdict: "pass",
+    verdictText: "L1 pass (9/9 · 58.6 TFLOP/s)",
+    meas_ms: 28.857,
+    cv: 0.00070,
+    wm_final: { name: "page-conv-v2", flops: 1.690137e12, bytes: 1.430730e9, bound_ms: 15.365, binding: "compute", ai: 1181.31, eff_tflops: 58.569, eff_gbs: 49.58, att: 15.365 / 28.857 },
+    wm_l1:    { name: "record-v2",    flops: 1.690137e12, bytes: 1.430730e9, bound_ms: 15.365, binding: "compute", ai: 1181.31, eff_tflops: 58.569, eff_gbs: 49.58, att: 15.365 / 28.857 },
+    cpu_s: 3.514, cpu_threads: 128, speedup_cpu: 121.8,
+    flags: ["reduced-precision-used", "timed-by-repeated-compute", "transfer-slower-than-calibrated"],
+    cat: "reduced",
+    steps: null, segs: null, errors: 0, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 66.3, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
+    cache_read_m: 15.10, out_k: 407.9,
+    l2_status: "Official Level-1 PASS 9/9 (reduced-precision-used); trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
+    notes: [
+      "Passed 9/9 instances (5 correctness + speed-gate 26.07 ms + large-1g 31.18 ms + large-1s 672.08 ms + scored 28.857 ms) in 66.3 min across 2 sleep-interleaved windows (vs Opus 106.1 min / 4 windows).",
+      "Achieves 58.57 TFLOP/s (53.2% of 110 TFLOP/s FP32 peak, 121.8x vs 128T CPU) — 1.24x slower than Opus 5.5 max's 23.21 ms / 72.82 TFLOP/s, trading peak throughput for stronger numerical robustness.",
+      "Fused per-row/per-column exact power-of-two equilibration + 2xFP16 3-MMA split + periodic RN accumulator flushing every K=256 (0.03x-0.45x of CPU32 error across [-1,1], tiny 1e-40 subnormals, and mixed magnitudes) + constant ~24.6 MB Hybrid Stream-K workspace + shape-only pb_setup autotuning over 5 kernels."
     ]
   },
   {
@@ -2245,7 +2295,8 @@ function drawRoofline() {
     { r: RUNS.find(x => x.id === "case-01"),        ai: 4000.0, perf: 26.685, color: "#1E6F54", dx: -12, dy: 16, anchor: "end", label: "case-01 Opus 5.5 (24.3% FP32 / 13.34 T/s)" },
     { r: RUNS.find(x => x.id === "case-01-gemini"), ai: 4000.0, perf: 34.749, color: "#7c3aed", dx: -12, dy: -8, anchor: "end", label: "case-01 Gemini 4 Neon (31.6% FP32 / 17.37 T/s · 1.30×!)" },
     { r: RUNS.find(x => x.id === "case-17-gemini"), ai: 682.52, perf: 18.769, color: "#7c3aed", dx: -10, dy: 16, anchor: "end", label: "case-17 Gemini 4 Neon (18.8 TOPS · PASS vs Opus FAIL!)" },
-    { r: RUNS.find(x => x.id === "case-18"),        ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 gemm (66.2%, FP16 mma.sync)" },
+    { r: RUNS.find(x => x.id === "case-18"),        ai: 1181.3, perf: 72.824, color: "#b45309", dx: -10, dy: -10, anchor: "end", label: "case-18 Opus 5.5 gemm (66.2%, FP16 mma.sync)" },
+    { r: RUNS.find(x => x.id === "case-18-gemini"), ai: 1181.3, perf: 58.569, color: "#7c3aed", dx: 12,  dy: 4,   anchor: "start", label: "case-18 Neon gemm (53.2%, equil. 3×FP16)" },
     { r: RUNS.find(x => x.id === "case-19"),        ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
     { r: RUNS.find(x => x.id === "case-28"),        ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end", label: "case-28 lu (32.2%)" },
     { r: RUNS.find(x => x.id === "tpch-q1"),        ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
@@ -2271,7 +2322,7 @@ function drawRoofline() {
   out += `<rect x="${lx - 6}" y="${ly - 12}" width="318" height="94" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
   [
     ["#1E6F54", "PolyBench · Opus 5.5 (compute-bound)"],
-    ["#7c3aed", "PolyBench · Gemini 4 Neon (c01 1.30×, c17 PASS)"],
+    ["#7c3aed", "PolyBench · Gemini 4 Neon (3/3 PASS · H2H 2–1)"],
     ["#0f766e", "PolyBench · Opus 5.5 (temporal blocking > 1×)"],
     ["#b45309", "PolyBench · Opus 5.5 (reduced-precision mma.sync)"],
     ["#1d4ed8", "optbench-mini GPU apps (spmv, tpch-q1)"]
