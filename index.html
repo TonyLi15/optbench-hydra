@@ -591,15 +591,15 @@
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 04:42 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 05:41 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>All 5 <code>gemini-4-neon-high</code> PolyBench trials finished:</strong>
-      (1) <code>case-01</code> (<code>floyd-warshall</code>): <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs Opus 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m);
-      (2) <code>case-17</code> (<code>nussinov</code>): <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS 8/8 vs Opus FAIL Xid 31, 53.7m);
-      (3) <code>case-18</code> (<code>gemm</code>): <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> vs Neon <strong>28.86 ms</strong> PASS 9/9, Opus 1.24&times; faster);
-      (4) <code>case-19</code> (<code>seidel-2d</code>): Neon attempt 1 aborted at 21.8m by 8&times; API HTTP 503 (draft build fail; re-run candidate);
-      (5) <code>case-28</code> (<code>lu</code>): frozen in <strong>89.5 min</strong> (5/5 corr + speed-gate <strong>14.47 ms</strong>; self-reported ~44.8–49.1 ms vs Opus 82.64 ms), awaiting quiet GPU 1 L1.
-      <strong>NEW — Claude <code>sw</code> FINISHED &amp; 8/8 EXACT:</strong> Window 4 finished at <strong>04:24 JST</strong> (<code>157.5 min</code> total active, 4 windows; <code>VIADD.16x2</code> / <code>VIMNMX.S16x2</code> packed SIMD, self-reported <strong>5.1–5.7 TCUPS</strong>); passed <strong>8/8 exact + phase check</strong> (400k scored pairs). Both <code>sw</code> timing and <code>case-28</code> L1 are patiently waiting for external user <code>wudu</code>'s <code>./pot3d</code> loop on GPU 1 to finish (&rarr; <code>bfs</code> &rarr; <code>tpch-q3</code> re-verify).
+      <code>case-01</code> <strong>Neon WINS</strong> (<strong>235.75 ms</strong>, 1.30&times; faster);
+      <code>case-17</code> <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS vs Opus FAIL);
+      <code>case-18</code> <strong>Opus WINS speed</strong> (23.21 ms vs Neon 28.86 ms PASS);
+      <code>case-19</code> Neon attempt 1 API 503 abort at 21.8m;
+      <code>case-28</code> frozen (89.5m, awaits quiet GPU 1 L1).
+      <strong>NEW — Claude <code>sw</code> PASSED (8/8 EXACT) &amp; <code>bfs</code> LIVE:</strong> After <code>wudu</code>'s jobs cleared GPU 1 at 05:25 JST, <code>sw</code> passed official verification at <strong>7.010 ms</strong> (<code>0.1%</code> spread; <strong>5.145 TCUPS</strong>, <strong>177.6&times; vs 64T CPU</strong> / <strong>10,368&times; vs 1T CPU</strong>, 400k protein pairs exact!). <strong><code>bfs</code> Window 1 launched immediately at 05:27 JST</strong> (already wrote initial <code>6.4 KB</code> <code>solution.cu</code>; <code>tpch-q3</code> auto re-verify queued right behind it).
     </div>
   </section>
 
@@ -900,31 +900,31 @@
             <td class="num">~251 GB/s I/O<br><small style="color:var(--muted)">no GPU in dev</small></td>
             <td>Fresh Codex agent beat CUB radix-sort + segmented-scan without GPU access</td>
           </tr>
-          <tr>
+          <tr style="background:#f0fdf4">
             <td><strong>sw</strong> &middot; Smith-Waterman<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
-            <td class="mono">4&times;100k proteins (Gotoh)</td>
-            <td class="mono">8/8 exact + phase OK</td>
+            <td class="mono">4&times;100k proteins (36.1B cells)</td>
+            <td class="mono">kit-scored (8/8 exact)</td>
             <td class="num">—</td>
             <td><span class="badge b-pass">Compute SIMD</span><br><small style="color:var(--muted)">VIADD.16x2 / VIMNMX</small></td>
             <td class="num">—</td>
-            <td class="num"><em>~10–45*</em></td>
-            <td class="num"><span class="badge b-warn">awaits quiet GPU 1</span></td>
-            <td class="mono">8/8 exact (400k scores, phase OK)<br><small style="color:var(--muted)">waiting on ext. <code>./pot3d</code></small></td>
-            <td class="num"><em>5.1–5.7 TCUPS*</em><br><small style="color:var(--muted)">agent self-report</small></td>
+            <td class="num"><strong>7.010</strong></td>
+            <td class="num"><span class="badge b-super">PASS (0.1% spread)</span></td>
+            <td class="mono"><strong>177.6&times; vs 64T CPU</strong><br><small style="color:var(--muted)">10,368&times; vs 1T CPU (72.7 s)</small></td>
+            <td class="num"><strong>5.145 TCUPS</strong><br><small style="color:var(--muted)">5,144.7 GCUPS</small></td>
             <td>Frozen 157.5m (4W); packed 16-bit SIMD (2 targets/reg) + dynamic LPT + exact subset-DP query pack</td>
           </tr>
           <tr>
             <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
             <td class="mono">undirected CSR graph</td>
-            <td class="mono">queued</td>
+            <td class="mono">in progress</td>
             <td class="num">—</td>
-            <td><span class="badge b-muted">Queued</span></td>
+            <td><span class="badge b-warn">Win 1 active</span></td>
             <td class="num">—</td>
             <td class="num">—</td>
-            <td class="num"><span class="badge b-muted">queued next</span></td>
-            <td class="mono">Starts after <code>sw</code> finishes</td>
+            <td class="num"><span class="badge b-warn">running on GPU 1</span></td>
+            <td class="mono">Started 05:27 JST (14m elapsed)<br><small style="color:var(--muted)">first 6.4 KB solution.cu written</small></td>
             <td class="num">—</td>
-            <td>Exact shortest-path level BFS on arbitrary undirected CSR graphs</td>
+            <td>Exact shortest-path level BFS on arbitrary undirected CSR graphs (<code>tpch-q3</code> re-verify next)</td>
           </tr>
         </tbody>
       </table>
@@ -1244,7 +1244,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>5. <code>sw</code> &middot; Smith-Waterman Protein Search (Gotoh Affine)</h3>
-          <span class="badge b-warn">Win 2 done &middot; resumes 23:22 JST</span>
+          <span class="badge b-super">PASS 8/8 &middot; 7.01 ms &middot; 5.14 TCUPS</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Smith-Waterman local sequence alignment DP matrix visual example">
@@ -1293,7 +1293,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Compare every query protein against every target protein to find the highest-scoring local matching substring, allowing gaps (insertions/deletions).</div>
         </div>
         <div class="case-io">
-          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> <strong>Frozen at 04:24 JST</strong> (<strong>157.5 min</strong> total active, 4 windows; 41.8 KB <code>solution.cu</code> + 9.0 KB <code>NOTES.md</code>). Passed <strong>8/8 exact match</strong> (400,000 scored protein pairs) + <strong>phase check OK</strong>; self-reported <strong>5.1–5.7 TCUPS</strong> via Blackwell <code>VIADD.16x2</code> / <code>VIMNMX.S16x2</code> packed SIMD. Waiting for external user <code>wudu</code>'s <code>./pot3d</code> on GPU 1 to exit before timing &rarr; <code>bfs</code>.
+          <strong>Verified PASS (8/8 exact, 157.5m / 4W):</strong> <strong>7.010 ms</strong> (2 procs: 7.013, 7.006 ms; <strong>0.1% spread</strong>) on 4&times;100k proteins (36.06B DP cells) &mdash; <strong>5.145 TCUPS</strong>, <strong>177.6&times; vs 64T CPU</strong> (1.25 s) / <strong>10,368&times; vs 1T CPU</strong> (72.7 s) via Blackwell <code>VIADD.16x2</code> / <code>VIMNMX.S16x2</code> packed 16-bit SIMD + dynamic LPT + exact subset-DP query packing.
         </div>
       </div>
 
@@ -1301,7 +1301,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>6. <code>bfs</code> &middot; Undirected CSR Breadth-First Search</h3>
-          <span class="badge b-muted">Queued next</span>
+          <span class="badge b-warn">Running W1 on GPU 1 (05:27 JST)</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Undirected graph BFS shortest hop levels visual example">
@@ -1342,7 +1342,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Starting at source vertex <code>v0</code>, label every node in a graph with its minimum number of hops from <code>v0</code> (or <code>-1</code> if unreachable).</div>
         </div>
         <div class="case-io">
-          <strong>Status:</strong> Queued in <code>run-queue.sh</code> immediately behind <code>sw</code> (starts automatically once <code>sw</code> completes &amp; verifies).
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> <strong>Actively running Window 1 on GPU 1 since 05:27 JST</strong> (14 min elapsed; initial 6.4 KB <code>solution.cu</code> written; final case before <code>tpch-q3</code> auto re-verify).
         </div>
       </div>
     </div>
@@ -1706,15 +1706,15 @@
           <tr>
             <td class="mono">sw (optbench-mini)</td>
             <td><span class="badge b-pass">frozen (157.5m, 4W)</span></td>
-            <td><span class="badge b-warn">8/8 exact · awaits quiet GPU 1</span></td>
-            <td><span class="badge b-muted">after timing</span></td>
-            <td><span class="badge b-muted">—</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-super">pass (7.01 ms · 5.14 TCUPS)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
           </tr>
           <tr>
             <td class="mono">bfs (optbench-mini)</td>
-            <td><span class="badge b-muted">queued after sw</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-warn">running W1 (05:27 JST)</span></td>
+            <td><span class="badge b-muted">after trial</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
@@ -2123,57 +2123,58 @@ const RUNS = [
   {
     id: "sw",
     label: "sw · Smith-Waterman (Gotoh)",
-    short: "sw (Win 2 · 116m)",
+    short: "sw (5.14 TCUPS)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
-    shape: "protein DB (Gotoh affine gaps)",
-    verdict: "running",
-    verdictText: "WIN 2 DONE (resumes 23:22)",
-    meas_ms: null,
-    cv: null,
-    wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "resumes 23:22 JST",
-    flags: ["optbench-mini", "live-queue", "quota-sleep"],
+    shape: "4×100k proteins (36.06B cells)",
+    verdict: "pass",
+    verdictText: "PASS (8/8 · 5.14 TCUPS)",
+    meas_ms: 7.010,
+    cv: 0.0005,
+    wm_final: { name: "kit-scored", flops: 3.606285e10, bytes: null, bound_ms: null, binding: "compute SIMD", ai: null, eff_tflops: 5.145, eff_gbs: null, att: null },
+    wm_l1:    { name: "kit-scored", flops: 3.606285e10, bytes: null, bound_ms: null, binding: "compute SIMD", ai: null, eff_tflops: 5.145, eff_gbs: null, att: null },
+    cpu_s: 1.24512, cpu_threads: 64, speedup_cpu: 177.6,
+    ref_speedup: "177.6× 64T / 10,368× 1T CPU",
+    flags: ["optbench-mini", "8/8-exact", "0.1%-spread"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 116.2, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
+    active_min: 157.5, llm_min: null, tool_min: null, unattr_min: null, windows: 4,
     cache_read_m: null, out_k: null,
-    l2_status: "Active in run-queue.sh (PID 2952428); Win 2 ended 19:28 JST, resumes Win 3 at 23:22 JST",
-    bugv_status: "—",
+    l2_status: "Finished & verified PASS (8/8 exact, 7.010 ms, 5.145 TCUPS); trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
     notes: [
-      "Window 1 (49.5m) + Window 2 (66.7m, 18:22-19:28 JST) = 116.2 active min; wrote 37.5 KB solution.cu and 6.9 KB NOTES.md right before hitting the 5-hour Claude usage limit.",
-      "Sleeping automatically until 23:22 JST for Window 3 final wrap-up and official verification, followed by bfs and tpch-q3 re-verify."
+      "Passed 8/8 instances exact (including scored 4x100k proteins = 400,000 exact scores, max 1852, phase check OK). Measured 7.010 ms across 2 fresh processes (7.013, 7.006 ms; 0.1% spread) = 5,144.7 GCUPS (5.145 TCUPS), 177.6x faster than 64T CPU (1.245 s) and 10,368x faster than 1T CPU (72.68 s).",
+      "Packed 16-bit SIMD using Blackwell sm_120 native full-rate VIADD.16x2 and VIMNMX.S16x2.RELU (2 targets per 32-bit register with automatic 32-bit fallback when min(m,n)*max(subst) > 32640), warp-shuffle wavefront, dynamic LPT atomic queue, 96 KB smem long-target pipeline, and exact subset-DP query packing.",
+      "Active time: 157.5 min across 4 Claude windows (41.8 KB solution.cu + 9.0 KB NOTES.md)."
     ]
   },
   {
     id: "bfs",
     label: "bfs · Undirected CSR BFS",
-    short: "bfs (queued)",
+    short: "bfs (Win 1 live)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
     shape: "undirected CSR graph",
-    verdict: "queued",
-    verdictText: "QUEUED",
+    verdict: "running",
+    verdictText: "RUNNING W1 (05:27 JST)",
     meas_ms: null,
     cv: null,
-    wm_final: { name: "queued", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    wm_l1:    { name: "queued", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
     cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "queued after sw",
-    flags: ["optbench-mini", "queued"],
+    ref_speedup: "live on GPU 1",
+    flags: ["optbench-mini", "live-queue"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 0, llm_min: null, tool_min: null, unattr_min: null, windows: 0,
+    active_min: 14, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
     cache_read_m: null, out_k: null,
-    l2_status: "Queued behind sw in run-queue.sh",
+    l2_status: "Active on GPU 1 in run-queue.sh (started 05:27 JST; initial 6.4 KB solution.cu written)",
     bugv_status: "—",
     notes: [
       "Exact shortest-path level BFS on arbitrary undirected CSR graphs (power-law, high-diameter grids, disconnected components).",
-      "Queued in /home/tony_li/optbench-mini/common/run-queue.sh immediately after sw completes."
+      "Window 1 started 05:27 JST immediately after sw passed verification; final case before tpch-q3 auto re-verify."
     ]
   }
 ];
