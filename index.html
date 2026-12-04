@@ -573,8 +573,8 @@
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">12 / 14</div>
-        <div class="njs-label">PolyBench L1 passes (Opus CC: 4/5 · <strong>Neon</strong>: 4/5 · <strong style="color:#ea580c">Opus agy</strong>: <strong>4/4</strong> — <code>c01</code> 1.16&times;, <code>c17</code> PASS, <code>c18</code> pure FP32, <code>c19</code> 3.33&times; bound!)</div>
+        <div class="njs-num">13 / 15</div>
+        <div class="njs-label">PolyBench L1 passes (<strong style="color:#ea580c">Opus agy: 5/5!</strong> · Opus CC: 4/5 · <strong style="color:#7c3aed">Neon</strong>: 4/5 — complete 3-way H2H!)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -591,16 +591,17 @@
     </div>
 
     <div class="notice warn">
-      <strong>Live Harness Comparison &amp; Verified Results (snapshot 2026-12-04 23:03 JST):</strong>
+      <strong>Complete 3-Way PolyBench Harness &amp; Model Comparison (snapshot 2026-12-04 23:59 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      <strong style="color:#c2410c">NOW RUNNING FINAL CASE ON GPU 1 — Opus 5.5 (<code>claude-opus-5-5-high</code>) via Antigravity (<code>agy</code>) Harness (4/4 PASS so far!):</strong>
-      <strong><code>case-01</code> (<code>floyd-warshall</code>) PASSED 8/8</strong> (<strong>264.29 ms</strong> DS2 / <strong>297.79 ms</strong> v9 in <strong>31.5m</strong> — <strong>1.16&times; faster than Opus CC</strong>);
-      <strong><code>case-17</code> (<code>nussinov</code>) PASSED 8/8</strong> (<strong>92.06 ms</strong>, 15.92 TOPS, 260.4&times; CPU in <strong>64.6m</strong> — <strong>PASS vs Opus CC FAIL!</strong>);
-      <strong><code>case-18</code> (<code>gemm</code>) PASSED 9/9</strong> (<strong>34.68 ms</strong>, 48.73 TFLOP/s, 101.3&times; CPU in <strong>3.0m</strong> — <strong>only pure-FP32 pass, 0 marks!</strong>);
-      <strong><code>case-19</code> (<code>seidel-2d</code>) PASSED 8/8</strong> (<strong>75.94 ms</strong>, <strong>3.33&times; above memory bound</strong>, 5,964 GB/s eff., 153.1&times; CPU, bit-identical FP32, warp-specialized 8-sweep temporal blocking);
-      <strong><code>case-28</code> (<code>lu</code>) launched 22:58 JST</strong> (final case!).
-      <strong>Completed PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 Claude Code — 3–2 Neon):</strong>
-      <code>case-01</code> <strong>Neon 235.75 ms</strong> (1.30&times;); <code>case-17</code> <strong>Neon 78.06 ms PASS</strong> (vs Opus FAIL); <code>case-18</code> <strong>Opus 23.21 ms</strong> (1.24&times; vs Neon 28.86 ms); <code>case-19</code> <strong>Opus 42.52 ms</strong> (Neon 503 abort); <code>case-28</code> <strong>Neon 45.51 ms PASS</strong> (<strong>1.82&times;</strong>).
+      <strong style="color:#c2410c">COMPLETE — Opus 5.5 (<code>claude-opus-5-5-high</code>) via Antigravity (<code>agy</code>) Harness (5/5 PASS — 100%, 0 precision marks!):</strong>
+      <code>case-01</code> <strong>264.29 ms</strong> DS2 / 297.79 ms v9 (<strong>1.16&times; vs Opus CC</strong>, 31.5m) &middot;
+      <code>case-17</code> <strong>92.06 ms PASS</strong> (vs Opus CC FAIL, 64.6m) &middot;
+      <code>case-18</code> <strong>34.68 ms</strong> (<strong>only pure-FP32 pass</strong>, 48.7 TF/s, 3.0m) &middot;
+      <code>case-19</code> <strong>75.94 ms</strong> (<strong>3.33&times; above memory bound</strong>, bit-exact FP32) &middot;
+      <code>case-28</code> <strong>72.05 ms</strong> (<strong>40.7 TF/s pure FP32, 1.15&times; vs Opus CC</strong>, 51.9m).
+      <strong>Opus 5.5 (agy) vs Opus 5.5 (Claude Code): 3–2 Opus agy</strong> (wins <code>c01</code>, <code>c17</code>, <code>c28</code>; CC wins <code>c18</code> via FP16 MMA &amp; <code>c19</code> via 28-sweep TB).
+      <strong>3-Way Fastest per Case:</strong>
+      <code>case-01</code> <strong>Neon 235.75 ms</strong> &middot; <code>case-17</code> <strong>Neon 78.06 ms</strong> &middot; <code>case-18</code> <strong>Opus CC 23.21 ms</strong> (FP16) &middot; <code>case-19</code> <strong>Opus CC 42.52 ms</strong> &middot; <code>case-28</code> <strong>Neon 45.51 ms</strong> (FP16&times;3).
       <strong>ALL 6/6 Standalone &amp; <code>optbench-mini</code> Apps PASSED:</strong>
       <code>tpch-q3</code> <strong>1.252 ms</strong> (107.6% bound) &middot; <code>spmv</code> <strong>0.320 ms</strong> (94.6%) &middot; <code>tpch-q1</code> <strong>3.216 ms</strong> (91.6%) &middot; <code>sw</code> <strong>7.010 ms</strong> (5.145 TCUPS) &middot; <code>bfs</code> <strong>3.014 ms geo</strong> (73.8 GTEPS LJ) &middot; <code>version-lookup</code> <strong>1.32–1.36&times; CUB</strong>.
     </div>
@@ -912,9 +913,22 @@
             <td class="num">26.640</td>
             <td class="num"><strong>45.511</strong></td>
             <td class="num"><span class="badge b-super">58.5% below</span><br><small class="mono">PASS 8/8 (CV 0.0006)</small></td>
-            <td class="mono"><strong>1.82&times; faster than Opus 5.5</strong><br><small style="color:var(--muted)">292.8&times; vs 64T CPU (r=0.968)</small></td>
+            <td class="mono"><strong>1.82&times; faster than Opus CC</strong><br><small style="color:var(--muted)">292.8&times; vs 64T CPU (r=0.968)</small></td>
             <td class="num"><strong>64.39 TFLOP/s</strong><br><small style="color:var(--muted)">47.2 GB/s</small></td>
             <td>Zero-transpose LU + single-GEMM FP16&times;3 Schur + odd-size identity pad (89.5m; <code>reduced-precision-used</code>)</td>
+          </tr>
+          <tr style="background:#fff7ed">
+            <td><strong>case-28 · lu</strong><br><small class="mono" style="color:#ea580c"><strong>Opus 5.5 high (agy)</strong> · scored</small></td>
+            <td class="mono">n = 16,381</td>
+            <td class="mono">page-conv-v2</td>
+            <td class="num">1,365.1</td>
+            <td><span class="badge b-pass">Compute</span><br><small style="color:#ea580c">Pure FP32 (0 marks!)</small></td>
+            <td class="num">26.640</td>
+            <td class="num"><strong>72.046</strong></td>
+            <td class="num"><span class="badge b-pass">37.0% below</span><br><small class="mono">PASS 8/8 (CV 0.0007)</small></td>
+            <td class="mono"><strong>1.15&times; faster than Opus CC</strong><br><small style="color:var(--muted)">185.0&times; vs 64T CPU (#1 pure FP32)</small></td>
+            <td class="num"><strong>40.67 TFLOP/s</strong><br><small style="color:var(--muted)">29.8 GB/s</small></td>
+            <td>Native row-major 512/64/32 blocked LU + CUDA Graph + Blackwell PDL + pure-FP32 <code>cublasSgemm</code> (51.9m)</td>
           </tr>
           <tr>
             <td><strong>spmv</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
@@ -1742,11 +1756,11 @@
           </tr>
           <tr style="background:#fff7ed">
             <td class="mono">case-28 (lu · Opus 5.5 high / agy)</td>
-            <td><span class="badge b-warn">running on GPU 1 (22:58 JST)</span></td>
-            <td><span class="badge b-muted">after trial (final case!)</span></td>
-            <td><span class="badge b-muted">—</span></td>
-            <td><span class="badge b-muted">—</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-pass">frozen (51.9m)</span></td>
+            <td><span class="badge b-super">pass (72.05 ms · 1.15&times; vs CC!)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
           </tr>
           <tr>
             <td class="mono">case-17 (nussinov)</td>
@@ -2257,6 +2271,34 @@ const RUNS = [
     ]
   },
   {
+    id: "case-28-opus-agy",
+    label: "case-28 · lu (Opus 5.5 high · agy)",
+    short: "lu (Opus agy · 1.15× CC)",
+    suite: "polybench",
+    agent: "claude-opus-5-5-high (Antigravity agy 1.5.24)",
+    harness: "antigravity",
+    shape: "n = 16,381 (pure FP32)",
+    verdict: "pass",
+    verdictText: "L1 pass (8/8 · 1.15× CC)",
+    meas_ms: 72.046,
+    cv: 0.00067,
+    wm_final: { name: "page-conv-v2", flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 40.674, eff_gbs: 29.80, att: 26.640 / 72.046 },
+    wm_l1:    { name: "record-v2",    flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 40.674, eff_gbs: 29.80, att: 26.640 / 72.046 },
+    cpu_s: 13.325, cpu_threads: 64, speedup_cpu: 185.0,
+    flags: ["opus-agy", "pure-fp32", "block-time-inconsistent"],
+    cat: "opus-agy",
+    steps: 297, segs: null, errors: 0, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 51.9, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
+    cache_read_m: null, out_k: null,
+    l2_status: "Official Level-1 PASS 8/8 (0 health flags, 0 precision marks — completes 5/5 100% pass rate!); trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
+    notes: [
+      "Completes 5/5 (100%) Level-1 PASS for Opus 5.5 high (agy) with ZERO precision marks across all 5 cases: scored n=16,381 at 72.046 ms (per-invocation fallback n=10, CV 0.0007; single-call 71.97 ms) = 40.67 TFLOP/s (37.0% FP32 peak, 185.0x vs 64T CPU) — 1.147x faster than Opus 5.5 max on Claude Code (82.64 ms) in 4.06x less active time (51.9m vs 210.9m)!",
+      "Fastest pure-FP32 LU implementation (precision_mark: none); 1.58x behind Gemini 4 Neon's FP16x3 tensor-core Schur complement (45.51 ms, reduced-precision-used). Also passed speed-gate 21.97 ms and large-ref 4.928 ms.",
+      "Native row-major blocked right-looking LU (512 outer / 64 sub-panel / 32 fused panel kernel with redundant warp-0 diagonal factorization + rcp.approx Newton step + barrier-free 64-wide L/U strip solves) + pure-FP32 cublasSgemm trailing updates + CUDA Graph with Blackwell Programmatic Dependent Launch (PDL) overlap."
+    ]
+  },
+  {
     id: "tpch-q1",
     label: "tpch-q1 · TPC-H Query 1",
     short: "tpch-q1 (standalone)",
@@ -2610,8 +2652,9 @@ function drawRoofline() {
     { r: RUNS.find(x => x.id === "case-18-opus-agy"), ai: 1181.3, perf: 48.731, color: "#ea580c", dx: -10, dy: 16,  anchor: "end", label: "case-18 Opus agy gemm (44.3%, pure FP32)" },
     { r: RUNS.find(x => x.id === "case-19"),          ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 Opus CC seidel-2d (5.94× memory bound!)" },
     { r: RUNS.find(x => x.id === "case-19-opus-agy"), ai: 1.125,  perf: 6.708,  color: "#ea580c", dx: 12,  dy: 4,   anchor: "start", label: "case-19 Opus agy seidel-2d (3.33× memory bound!)" },
-    { r: RUNS.find(x => x.id === "case-28"),        ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end",   label: "case-28 Opus lu (32.2%)" },
-    { r: RUNS.find(x => x.id === "case-28-gemini"), ai: 1365.1, perf: 64.390, color: "#7c3aed", dx: 12,  dy: -6,  anchor: "start", label: "case-28 Neon lu (58.5% · 1.82× vs Opus!)" },
+    { r: RUNS.find(x => x.id === "case-28"),          ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: 8,   anchor: "end",   label: "case-28 Opus CC lu (32.2%)" },
+    { r: RUNS.find(x => x.id === "case-28-opus-agy"), ai: 1365.1, perf: 40.674, color: "#ea580c", dx: 12,  dy: 4,   anchor: "start", label: "case-28 Opus agy lu (37.0% · 1.15× CC)" },
+    { r: RUNS.find(x => x.id === "case-28-gemini"),   ai: 1365.1, perf: 64.390, color: "#7c3aed", dx: 12,  dy: -6,  anchor: "start", label: "case-28 Neon lu (58.5% · 1.82× CC!)" },
     { r: RUNS.find(x => x.id === "tpch-q1"),        ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
     { r: RUNS.find(x => x.id === "spmv"),           ai: 0.219,  perf: 0.372,  color: "#1d4ed8", dx: 12,  dy: 5,   anchor: "start", label: "spmv circuit5M (94.6% GDDR7)" }
   ];
