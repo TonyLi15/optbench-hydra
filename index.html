@@ -591,13 +591,13 @@
     </div>
 
     <div class="notice warn">
-      <strong>Live Harness Comparison &amp; Verified Results (snapshot 2026-12-04 21:42 JST):</strong>
+      <strong>Live Harness Comparison &amp; Verified Results (snapshot 2026-12-04 22:42 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong style="color:#c2410c">NOW RUNNING ON GPU 1 — Opus 5.5 (<code>claude-opus-5-5-high</code>) via Antigravity (<code>agy</code>) Harness (3/3 PASS so far!):</strong>
       <strong><code>case-01</code> (<code>floyd-warshall</code>) PASSED 8/8</strong> (<strong>264.29 ms</strong> DS2 / <strong>297.79 ms</strong> v9 in <strong>31.5m</strong> — <strong>1.16&times; faster than Opus CC</strong>);
       <strong><code>case-17</code> (<code>nussinov</code>) PASSED 8/8</strong> (<strong>92.06 ms</strong>, 15.92 TOPS, 260.4&times; CPU in <strong>64.6m</strong> — <strong>PASS vs Opus CC FAIL!</strong>);
       <strong><code>case-18</code> (<code>gemm</code>) PASSED 9/9</strong> (<strong>34.68 ms</strong>, <strong>48.73 TFLOP/s</strong>, 101.3&times; 128T CPU in just <strong>3.0m</strong> — <strong>strict pure-FP32 <code>cublasSgemm</code>, 0 precision marks!</strong> vs Opus CC 23.21 ms / Neon 28.86 ms FP16 tensor-core emulation);
-      <strong><code>case-19</code> (<code>seidel-2d</code>)</strong> Win 1 checkpointed at 21:30 JST (cleared hung scratch kernel, intact 14 KB <code>solution.cu</code>) &rarr; paused on <code>agy</code> 3rd-party Opus quota, <strong>auto-resumes ~22:16 JST</strong> (&rarr; <code>case-28</code> queued last).
+      <strong><code>case-19</code> (<code>seidel-2d</code>)</strong> auto-resumed Win 4 at <strong>22:30 JST</strong> and is actively iterating on GPU 1 (117 steps, 17 KB <code>solution.cu</code> &rarr; <code>case-28</code> queued last).
       <strong>Completed PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 Claude Code — 3–2 Neon):</strong>
       <code>case-01</code> <strong>Neon 235.75 ms</strong> (1.30&times;); <code>case-17</code> <strong>Neon 78.06 ms PASS</strong> (vs Opus FAIL); <code>case-18</code> <strong>Opus 23.21 ms</strong> (1.24&times; vs Neon 28.86 ms); <code>case-19</code> <strong>Opus 42.52 ms</strong> (Neon 503 abort); <code>case-28</code> <strong>Neon 45.51 ms PASS</strong> (<strong>1.82&times;</strong>).
       <strong>ALL 6/6 Standalone &amp; <code>optbench-mini</code> Apps PASSED:</strong>
@@ -1720,7 +1720,7 @@
           </tr>
           <tr style="background:#fff7ed">
             <td class="mono">case-19 (seidel-2d · Opus 5.5 high / agy)</td>
-            <td><span class="badge b-warn">Win 1 paused (quota; resumes ~22:16 JST)</span></td>
+            <td><span class="badge b-warn">running Win 4 on GPU 1 (resumed 22:30 JST)</span></td>
             <td><span class="badge b-muted">after trial</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
