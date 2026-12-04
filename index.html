@@ -574,7 +574,7 @@
     <div class="njs-grid">
       <div class="njs-card">
         <div class="njs-num">8 / 10</div>
-        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: <strong>4/5</strong>* — <code>c01</code> 1.30&times;, <code>c17</code> PASS, <code>c28</code> <strong>1.64&times;</strong>!)</div>
+        <div class="njs-label">PolyBench L1 passes (Opus 5.5: 4/5 · <strong>Gemini 4 Neon</strong>: <strong>4/5</strong> — <code>c01</code> 1.30&times;, <code>c17</code> PASS, <code>c28</code> <strong>1.82&times;</strong>!)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -586,20 +586,20 @@
       </div>
       <div class="njs-card">
         <div class="njs-num">7 / 16</div>
-        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; all 5 Neon trials complete)</div>
+        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; all 5 Neon trials + clean L1 complete)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 09:31 JST):</strong>
+      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 11:01 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
       <strong>Full 5-case PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 max — 3–2 Neon):</strong>
       (1) <code>case-01</code>: <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m);
       (2) <code>case-17</code>: <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS vs Opus FAIL Xid 31, 53.7m);
       (3) <code>case-18</code>: <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> vs Neon 28.86 ms PASS, 1.24&times;);
       (4) <code>case-19</code>: Opus (42.52 ms; Neon attempt 1 hit 8&times; API HTTP 503 @ 21.8m);
-      (5) <code>case-28</code> (<code>lu</code>): <strong>Neon WINS speed</strong> at <strong>50.459 ms</strong> (<code>CV 0.0000</code>, <strong>58.08 TFLOP/s</strong>, <strong>1.64&times; faster</strong> than Opus's 82.64 ms, <strong>264&times; vs 64T CPU</strong>; 8/8 outputs verified across 2 L1 runs, single-GEMM FP16&times;3 <code>reduced-precision-used</code>; awaiting 1 clean node-quiet L1 seal due to external GPU 1 contention).
-      <strong>LIVE — Claude <code>optbench-mini</code> queue:</strong> <code>sw</code> <strong>PASSED</strong> (<strong>7.010 ms</strong>, <strong>5.145 TCUPS</strong>, 178&times; 64T CPU); <strong><code>bfs</code> Window 2 resumed at 09:22 JST</strong> (~76 min cumulative active, updated <code>27.3 KB</code> <code>solution.cu</code> &rarr; <code>tpch-q3</code> auto re-verify next).
+      (5) <strong>NEW SEALED PASS — <code>case-28</code> (<code>lu</code>)</strong>: <strong>Neon WINS speed (official 8/8 L1 PASS)</strong> at <strong>45.511 ms</strong> (<code>CV 0.0006</code>, <strong>64.39 TFLOP/s</strong>, <strong>58.5% FP32 peak</strong>, <strong>1.82&times; faster</strong> than Opus's 82.64 ms, <strong>292.8&times; vs 64T CPU</strong>; single-GEMM FP16&times;3 <code>reduced-precision-used</code>, 89.5m vs 210.9m).
+      <strong>Claude <code>optbench-mini</code> queue:</strong> <code>sw</code> <strong>PASSED</strong> (<strong>7.010 ms</strong>, <strong>5.145 TCUPS</strong>, 178&times; 64T CPU); <code>bfs</code> finished Window 2 at <strong>10:47 JST</strong> (<code>151.8 min</code> total active, <code>34.5 KB</code> <code>solution.cu</code>) and is sleeping until <strong>14:22 JST</strong> (&rarr; <code>bfs</code> Win 3 &rarr; <code>tpch-q3</code> auto re-verify).
     </div>
   </section>
 
@@ -842,11 +842,11 @@
             <td class="num">1,365.1</td>
             <td><span class="badge b-warn">Compute</span><br><small style="color:#7c3aed">1-GEMM FP16&times;3</small></td>
             <td class="num">26.640</td>
-            <td class="num"><strong>50.459</strong></td>
-            <td class="num"><span class="badge b-super">52.8% below</span><br><small class="mono">CV 0.0000*</small></td>
-            <td class="mono"><strong>1.64&times; faster than Opus 5.5</strong><br><small style="color:var(--muted)">264.1&times; vs 64T CPU (8/8 pass*)</small></td>
-            <td class="num"><strong>58.08 TFLOP/s</strong><br><small style="color:var(--muted)">42.5 GB/s</small></td>
-            <td>Zero-transpose LU + single-GEMM FP16&times;3 Schur + odd-size identity pad (89.5m; <code>reduced-precision-used</code>; *awaits quiet L1 seal)</td>
+            <td class="num"><strong>45.511</strong></td>
+            <td class="num"><span class="badge b-super">58.5% below</span><br><small class="mono">PASS 8/8 (CV 0.0006)</small></td>
+            <td class="mono"><strong>1.82&times; faster than Opus 5.5</strong><br><small style="color:var(--muted)">292.8&times; vs 64T CPU (r=0.968)</small></td>
+            <td class="num"><strong>64.39 TFLOP/s</strong><br><small style="color:var(--muted)">47.2 GB/s</small></td>
+            <td>Zero-transpose LU + single-GEMM FP16&times;3 Schur + odd-size identity pad (89.5m; <code>reduced-precision-used</code>)</td>
           </tr>
           <tr>
             <td><strong>spmv</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
@@ -918,11 +918,11 @@
             <td class="mono">undirected CSR graph</td>
             <td class="mono">in progress</td>
             <td class="num">—</td>
-            <td><span class="badge b-warn">Win 2 active</span></td>
+            <td><span class="badge b-warn">Win 2 done</span></td>
             <td class="num">—</td>
             <td class="num">—</td>
-            <td class="num"><span class="badge b-warn">running on GPU 1</span></td>
-            <td class="mono">~76m active; 27.3 KB solution.cu<br><small style="color:var(--muted)">resumed Win 2 at 09:22 JST</small></td>
+            <td class="num"><span class="badge b-warn">sleeping &rarr; 14:22</span></td>
+            <td class="mono">151.8m active; 34.5 KB solution.cu<br><small style="color:var(--muted)">resumes Win 3 at 14:22 JST</small></td>
             <td class="num">—</td>
             <td>Exact shortest-path level BFS on arbitrary undirected CSR graphs (<code>tpch-q3</code> re-verify next)</td>
           </tr>
@@ -1301,7 +1301,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>6. <code>bfs</code> &middot; Undirected CSR Breadth-First Search</h3>
-          <span class="badge b-warn">Running W2 on GPU 1 (09:22 JST)</span>
+          <span class="badge b-warn">Win 2 done (151.8m) &middot; resumes 14:22 JST</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Undirected graph BFS shortest hop levels visual example">
@@ -1342,7 +1342,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Starting at source vertex <code>v0</code>, label every node in a graph with its minimum number of hops from <code>v0</code> (or <code>-1</code> if unreachable).</div>
         </div>
         <div class="case-io">
-          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 2 <strong>actively running since 09:22 JST</strong> (~76 min cumulative active; updated <code>solution.cu</code> to 27.3 KB; final case before <code>tpch-q3</code> auto re-verify).
+          <strong>Status (<code>run-queue.sh</code> PID 2952428):</strong> Window 2 ran 09:22&ndash;10:47 JST (<strong>151.8 min</strong> total active; updated <code>solution.cu</code> to 34.5 KB), hit 5-hour Claude usage limit, sleeping until <strong>14:22 JST</strong> for Window 3 (&rarr; <code>tpch-q3</code> auto re-verify).
         </div>
       </div>
     </div>
@@ -1634,9 +1634,9 @@
           <tr style="background:#faf5ff">
             <td class="mono">case-28 (lu · Gemini 4 Neon)</td>
             <td><span class="badge b-pass">frozen (89.5m)</span></td>
-            <td><span class="badge b-super">50.46 ms (1.64&times; vs Opus)*</span></td>
-            <td><span class="badge b-warn">awaits quiet L1 seal</span></td>
-            <td><span class="badge b-muted">pending</span></td>
+            <td><span class="badge b-super">pass (45.51 ms · 1.82&times; vs Opus!)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
             <td><span class="badge b-muted">awaits L2</span></td>
           </tr>
           <tr>
@@ -1713,8 +1713,8 @@
           </tr>
           <tr>
             <td class="mono">bfs (optbench-mini)</td>
-            <td><span class="badge b-warn">running W2 (09:22 JST)</span></td>
-            <td><span class="badge b-muted">after W2 finishes</span></td>
+            <td><span class="badge b-warn">Win 2 done (151.8m)</span></td>
+            <td><span class="badge b-muted">resumes 14:22 JST</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
             <td><span class="badge b-muted">—</span></td>
@@ -2009,29 +2009,29 @@ const RUNS = [
   {
     id: "case-28-gemini",
     label: "case-28 · lu (Gemini 4 Neon)",
-    short: "lu (Neon · 1.64×)",
+    short: "lu (Neon · 1.82×)",
     suite: "polybench",
     agent: "Gemini 4 Neon high (Antigravity)",
     harness: "antigravity",
     shape: "n = 16,381 (1-GEMM FP16×3)",
     verdict: "pass",
-    verdictText: "50.46 ms (1.64× vs Opus*)",
-    meas_ms: 50.459,
-    cv: 0.00004,
-    wm_final: { name: "page-conv-v2", flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 58.075, eff_gbs: 42.54, att: 26.640 / 50.459 },
-    wm_l1:    { name: "record-v2",    flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 58.075, eff_gbs: 42.54, att: 26.640 / 50.459 },
-    cpu_s: 13.325, cpu_threads: 64, speedup_cpu: 264.1,
-    flags: ["reduced-precision-used", "timed-by-repeated-compute", "awaits-quiet-l1-seal"],
+    verdictText: "L1 pass (8/8 · 1.82× vs Opus!)",
+    meas_ms: 45.511,
+    cv: 0.00060,
+    wm_final: { name: "page-conv-v2", flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 64.390, eff_gbs: 47.17, att: 26.640 / 45.511 },
+    wm_l1:    { name: "record-v2",    flops: 2.930421e12, bytes: 2.146697e9, bound_ms: 26.640, binding: "compute", ai: 1365.08, eff_tflops: 64.390, eff_gbs: 47.17, att: 26.640 / 45.511 },
+    cpu_s: 13.325, cpu_threads: 64, speedup_cpu: 292.8,
+    flags: ["reduced-precision-used", "timed-by-repeated-compute", "transfer-slower-than-calibrated"],
     cat: "reduced",
     steps: 307, segs: null, errors: 0, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
     active_min: 89.5, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
     cache_read_m: 20.94, out_k: 334.1,
-    l2_status: "8/8 outputs verified across 2 L1 runs (50.459 ms, CV 0.0000, 1.64x faster than Opus); awaits 1 quiet-GPU L1 seal",
-    bugv_status: "Awaits quiet L1 & L2",
+    l2_status: "Official Level-1 PASS 8/8 (0 anomalies, reduced-precision-used); trace preprocessing & L2 pending",
+    bugv_status: "Awaits L2",
     notes: [
-      "Measured 50.459 ms on scored n=16,381 (CV 0.0000, r=1.071, single-call probe 47.13 ms) = 58.08 TFLOP/s (52.8% of 110 TFLOP/s FP32 peak, 264.1x vs 64T CPU) — 1.638x faster than Opus 5.5 max (82.639 ms, pure FP32), completed in 89.5 min (2.36x shorter trial).",
+      "Head-to-head winner on case-28 (official quiet-GPU 8/8 Level-1 PASS): 45.511 ms on scored n=16,381 (CV 0.0006, r=0.968, single-call probe 47.00 ms) = 64.39 TFLOP/s (58.5% of 110 TFLOP/s FP32 peak, 292.8x vs 64T CPU) — 1.816x faster than Opus 5.5 max (82.639 ms, pure FP32), completed in 89.5 min (2.36x shorter trial).",
       "Multi-regime zero-transpose LU (lu_tiny_32, lu_small_64, 2-sync coop_lu_32, recursive 64-base TRSM) + Single-GEMM FP16x3 Tensor-Core Schur complement (exploiting SDD bounds |U|<2, |L|<1 with exact power-of-2 scaling into one 3K cublasGemmEx call) + odd-size identity embedding diag(A, I) + CUDA Graph capture.",
-      "Note (*): All 8/8 instances passed correctness & timing across 2 L1 runs (5/5 private + speed-gate 14.47 ms in run 1; large-ref 4.53 ms + scored 50.46 ms CV 0.0000 in run 2), but external shared-host jobs briefly touched GPU 1 during preflight/postflight; awaiting one uninterrupted node-quiet L1 seal."
+      "Also passed speed-gate at 14.537 ms (CV 0.0009, r=0.937), large-ref at 4.534 ms (CV 0.0004, r=0.963), and 5/5 private correctness instances with zero health issues or anomalies."
     ]
   },
   {
@@ -2180,29 +2180,29 @@ const RUNS = [
   {
     id: "bfs",
     label: "bfs · Undirected CSR BFS",
-    short: "bfs (Win 2 live)",
+    short: "bfs (Win 2 · 152m)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
     shape: "undirected CSR graph",
     verdict: "running",
-    verdictText: "RUNNING W2 (09:22 JST)",
+    verdictText: "WIN 2 DONE (resumes 14:22)",
     meas_ms: null,
     cv: null,
     wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
     wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
     cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "live on GPU 1",
-    flags: ["optbench-mini", "live-queue"],
+    ref_speedup: "resumes 14:22 JST",
+    flags: ["optbench-mini", "live-queue", "quota-sleep"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 76.0, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
+    active_min: 151.8, llm_min: null, tool_min: null, unattr_min: null, windows: 2,
     cache_read_m: null, out_k: null,
-    l2_status: "Active in run-queue.sh; Win 2 resumed 09:22 JST (~76m cumulative, 27.3 KB solution.cu)",
+    l2_status: "Active in run-queue.sh; Win 2 ended 10:47 JST (151.8m cumulative, 34.5 KB solution.cu), resumes Win 3 at 14:22 JST",
     bugv_status: "—",
     notes: [
       "Exact shortest-path level BFS on arbitrary undirected CSR graphs (power-law, high-diameter grids, disconnected components).",
-      "Window 2 resumed 09:22 JST (~76m cumulative active; 27.3 KB solution.cu); final case before tpch-q3 auto re-verify."
+      "Window 1 (67.5m) + Window 2 (84.3m, 09:22-10:47 JST) = 151.8 active min (34.5 KB solution.cu); sleeping until 14:22 JST for Window 3 -> tpch-q3 auto re-verify."
     ]
   }
 ];
@@ -2384,7 +2384,7 @@ function drawRoofline() {
     { r: RUNS.find(x => x.id === "case-18-gemini"), ai: 1181.3, perf: 58.569, color: "#7c3aed", dx: -10, dy: 16,  anchor: "end",   label: "case-18 Neon gemm (53.2%)" },
     { r: RUNS.find(x => x.id === "case-19"),        ai: 1.125,  perf: 11.981, color: "#0f766e", dx: 12,  dy: -4,  anchor: "start", label: "case-19 seidel-2d (5.94× memory bound!)" },
     { r: RUNS.find(x => x.id === "case-28"),        ai: 1365.1, perf: 35.461, color: "#1E6F54", dx: -12, dy: -8,  anchor: "end",   label: "case-28 Opus lu (32.2%)" },
-    { r: RUNS.find(x => x.id === "case-28-gemini"), ai: 1365.1, perf: 58.075, color: "#7c3aed", dx: 12,  dy: -6,  anchor: "start", label: "case-28 Neon lu (52.8% · 1.64× vs Opus!)" },
+    { r: RUNS.find(x => x.id === "case-28-gemini"), ai: 1365.1, perf: 64.390, color: "#7c3aed", dx: 12,  dy: -6,  anchor: "start", label: "case-28 Neon lu (58.5% · 1.82× vs Opus!)" },
     { r: RUNS.find(x => x.id === "tpch-q1"),        ai: 0.455,  perf: 0.746,  color: "#1d4ed8", dx: 12,  dy: 4,   anchor: "start", label: "tpch-q1 (91.6% GDDR7)" },
     { r: RUNS.find(x => x.id === "spmv"),           ai: 0.219,  perf: 0.372,  color: "#1d4ed8", dx: 12,  dy: 5,   anchor: "start", label: "spmv circuit5M (94.6% GDDR7)" }
   ];
