@@ -591,19 +591,13 @@
     </div>
 
     <div class="notice warn">
-      <strong>All Queues Complete &amp; Verified (snapshot 2026-12-04 15:16 JST):</strong>
+      <strong>Live Harness Comparison &amp; Verified Results (snapshot 2026-12-04 17:16 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      <strong>PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 max — 3–2 Neon on <code>hydra</code> GPU 1):</strong>
-      <code>case-01</code> <strong>Neon 235.75 ms</strong> (1.30&times; faster);
-      <code>case-17</code> <strong>Neon 78.06 ms PASS</strong> (vs Opus FAIL Xid 31);
-      <code>case-18</code> <strong>Opus 23.21 ms</strong> (1.24&times; vs Neon 28.86 ms PASS);
-      <code>case-19</code> <strong>Opus 42.52 ms</strong> (Neon attempt-1 hit 8&times; API 503 @ 21.8m);
-      <code>case-28</code> <strong>Neon 45.51 ms PASS</strong> (<strong>1.82&times; faster</strong>, 64.39 TFLOP/s).
-      <strong>NEW — ALL 4 <code>optbench-mini</code> APPS PASSED (6/6 standalone PASS):</strong>
-      <code>spmv</code> <strong>0.320 ms</strong> (94.6% GDDR7) &middot;
-      <code>sw</code> <strong>7.010 ms</strong> (<strong>5.145 TCUPS</strong>, 178&times; 64T CPU) &middot;
-      <strong><code>tpch-q3</code> PASS 1.252 ms</strong> (0.0% spread on <code>hydrus0</code> Max-Q, <strong>1,929 GB/s = 107.6% bound</strong>, <strong>132.7&times; 64T CPU</strong>) &middot;
-      <strong><code>bfs</code> PASS 3.014 ms geo mean</strong> (<code>livejournal</code> <strong>0.581 ms / 73.8 GTEPS / 530&times; 64T CPU</strong>; <code>road</code> <strong>15.65 ms / 143&times; 64T CPU</strong>).
+      <strong>NOW RUNNING ON GPU 1 — Opus 5.5 via Antigravity (<code>agy</code>) Harness:</strong> Running all 5 PolyBench cases with <code>claude-opus-5-5-high</code> (highest effort supported by <code>agy</code>; <code>max</code> unavailable in <code>agy</code>) to compare directly against Opus 5.5 (Claude Code) &amp; Gemini 4 Neon (<code>agy</code>) — <strong><code>case-01</code> (<code>floyd-warshall</code>) started 17:15 JST</strong> (&rarr; <code>case-17/18/19/28</code> queued next).
+      <strong>Completed PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 Claude Code — 3–2 Neon):</strong>
+      <code>case-01</code> <strong>Neon 235.75 ms</strong> (1.30&times;); <code>case-17</code> <strong>Neon 78.06 ms PASS</strong> (vs Opus FAIL); <code>case-18</code> <strong>Opus 23.21 ms</strong> (1.24&times; vs Neon 28.86 ms); <code>case-19</code> <strong>Opus 42.52 ms</strong> (Neon 503 abort); <code>case-28</code> <strong>Neon 45.51 ms PASS</strong> (<strong>1.82&times;</strong>).
+      <strong>ALL 6/6 Standalone &amp; <code>optbench-mini</code> Apps PASSED:</strong>
+      <code>tpch-q3</code> <strong>1.252 ms</strong> (107.6% bound) &middot; <code>spmv</code> <strong>0.320 ms</strong> (94.6%) &middot; <code>tpch-q1</code> <strong>3.216 ms</strong> (91.6%) &middot; <code>sw</code> <strong>7.010 ms</strong> (5.145 TCUPS) &middot; <code>bfs</code> <strong>3.014 ms geo</strong> (73.8 GTEPS LJ) &middot; <code>version-lookup</code> <strong>1.32–1.36&times; CUB</strong>.
     </div>
   </section>
 
@@ -1643,6 +1637,22 @@
             <td><span class="badge b-warn">pending</span></td>
             <td><span class="badge b-warn">pending</span></td>
             <td><span class="badge b-muted">awaits L2</span></td>
+          </tr>
+          <tr style="background:#fff7ed">
+            <td class="mono">case-01 (floyd-warshall · Opus 5.5 high / agy)</td>
+            <td><span class="badge b-warn">running on GPU 1 (17:15 JST)</span></td>
+            <td><span class="badge b-muted">after trial (v9 + v9r)</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+          </tr>
+          <tr style="background:#fff7ed">
+            <td class="mono">case-17/18/19/28 (Opus 5.5 high / agy)</td>
+            <td><span class="badge b-muted">queued next on GPU 1</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-muted">—</span></td>
           </tr>
           <tr>
             <td class="mono">case-17 (nussinov)</td>
