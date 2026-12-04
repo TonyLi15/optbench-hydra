@@ -581,25 +581,29 @@
         <div class="njs-label">Peak roofline attainment (<code>seidel-2d</code>, temporal blocking)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">94.6%</div>
-        <div class="njs-label">Peak GDDR7 roofline on standalone <code>spmv</code> (1,696 GB/s; <code>tpch-q1</code> 91.6%; <code>sw</code> <strong>5.14 TCUPS</strong>)</div>
+        <div class="njs-num">107.6%</div>
+        <div class="njs-label">Peak standalone GDDR7 attainment (<code>tpch-q3</code> 1,929 GB/s; <code>spmv</code> 94.6%; <code>sw</code> 5.14 TCUPS; <code>bfs</code> 73.8 GTEPS)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">7 / 16</div>
-        <div class="njs-label">Goals-v10 L2 reports done (0 critical bugs on passing cases; all 5 Neon trials + clean L1 complete)</div>
+        <div class="njs-num">6 / 6</div>
+        <div class="njs-label">Standalone / <code>optbench-mini</code> GPU apps PASSED (all 4 <code>optbench-mini</code> + 2 pilots verified!)</div>
       </div>
     </div>
 
     <div class="notice warn">
-      <strong>Comparability, live queues &amp; latest head-to-head (snapshot 2026-12-04 14:32 JST):</strong>
+      <strong>All Queues Complete &amp; Verified (snapshot 2026-12-04 15:16 JST):</strong>
       Local RTX PRO 6000 Max-Q rows are <em>not directly comparable</em> to B300 SXM6 rows (different GPU, 300 W Max-Q power limit, and per-node GPU health exceptions for <code>ecc</code> and <code>memory_repair</code>).
-      <strong>Full 5-case PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 max — 3–2 Neon):</strong>
-      (1) <code>case-01</code>: <strong>Neon WINS</strong> (<strong>235.75 ms</strong> vs 306.99 ms, <strong>1.30&times; faster</strong>, 43.5m);
-      (2) <code>case-17</code>: <strong>Neon WINS</strong> (<strong>78.06 ms</strong> PASS vs Opus FAIL Xid 31, 53.7m);
-      (3) <code>case-18</code>: <strong>Opus WINS speed</strong> (<strong>23.21 ms</strong> vs Neon 28.86 ms PASS, 1.24&times;);
-      (4) <code>case-19</code>: Opus (42.52 ms; Neon attempt 1 hit 8&times; API HTTP 503 @ 21.8m);
-      (5) <strong>SEALED PASS — <code>case-28</code> (<code>lu</code>)</strong>: <strong>Neon WINS speed (official 8/8 L1 PASS)</strong> at <strong>45.511 ms</strong> (<code>CV 0.0006</code>, <strong>64.39 TFLOP/s</strong>, <strong>58.5% FP32 peak</strong>, <strong>1.82&times; faster</strong> than Opus's 82.64 ms, <strong>292.8&times; vs 64T CPU</strong>; single-GEMM FP16&times;3 <code>reduced-precision-used</code>, 89.5m vs 210.9m).
-      <strong>Claude <code>optbench-mini</code> queue:</strong> <code>sw</code> <strong>PASSED</strong> on <code>hydra</code> (<strong>7.010 ms</strong>, <strong>5.145 TCUPS</strong>, 178&times; 64T CPU); <strong><code>bfs</code> (Window 4) moved to <code>hydrus0</code></strong> at <strong>14:26 JST</strong> (yielding <code>hydra</code> GPU 1 to another user's deadline run &rarr; <code>tpch-q3</code> re-verify next).
+      <strong>PolyBench H2H (<code>gemini-4-neon-high</code> vs Opus 5.5 max — 3–2 Neon on <code>hydra</code> GPU 1):</strong>
+      <code>case-01</code> <strong>Neon 235.75 ms</strong> (1.30&times; faster);
+      <code>case-17</code> <strong>Neon 78.06 ms PASS</strong> (vs Opus FAIL Xid 31);
+      <code>case-18</code> <strong>Opus 23.21 ms</strong> (1.24&times; vs Neon 28.86 ms PASS);
+      <code>case-19</code> <strong>Opus 42.52 ms</strong> (Neon attempt-1 hit 8&times; API 503 @ 21.8m);
+      <code>case-28</code> <strong>Neon 45.51 ms PASS</strong> (<strong>1.82&times; faster</strong>, 64.39 TFLOP/s).
+      <strong>NEW — ALL 4 <code>optbench-mini</code> APPS PASSED (6/6 standalone PASS):</strong>
+      <code>spmv</code> <strong>0.320 ms</strong> (94.6% GDDR7) &middot;
+      <code>sw</code> <strong>7.010 ms</strong> (<strong>5.145 TCUPS</strong>, 178&times; 64T CPU) &middot;
+      <strong><code>tpch-q3</code> PASS 1.252 ms</strong> (0.0% spread on <code>hydrus0</code> Max-Q, <strong>1,929 GB/s = 107.6% bound</strong>, <strong>132.7&times; 64T CPU</strong>) &middot;
+      <strong><code>bfs</code> PASS 3.014 ms geo mean</strong> (<code>livejournal</code> <strong>0.581 ms / 73.8 GTEPS / 530&times; 64T CPU</strong>; <code>road</code> <strong>15.65 ms / 143&times; 64T CPU</strong>).
     </div>
   </section>
 
@@ -874,18 +878,18 @@
             <td class="num">1,641.8 GB/s<br><small style="color:var(--muted)">6.91&times; 64T CPU</small></td>
             <td>Single-pass vectorized columnar scan + exact int64 group aggregation</td>
           </tr>
-          <tr>
-            <td><strong>tpch-q3</strong><br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
+          <tr style="background:#f0fdf4">
+            <td><strong>tpch-q3</strong><br><small class="mono" style="color:var(--blue)">optbench-mini (hydrus0)</small></td>
             <td class="mono">SF20 scrambled (120M LI)</td>
-            <td class="mono">re-verify queued</td>
+            <td class="mono">kit-bound (9/9 exact)</td>
             <td class="num">—</td>
-            <td><span class="badge b-info">DRAM + L2 probes</span></td>
-            <td class="num">—</td>
-            <td class="num"><em>~1.20–1.38</em></td>
-            <td class="num"><span class="badge b-warn">9/9 exact · re-verify</span></td>
-            <td class="mono">Official timing pending re-verify<br><small style="color:var(--muted)">phase-check missed CUDA graph</small></td>
-            <td class="num"><em>~4,000&times; 1T CPU</em><br><small style="color:var(--muted)">agent self-report</small></td>
-            <td>3-table join + group + sort via 32B-sector partitioned hash tables &amp; 16K-bin rank sort</td>
+            <td><span class="badge b-super">Memory (GDDR7)</span><br><small style="color:var(--njs-mint-dark)">L2-filtered join</small></td>
+            <td class="num">1.348</td>
+            <td class="num"><strong>1.252</strong></td>
+            <td class="num"><span class="badge b-super">107.6% ABOVE</span><br><small class="mono">0.929&times; bound (0.0% spr)</small></td>
+            <td class="mono"><strong>132.7&times; vs 64T CPU</strong><br><small style="color:var(--muted)">1,966&times; vs 1T CPU (2.46 s)</small></td>
+            <td class="num"><strong>1,928.8 GB/s</strong><br><small style="color:var(--muted)">2.415 GB scan</small></td>
+            <td>3-table join + group + sort via 32B-sector partitioned hash tables &amp; 16K-bin rank sort (CUDA graph)</td>
           </tr>
           <tr>
             <td><strong>version-lookup</strong><br><small class="mono" style="color:var(--blue)">standalone pilot</small></td>
@@ -913,18 +917,18 @@
             <td class="num"><strong>5.145 TCUPS</strong><br><small style="color:var(--muted)">5,144.7 GCUPS</small></td>
             <td>Frozen 157.5m (4W); packed 16-bit SIMD (2 targets/reg) + dynamic LPT + exact subset-DP query pack</td>
           </tr>
-          <tr>
-            <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini</small></td>
-            <td class="mono">undirected CSR graph</td>
-            <td class="mono">in progress</td>
+          <tr style="background:#f0fdf4">
+            <td><strong>bfs</strong> &middot; Graph BFS<br><small class="mono" style="color:var(--blue)">optbench-mini (hydrus0)</small></td>
+            <td class="mono">livejournal (4.85M) + road (23.95M)</td>
+            <td class="mono">kit-scored (9/9 exact)</td>
             <td class="num">—</td>
-            <td><span class="badge b-warn">Win 4 (hydrus0)</span></td>
+            <td><span class="badge b-pass">Latency + DRAM</span><br><small style="color:var(--muted)">TD/BU + Async FIFO</small></td>
             <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num"><span class="badge b-warn">running on hydrus0</span></td>
-            <td class="mono">~160m active; 35.2 KB solution.cu<br><small style="color:var(--muted)">moved to hydrus0 at 14:26 JST</small></td>
-            <td class="num">—</td>
-            <td>Exact shortest-path level BFS on arbitrary undirected CSR graphs (<code>tpch-q3</code> re-verify next)</td>
+            <td class="num"><strong>3.014</strong><br><small class="mono">0.581 / 15.65</small></td>
+            <td class="num"><span class="badge b-super">PASS (0.1–0.3% spr)</span></td>
+            <td class="mono"><strong>530&times; (LJ) / 143&times; (road)</strong><br><small style="color:var(--muted)">vs 64T CPU (795&times; / 36&times; 1T)</small></td>
+            <td class="num"><strong>73.81 GTEPS</strong><br><small style="color:var(--muted)">road: 1.84 GTEPS</small></td>
+            <td>Single persistent cooperative kernel: Beamer TD/BU + block-local async K-level FIFO + 16B inline ELL rows</td>
           </tr>
         </tbody>
       </table>
@@ -1140,7 +1144,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>3. <code>tpch-q3</code> &middot; 3-Table SQL Join &amp; Sort (TPC-H Query 3)</h3>
-          <span class="badge b-warn">9/9 exact &middot; re-verify queued</span>
+          <span class="badge b-super">PASS 9/9 &middot; 1.25 ms &middot; 107.6% bound</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="TPC-H Query 3 three-table join and sort visual example">
@@ -1179,8 +1183,9 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Find unshipped orders for one customer segment by joining 3 shuffled tables (153M rows total), summing revenue per order, and sorting highest-revenue first.</div>
         </div>
         <p style="margin:0;font-size:0.86rem;color:#374151">
-          <strong>Run result (Opus 5.5 max, 4 win, 121.5 active min):</strong>
-          Passed <strong>9/9 exact</strong> (SF20 scrambled: 227,091 rows). Initial verifier hit a CUDA-graph phase-check bug; <code>reverify-after-queue.sh</code> is queued for official timing (agent self-reported <strong>1.20–1.21 ms</strong> rested / <strong>~1.38 ms</strong> sustained vs ~5–6 s CPU).
+          <strong>Verified PASS (Opus 5.5 max, 4 win, 121.5m; verified on <code>hydrus0</code> Max-Q):</strong>
+          <strong>1.252 ms</strong> (2 procs: 1.252, 1.252 ms; <strong>0.0% spread</strong>) vs 1.348 ms scan bound &mdash;
+          <strong>1,928.8 GB/s eff. (107.6% of GDDR7 bound)</strong>, <strong>132.7&times; vs 64T CPU</strong> (166.2 ms) / <strong>1,966&times; vs 1T CPU</strong> (2.46 s), 9/9 exact (226,600 rows) + phase check OK.
         </p>
       </div>
 
@@ -1301,7 +1306,7 @@
       <div class="case-card">
         <div class="case-card-head">
           <h3>6. <code>bfs</code> &middot; Undirected CSR Breadth-First Search</h3>
-          <span class="badge b-warn">Running W4 on hydrus0 (14:26 JST)</span>
+          <span class="badge b-super">PASS 9/9 &middot; 0.58 ms LJ / 15.65 ms road</span>
         </div>
         <div class="case-fig">
           <svg viewBox="0 0 430 132" width="430" height="132" role="img" aria-label="Undirected graph BFS shortest hop levels visual example">
@@ -1342,7 +1347,7 @@
           <div class="case-ex"><strong>10-sec takeaway:</strong> Starting at source vertex <code>v0</code>, label every node in a graph with its minimum number of hops from <code>v0</code> (or <code>-1</code> if unreachable).</div>
         </div>
         <div class="case-io">
-          <strong>Status (moved to <code>hydrus0</code>):</strong> Window 4 <strong>actively running on <code>hydrus0</code> since 14:26 JST</strong> (~160 min cumulative active; updated <code>solution.cu</code> to 35.2 KB; moved off <code>hydra</code> to avoid GPU contention with another user's deadline run &rarr; <code>tpch-q3</code> re-verify next).
+          <strong>Verified PASS (9/9 exact, 186m / 4W, verified on <code>hydrus0</code> Max-Q):</strong> Geo mean <strong>3.014 ms</strong> &mdash; <code>livejournal</code> (4.85M nodes) <strong>0.581 ms</strong> (<strong>73.81 GTEPS</strong>, <strong>530&times; vs 64T CPU</strong>); <code>road</code> (23.95M nodes, depth ~6,800) <strong>15.646 ms</strong> (<strong>143&times; vs 64T CPU</strong>, 0.1% spread) via single persistent cooperative kernel with Beamer TD/BU + block-local async K-level FIFO + 16B inline ELL rows.
         </div>
       </div>
     </div>
@@ -1698,10 +1703,10 @@
           <tr>
             <td class="mono">tpch-q3 (optbench-mini)</td>
             <td><span class="badge b-pass">frozen (121.5m)</span></td>
-            <td><span class="badge b-warn">9/9 exact · re-verify</span></td>
+            <td><span class="badge b-super">pass (1.252 ms · 107.6% bound)</span></td>
             <td><span class="badge b-warn">pending</span></td>
             <td><span class="badge b-warn">pending</span></td>
-            <td><span class="badge b-muted">awaits re-verify/L2</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
           </tr>
           <tr>
             <td class="mono">sw (optbench-mini)</td>
@@ -1713,11 +1718,11 @@
           </tr>
           <tr>
             <td class="mono">bfs (optbench-mini)</td>
-            <td><span class="badge b-warn">running W4 on hydrus0</span></td>
-            <td><span class="badge b-muted">after W4 finishes</span></td>
-            <td><span class="badge b-muted">—</span></td>
-            <td><span class="badge b-muted">—</span></td>
-            <td><span class="badge b-muted">—</span></td>
+            <td><span class="badge b-pass">frozen (186m, 4W)</span></td>
+            <td><span class="badge b-super">pass (3.01 ms · 73.8 GTEPS LJ)</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-warn">pending</span></td>
+            <td><span class="badge b-muted">awaits L2</span></td>
           </tr>
         </tbody>
       </table>
@@ -2122,30 +2127,30 @@ const RUNS = [
   {
     id: "tpch-q3",
     label: "tpch-q3 · TPC-H Query 3",
-    short: "tpch-q3 (re-verify)",
+    short: "tpch-q3 (107.6% bound)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
     shape: "SF20 scrambled (120M LI, 30M O, 3M C)",
-    verdict: "reverify",
-    verdictText: "9/9 exact (re-verify)",
-    meas_ms: null,
-    cv: null,
-    wm_final: { name: "kit-bound", flops: null, bytes: null, bound_ms: null, binding: "DRAM + L2 probes", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    wm_l1:    { name: "kit-bound", flops: null, bytes: null, bound_ms: null, binding: "DRAM + L2 probes", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "~1.20–1.38 ms (self)",
-    flags: ["optbench-mini", "cuda-graph-phase-reverify", "9/9-exact"],
+    verdict: "pass",
+    verdictText: "PASS (9/9 · 1.252 ms)",
+    meas_ms: 1.252,
+    cv: 0.00024,
+    wm_final: { name: "kit-bound", flops: null, bytes: 2414936000, bound_ms: 1.3476, binding: "memory", ai: null, eff_tflops: null, eff_gbs: 1928.8, att: 1.3476205 / 1.252058 },
+    wm_l1:    { name: "kit-bound", flops: null, bytes: 2414936000, bound_ms: 1.3476, binding: "memory", ai: null, eff_tflops: null, eff_gbs: 1928.8, att: 1.3476205 / 1.252058 },
+    cpu_s: 0.1662, cpu_threads: 64, speedup_cpu: 132.7,
+    ref_speedup: "132.7× 64T / 1,966× 1T CPU",
+    flags: ["optbench-mini", "9/9-exact", "0.0%-spread", "hydrus0"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
     active_min: 121.5, llm_min: null, tool_min: null, unattr_min: null, windows: 4,
     cache_read_m: null, out_k: null,
-    l2_status: "Agent finished (4 win, 121.5m); auto-reverify queued after sw/bfs",
-    bugv_status: "Awaits re-verify & L2",
+    l2_status: "Finished & verified PASS on hydrus0 Max-Q (9/9 exact, 1.252 ms, 1,929 GB/s); L2 pending",
+    bugv_status: "Awaits L2",
     notes: [
-      "Passed 9/9 correctness instances exact (including scored SF20 scrambled: 227,091 rows exact match).",
-      "Initial verify.py marked fail solely due to a verifier bug: phase check missed kernels inside cudaGraphLaunch ('pb_compute launched no kernel'). vlib.py was fixed and reverify-after-queue.sh (PID 3137935) will record official timing once run-queue.sh finishes.",
-      "Single CUDA graph pipeline: 512-partition customer hash -> warp-reserved order regions -> 2048-partition 32B-sector order hash -> lineitem probes -> 16K-bin normalized-key rank sort. Self-reported SF20 scrambled: 1.20-1.21 ms rested / ~1.38 ms sustained vs ~5-6 s CPU."
+      "Passed 9/9 exact + CUDA-graph phase check OK on hydrus0 (RTX PRO 6000 Blackwell Max-Q, 0.0% spread across 2 fresh processes: 1.252, 1.252 ms).",
+      "Measured 1.252 ms vs 1.348 ms naive scan bound = 1,928.8 GB/s effective (107.6% of 1,792 GB/s GDDR7 peak, 0.929x bound time), 132.7x faster than 64T CPU (166.2 ms) and 1,965.8x faster than 1T CPU (2.461 s).",
+      "Single CUDA graph pipeline: 512-partition customer hash -> warp-reserved order regions -> 2048-partition 32B-sector order hash -> lineitem probes -> 16K-bin normalized-key rank sort."
     ]
   },
   {
@@ -2180,29 +2185,30 @@ const RUNS = [
   {
     id: "bfs",
     label: "bfs · Undirected CSR BFS",
-    short: "bfs (W4 · hydrus0)",
+    short: "bfs (73.8 GTEPS LJ)",
     suite: "standalone",
     agent: "Opus 5.5 max (Claude Code)",
     harness: "claude-code",
-    shape: "undirected CSR graph",
-    verdict: "running",
-    verdictText: "RUNNING W4 (hydrus0)",
-    meas_ms: null,
-    cv: null,
-    wm_final: { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    wm_l1:    { name: "in progress", flops: null, bytes: null, bound_ms: null, binding: "—", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    cpu_s: null, cpu_threads: null, speedup_cpu: null,
-    ref_speedup: "live on hydrus0",
-    flags: ["optbench-mini", "live-queue", "hydrus0"],
+    shape: "livejournal (4.85M) + road (23.95M)",
+    verdict: "pass",
+    verdictText: "PASS (9/9 · 3.014 ms geo)",
+    meas_ms: 3.014,
+    cv: 0.0015,
+    wm_final: { name: "kit-scored", flops: null, bytes: 400980756, bound_ms: null, binding: "latency + DRAM", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    wm_l1:    { name: "kit-scored", flops: null, bytes: 400980756, bound_ms: null, binding: "latency + DRAM", ai: null, eff_tflops: null, eff_gbs: null, att: null },
+    cpu_s: 0.8286, cpu_threads: 64, speedup_cpu: 274.9,
+    ref_speedup: "530× LJ / 143× road (64T)",
+    flags: ["optbench-mini", "9/9-exact", "0.1-0.3%-spread", "hydrus0"],
     cat: "standalone",
     steps: null, segs: null, errors: null, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 160.0, llm_min: null, tool_min: null, unattr_min: null, windows: 4,
+    active_min: 186.0, llm_min: null, tool_min: null, unattr_min: null, windows: 4,
     cache_read_m: null, out_k: null,
-    l2_status: "Moved to hydrus0 at 14:26 JST (Win 4 active, ~160m cumulative, 35.2 KB solution.cu)",
-    bugv_status: "—",
+    l2_status: "Finished & verified PASS on hydrus0 Max-Q (9/9 exact, 3.014 ms geo mean); L2 pending",
+    bugv_status: "Awaits L2",
     notes: [
-      "Exact shortest-path level BFS on arbitrary undirected CSR graphs (power-law, high-diameter grids, disconnected components).",
-      "Moved to hydrus0 at 14:26 JST (Window 4 active, ~160m cumulative, 35.2 KB solution.cu) to yield hydra GPU 1 to another user's deadline experiment; tpch-q3 re-verify next."
+      "Passed 9/9 exact + phase check OK on hydrus0 (RTX PRO 6000 Blackwell Max-Q, 186m across 4 windows, 36.2 KB solution.cu + 9.9 KB NOTES.md). Geo mean score: 3.014 ms.",
+      "livejournal (4.85M vertices, depth 13): 0.581 ms (0.3% spread, 73.81 GTEPS, 529.6x vs 64T CPU 307.7 ms, 795.4x vs 1T CPU 462.1 ms). road (23.95M vertices, depth 6,579-6,932): 15.646 ms (0.1% spread, 1.844 GTEPS, 142.7x vs 64T CPU 2,232 ms, 36.3x vs 1T CPU 568.2 ms).",
+      "Single persistent cooperative kernel (188 CTAs x 1024 threads): edge-balanced TD, Beamer alpha=2 BU with bitmaps, block-local asynchronous K-level label-correcting smem FIFO for high-diameter road graphs, and 16-byte inline ELL rows for low-degree graphs."
     ]
   }
 ];
