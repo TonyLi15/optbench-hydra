@@ -557,6 +557,7 @@
       <a href="#matrix">Case Matrix</a>
       <a href="#standalone">Standalone Cases</a>
       <a href="#traces">Traces</a>
+      <a href="#trajectories">Trajectories &amp; Complexity</a>
       <a href="#pipeline">How OptBench Works &amp; L2 Status</a>
     </nav>
   </div>
@@ -1436,6 +1437,98 @@
       <code>mvdcc-pilot/</code>, plus a symlink to <code>~/optbench-mini</code> which stays in place until the live queue finishes).
       In <code>mvdcc-pilot</code> (CPU concurrency control, <strong>Serval</strong> vs <strong>Cheetah</strong> in <code>TonyLi15/mvdcc</code>),
       calibration completed across <strong>640 fresh processes</strong> (10.49M read checks verified exact); the blinded Claude trial awaits sandbox DNS.
+    </div>
+  </section>
+
+  <section id="trajectories">
+    <h2>Optimization Trajectories &amp; Code Complexity Analysis (All 15 PolyBench Runs)</h2>
+    <p class="prose">
+      Every PolyBench trial (5 cases &times; 3 model/harness configurations) was preprocessed with
+      <code>trace_preprocess</code> and <code>trace_segments</code> and paired with static CUDA complexity analysis of its
+      frozen <code>solution.cu</code> plus step-by-step code replay to test a core research question:
+      <strong>does increasing code complexity degrade or reshape an agent's optimization trajectory?</strong>
+      We summarize CUDA structural &amp; concurrency complexity via the <strong>CUDA Complexity Index (CCI)</strong> =
+      <code>SLOC/100 + Cyclomatic/30 + SyncOps/5 + PTXOps/8 + 1.5&times;Kernels + 0.5&times;SMEM</code>.
+    </p>
+
+    <div class="njs-grid">
+      <div class="njs-card">
+        <div class="njs-num">&rho; = +0.71</div>
+        <div class="njs-label"><strong>Complexity &harr; Code Churn</strong> (higher CCI / SLOC strongly drives total rewritten code; steps &rho; = +0.57)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">&rho; = +0.52</div>
+        <div class="njs-label"><strong>Complexity &harr; Speed</strong> (all 5 fastest winners sit at 837–1,891 SLOC / CCI 27.5–81.7)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">2.36&times;</div>
+        <div class="njs-label"><strong>Harness Complexity Gap</strong> (same Opus 5.5 weights: 403 SLOC on <code>agy</code> vs 952 SLOC on Claude Code, 5/5 PASS!)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">8&times; vs &minus;11&times;</div>
+        <div class="njs-label"><strong>Opposite Debug Shifts</strong> after crossing 50% CCI: Opus <code>agy</code> jumps 1.2%&rarr;9.7%; Neon drops 10.2%&rarr;0.9%!</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Key Finding &mdash; Code Complexity Does NOT Cause a Single Monotonic "Complexity Wall"; Strategy Timing Determines the Trajectory:</strong>
+      <ul style="margin:0.35rem 0 0;padding-left:1.25rem">
+        <li><strong>Three Distinct Trajectory Archetypes:</strong>
+          (1) <strong style="color:#ea580c">Opus 5.5 (<code>agy</code>) — Compact Pareto Frontier</strong> (avg <code>403 SLOC</code>, <code>CCI 15.5</code>, <code>124 steps</code>, <code>58.9m</code>, <strong>5/5 PASS</strong>, highest speed-per-CCI on 4/5 cases): jumps into its final kernel structure very early (<code>u@50%CCI = 14%</code>), so debugging concentrates <em>after</em> complexity rises (<code>1.2% &rarr; 9.7%</code>).
+          (2) <strong style="color:#7c3aed">Gemini 4 Neon (<code>agy</code>) — Deferred High-Complexity Builder</strong> (avg <code>1,177 SLOC</code>, <code>CCI 48.6</code>, <code>175 steps</code>, <code>55.0m</code>, <code>0.8</code> enum sweeps, <strong>3/5 fastest overall</strong>): absorbs debugging in isolated low-complexity prototypes during the first half (<code>u@50%CCI = 48%</code>), so late-stage high-CCI debug collapses (<code>10.2% &rarr; 0.9%</code>, <code>MTTR 3.5</code> steps).
+          (3) <strong style="color:#1E6F54">Opus 5.5 (Claude Code) — Heavy Scratch Enumeration</strong> (avg <code>952 SLOC</code>, <code>CCI 35.9</code>, <code>505 steps</code>, <code>136.6m</code>, <code>48.8</code> shell sweeps, <code>MTTR 8.6</code> steps): writes 17–53 scratch files per case, achieves peak speed on <code>gemm</code>/<code>seidel-2d</code>, but suffers long debug tails and a silent complexity OOB bug on <code>case-17</code> (Xid 31).</li>
+        <li><strong>Same Model, Different Harness = 2.3&times; Simpler Code &amp; 4&times; Fewer Steps:</strong> Moving Opus 5.5 from Claude Code to Antigravity (<code>agy</code>) cuts SLOC <code>952 &rarr; 403</code>, sync primitives <code>33.8 &rarr; 17.2</code>, enumeration loops <code>48.8 &rarr; 13.0</code>, and active time <code>136.6m &rarr; 58.9m</code> while improving pass rate (<code>4/5 &rarr; 5/5</code>) and winning 3–2 head-to-head.</li>
+      </ul>
+    </div>
+
+    <figure class="njs-fig">
+      <div class="fig-frame">
+        <svg id="trajScatterSvg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="Code Complexity vs Normalized Performance Pareto Frontier"></svg>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Hover any point for SLOC, sync ops, PTX ops, steps, debug%, and MTTR. Dashed lines connect the 3 runs of the same case.</span>
+        <button class="njs-fig-btn" data-expand="trajScatterSvg" data-title="Figure 4. Code Complexity (CCI) vs Normalized Speed Across All 15 PolyBench Runs">Expand figure</button>
+      </div>
+      <figcaption>
+        <strong>Figure 4.</strong> CUDA Complexity Index (CCI) vs normalized speed (<code>fastest_ms / ms</code>; 0 = L1 fail).
+        Higher complexity correlates with speed (&rho; = +0.52), but <strong style="color:#ea580c">Opus 5.5 (agy)</strong> occupies a compact high-efficiency frontier (CCI 4–20, 100% pass) while <strong style="color:#7c3aed">Gemini 4 Neon</strong> pushes to CCI 34–82 for peak speed on 3/5 cases.
+      </figcaption>
+    </figure>
+
+    <figure class="njs-fig">
+      <div class="fig-frame">
+        <svg id="trajProfileSvg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="Model and Harness Trajectory Profile Comparison"></svg>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Left: Group averages across the 5 PolyBench cases. Right: Within-trial debug-step rate before vs after crossing 50% CCI.</span>
+        <button class="njs-fig-btn" data-expand="trajProfileSvg" data-title="Figure 5. Trajectory Archetypes &amp; Complexity-Regime Debug Shift">Expand figure</button>
+      </div>
+      <figcaption>
+        <strong>Figure 5.</strong> Left: Comparing the three trajectory archetypes across complexity, steps, enumeration sweeps, and bug MTTR.
+        Right: Within-trial debug rate in the Low-CCI vs High-CCI phase reveals opposite dynamics — Opus <code>agy</code> enters high complexity early (<code>14%</code>) and debugs late (<code>1.2% &rarr; 9.7%</code>), whereas Gemini 4 Neon defers complexity until <code>48%</code> and drives late debug rate down to <code>0.9%</code>.
+      </figcaption>
+    </figure>
+
+    <h3>Full 15-Trial Code Complexity &amp; Trajectory Matrix</h3>
+    <div class="table-wrap">
+      <table class="booktabs" id="trajTable">
+        <thead>
+          <tr>
+            <th>Case &amp; Model</th>
+            <th>Verdict</th>
+            <th class="num">Norm Speed</th>
+            <th class="num">SLOC</th>
+            <th class="num">Cyc</th>
+            <th class="num">Sync / PTX</th>
+            <th class="num">CCI</th>
+            <th class="num">Steps (Min)</th>
+            <th class="num">Enum</th>
+            <th class="num">Dbg % (MTTR)</th>
+            <th class="num">Low&rarr;Hi CCI Dbg</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
   </section>
 
@@ -2857,12 +2950,220 @@ document.getElementById("lbReset").onclick = () => { lbZoom = 1.0; applyZoom(); 
 document.getElementById("lbClose").onclick = () => lb.classList.remove("is-open");
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("is-open"); });
 
+// Trajectory & Code Complexity Data (all 15 PolyBench runs, preprocessed from steps.v3 + frozen solution.cu)
+const TRAJ_DATA = [
+  { id:"opus-cc_case-01",  caseId:"case-01", kernel:"floyd",  group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:0.77, min:120.0, steps:497, sloc:939,  cyc:287, sync:42, ptx:14, cci:39.6, churn:1.4, dbg:2.2,  mttr:5.5,  en:46, lowD:6.0,  hiD:1.6,  u50:14 },
+  { id:"opus-agy_case-01", caseId:"case-01", kernel:"floyd",  group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.89, min:31.5,  steps:134, sloc:529,  cyc:165, sync:19, ptx:9,  cci:19.7, churn:1.6, dbg:3.0,  mttr:2.0,  en:12, lowD:0.0,  hiD:3.1,  u50:6  },
+  { id:"neon-agy_case-01", caseId:"case-01", kernel:"floyd",  group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:1.00, min:43.5,  steps:150, sloc:1891, cyc:522, sync:57, ptx:16, cci:81.7, churn:3.3, dbg:0.0,  mttr:0.0,  en:1,  lowD:0.0,  hiD:0.0,  u50:44 },
+
+  { id:"opus-cc_case-17",  caseId:"case-17", kernel:"nussin", group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:false, norm:0.00, min:138.2, steps:514, sloc:798,  cyc:299, sync:18, ptx:5,  cci:28.2, churn:3.2, dbg:13.4, mttr:8.6,  en:50, lowD:25.9, hiD:11.8, u50:12 },
+  { id:"opus-agy_case-17", caseId:"case-17", kernel:"nussin", group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.85, min:64.6,  steps:166, sloc:524,  cyc:147, sync:29, ptx:8,  cci:18.9, churn:1.0, dbg:4.8,  mttr:2.7,  en:17, lowD:0.0,  hiD:5.0,  u50:4  },
+  { id:"neon-agy_case-17", caseId:"case-17", kernel:"nussin", group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:1.00, min:53.7,  steps:153, sloc:837,  cyc:242, sync:27, ptx:12, cci:33.8, churn:11.6,dbg:0.0,  mttr:0.0,  en:0,  lowD:0.0,  hiD:0.0,  u50:27 },
+
+  { id:"opus-cc_case-18",  caseId:"case-18", kernel:"gemm",   group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:1.00, min:106.1, steps:540, sloc:1116, cyc:341, sync:39, ptx:41, cci:46.5, churn:4.0, dbg:5.6,  mttr:15.0, en:53, lowD:3.0,  hiD:7.5,  u50:43 },
+  { id:"opus-agy_case-18", caseId:"case-18", kernel:"gemm",   group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.67, min:3.0,   steps:21,  sloc:115,  cyc:71,  sync:4,  ptx:0,  cci:4.3,  churn:1.2, dbg:0.0,  mttr:0.0,  en:1,  lowD:0.0,  hiD:0.0,  u50:31 },
+  { id:"neon-agy_case-18", caseId:"case-18", kernel:"gemm",   group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:0.80, min:66.3,  steps:180, sloc:1535, cyc:439, sync:39, ptx:13, cci:58.4, churn:7.1, dbg:9.4,  mttr:5.7,  en:0,  lowD:12.1, hiD:0.0,  u50:79 },
+
+  { id:"opus-cc_case-19",  caseId:"case-19", kernel:"seidel", group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:1.00, min:107.8, steps:340, sloc:946,  cyc:250, sync:19, ptx:11, cci:27.5, churn:2.7, dbg:1.2,  mttr:4.0,  en:34, lowD:3.5,  hiD:0.0,  u50:34 },
+  { id:"opus-agy_case-19", caseId:"case-19", kernel:"seidel", group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.56, min:143.3, steps:123, sloc:401,  cyc:132, sync:17, ptx:13, cci:15.9, churn:1.0, dbg:21.9, mttr:27.0, en:13, lowD:0.0,  hiD:23.7, u50:9  },
+  { id:"neon-agy_case-19", caseId:"case-19", kernel:"seidel", group:"Gemini 4 Neon",  color:"#7c3aed", pass:false, norm:0.00, min:21.8,  steps:67,  sloc:638,  cyc:193, sync:5,  ptx:12, cci:17.3, churn:2.1, dbg:0.0,  mttr:0.0,  en:1,  lowD:0.0,  hiD:0.0,  u50:52 },
+
+  { id:"opus-cc_case-28",  caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:0.55, min:210.9, steps:632, sloc:963,  cyc:338, sync:51, ptx:11, cci:38.0, churn:5.3, dbg:1.6,  mttr:10.0, en:61, lowD:0.0,  hiD:1.7,  u50:7  },
+  { id:"opus-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.63, min:51.9,  steps:177, sloc:448,  cyc:180, sync:17, ptx:7,  cci:18.8, churn:3.1, dbg:14.7, mttr:6.5,  en:22, lowD:5.9,  hiD:16.8, u50:20 },
+  { id:"neon-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:1.00, min:89.5,  steps:325, sloc:986,  cyc:370, sync:30, ptx:11, cci:51.6, churn:9.2, dbg:14.5, mttr:11.8, en:2,  lowD:28.6, hiD:3.8,  u50:44 }
+];
+
+function drawTrajScatter() {
+  const svg = document.getElementById("trajScatterSvg");
+  if (!svg) return;
+  const W = 920, H = 390;
+  const pad = { l: 68, r: 28, t: 32, b: 50 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const sx = cci => pad.l + (Math.min(88, cci) / 88) * pw;
+  const sy = norm => pad.t + (1 - norm / 1.12) * ph;
+
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+  // Shaded compact frontier zone (CCI 0..24)
+  out += `<rect x="${sx(0)}" y="${sy(1.10)}" width="${sx(24) - sx(0)}" height="${sy(0.45) - sy(1.10)}" fill="#fff7ed" opacity="0.65"/>`;
+  out += `<text x="${sx(12)}" y="${sy(1.06)}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="#c2410c">Compact Pareto Zone (Opus agy: 5/5 PASS)</text>`;
+
+  // Grid
+  [0, 10, 20, 30, 40, 50, 60, 70, 80].forEach(c => {
+    const x = sx(c);
+    out += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="#e5e7eb" stroke-width="1"/>`;
+    out += `<text x="${x}" y="${H - pad.b + 16}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" fill="#4b5563">${c}</text>`;
+  });
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(v => {
+    const y = sy(v);
+    out += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="${v === 1.0 ? '#1E6F54' : '#e5e7eb'}" stroke-dasharray="${v === 1.0 ? '5,3' : ''}" stroke-width="${v === 1.0 ? 1.2 : 1}"/>`;
+    out += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-family="Inconsolata,monospace" font-size="11" fill="#4b5563">${v === 0 ? 'FAIL (0)' : v.toFixed(2) + '×'}</text>`;
+  });
+  out += `<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#111827" stroke-width="1.2"/>`;
+  out += `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#111827" stroke-width="1.2"/>`;
+  out += `<text x="${pad.l + pw/2}" y="${H - 10}" text-anchor="middle" font-family="Source Serif 4,serif" font-size="13" fill="#111827">CUDA Complexity Index (CCI: SLOC, cyclomatic branches, sync ops, PTX, kernels, SMEM)</text>`;
+  out += `<text x="18" y="${pad.t + ph/2}" text-anchor="middle" transform="rotate(-90 18 ${pad.t + ph/2})" font-family="Source Serif 4,serif" font-size="13" fill="#111827">Normalized Speed (fastest_ms / ms)</text>`;
+
+  // Connect passing runs of the same case with faint dashed lines
+  ["case-01", "case-17", "case-18", "case-19", "case-28"].forEach(cid => {
+    const pts = TRAJ_DATA.filter(d => d.caseId === cid && d.pass).sort((a, b) => a.cci - b.cci);
+    if (pts.length >= 2) {
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${sx(p.cci).toFixed(1)} ${sy(p.norm).toFixed(1)}`).join(" ");
+      out += `<path d="${pathD}" fill="none" stroke="#cbd5e1" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+    }
+  });
+
+  // Label offsets tuned to avoid overlap
+  const lblOff = {
+    "opus-cc_case-01":  [8, 12, "start", "c01 CC"],
+    "opus-agy_case-01": [8, -6, "start", "c01 agy"],
+    "neon-agy_case-01": [-8, -8, "end", "c01 Neon (1891L)"],
+    "opus-cc_case-17":  [8, -6, "start", "c17 CC (FAIL Xid 31)"],
+    "opus-agy_case-17": [-8, 4,  "end",  "c17 agy"],
+    "neon-agy_case-17": [8, -6, "start", "c17 Neon"],
+    "opus-cc_case-18":  [8, -6, "start", "c18 CC (FP16)"],
+    "opus-agy_case-18": [8, 4,  "start", "c18 agy (115L cuBLAS)"],
+    "neon-agy_case-18": [8, 4,  "start", "c18 Neon"],
+    "opus-cc_case-19":  [-8, -6, "end",  "c19 CC (5.94×)"],
+    "opus-agy_case-19": [-8, 12, "end",  "c19 agy"],
+    "neon-agy_case-19": [-8, -6, "end",  "c19 Neon (503)"],
+    "opus-cc_case-28":  [8, 12, "start", "c28 CC"],
+    "opus-agy_case-28": [8, 12, "start", "c28 agy"],
+    "neon-agy_case-28": [8, -6, "start", "c28 Neon (1.82×)"]
+  };
+
+  TRAJ_DATA.forEach(d => {
+    const cx = sx(d.cci), cy = sy(d.norm);
+    const [dx, dy, anc, txt] = lblOff[d.id] || [8, 4, "start", d.caseId];
+    const tip = `${d.caseId} (${d.kernel}) · ${d.group}&#10;Verdict: ${d.pass ? 'PASS (' + d.norm.toFixed(2) + '× fastest)' : 'FAIL'}&#10;Code: ${d.sloc} SLOC · ${d.cyc} branches · ${d.sync} sync · ${d.ptx} PTX · CCI ${d.cci}&#10;Trajectory: ${d.steps} steps (${d.min}m) · ${d.en} enum · Dbg ${d.dbg}% (MTTR ${d.mttr}) · Low→Hi Dbg ${d.lowD}%→${d.hiD}%`;
+    const r = d.pass ? 6.5 : 5.5;
+    out += `<g class="pt" data-tip="${tip}" style="cursor:pointer">
+      ${d.pass
+        ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${d.color}" stroke="#ffffff" stroke-width="1.8"/>`
+        : `<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>`}
+      <text x="${cx + dx}" y="${cy + dy}" text-anchor="${anc}" font-family="Inconsolata,monospace" font-size="10.8" font-weight="700" fill="${d.pass ? d.color : '#b91c1c'}">${txt}</text>
+    </g>`;
+  });
+
+  // Legend (bottom right)
+  const lx = W - 266, ly = H - pad.b - 70;
+  out += `<rect x="${lx}" y="${ly}" width="234" height="62" fill="#ffffff" stroke="#e5e7eb" rx="2"/>`;
+  [
+    ["#1E6F54", "Opus 5.5 max (Claude Code) · 4/5"],
+    ["#ea580c", "Opus 5.5 high (Antigravity) · 5/5!"],
+    ["#7c3aed", "Gemini 4 Neon high (agy) · 4/5"]
+  ].forEach(([c, t], i) => {
+    out += `<circle cx="${lx + 14}" cy="${ly + 14 + i*18}" r="4.5" fill="${c}"/>`;
+    out += `<text x="${lx + 26}" y="${ly + 18 + i*18}" font-family="Source Serif 4,serif" font-size="11.2" fill="#111827">${t}</text>`;
+  });
+
+  svg.innerHTML = out;
+  attachSvgEvents(svg);
+}
+
+function drawTrajProfiles() {
+  const svg = document.getElementById("trajProfileSvg");
+  if (!svg) return;
+  const W = 920, H = 300;
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+
+  // Left panel: normalized grouped bars (5 metrics x 3 groups)
+  out += `<text x="20" y="24" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">GROUP AVERAGES (5 POLYBENCH CASES)</text>`;
+  const metrics = [
+    { lbl: "Avg SLOC",     vals: [952, 403, 1177], max: 1300, fmt: v => `${v}` },
+    { lbl: "Avg CCI",      vals: [35.9, 15.5, 48.6], max: 55, fmt: v => v.toFixed(1) },
+    { lbl: "Avg Steps",    vals: [505, 124, 175],  max: 560,  fmt: v => `${v}` },
+    { lbl: "Enum Sweeps",  vals: [48.8, 13.0, 0.8], max: 55,  fmt: v => v.toFixed(1) },
+    { lbl: "Debug MTTR",   vals: [8.6, 7.6, 3.5],  max: 10.5, fmt: v => `${v.toFixed(1)} st` }
+  ];
+  const cols = ["#1E6F54", "#ea580c", "#7c3aed"];
+  const bx0 = 112, bw = 310;
+  metrics.forEach((m, mi) => {
+    const y0 = 42 + mi * 46;
+    out += `<text x="${bx0 - 8}" y="${y0 + 21}" text-anchor="end" font-family="Inconsolata,monospace" font-size="11" font-weight="600" fill="#111827">${m.lbl}</text>`;
+    m.vals.forEach((v, gi) => {
+      const w = Math.max(3, (v / m.max) * bw);
+      const y = y0 + gi * 12;
+      out += `<rect x="${bx0}" y="${y}" width="${w.toFixed(1)}" height="9.5" fill="${cols[gi]}" rx="1"/>`;
+      out += `<text x="${bx0 + w + 5}" y="${y + 8.5}" font-family="Inconsolata,monospace" font-size="10" fill="#374151">${m.fmt(v)}</text>`;
+    });
+  });
+
+  // Right panel: Low-CCI vs High-CCI debug rate shift (slope chart)
+  const rx0 = 545, rx1 = 835, ry0 = 56, ry1 = 248;
+  out += `<text x="${rx0 - 15}" y="24" font-family="Inconsolata,monospace" font-size="12" font-weight="700" fill="#111827">WITHIN-TRIAL DEBUG %: LOW-CCI &rarr; HIGH-CCI</text>`;
+  out += `<line x1="${rx0}" y1="${ry0}" x2="${rx0}" y2="${ry1}" stroke="#9ca3af" stroke-width="1.2"/>`;
+  out += `<line x1="${rx1}" y1="${ry0}" x2="${rx1}" y2="${ry1}" stroke="#9ca3af" stroke-width="1.2"/>`;
+  out += `<text x="${rx0}" y="${ry1 + 18}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#374151">Before 50% CCI</text>`;
+  out += `<text x="${rx1}" y="${ry1 + 18}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="11" font-weight="700" fill="#374151">After 50% CCI</text>`;
+  const yPct = p => ry1 - (p / 12.0) * (ry1 - ry0);
+  [0, 3, 6, 9, 12].forEach(p => {
+    const y = yPct(p);
+    out += `<line x1="${rx0}" y1="${y}" x2="${rx1}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;
+    out += `<text x="${rx0 - 8}" y="${y + 4}" text-anchor="end" font-family="Inconsolata,monospace" font-size="10" fill="#6b7280">${p}%</text>`;
+  });
+  const slopes = [
+    { name: "Opus CC (u@50%=22%)",   a: 7.7,  b: 4.5, col: "#1E6F54", dyA: 0,  dyB: 4  },
+    { name: "Opus agy (u@50%=14%)",  a: 1.2,  b: 9.7, col: "#ea580c", dyA: 0,  dyB: 4  },
+    { name: "Neon (u@50%=48%)",      a: 10.2, b: 0.9, col: "#7c3aed", dyA: 0,  dyB: 4  }
+  ];
+  slopes.forEach(s => {
+    const ya = yPct(s.a), yb = yPct(s.b);
+    out += `<line x1="${rx0}" y1="${ya}" x2="${rx1}" y2="${yb}" stroke="${s.col}" stroke-width="2.6"/>`;
+    out += `<circle cx="${rx0}" cy="${ya}" r="5" fill="${s.col}" stroke="#fff" stroke-width="1.4"/>`;
+    out += `<circle cx="${rx1}" cy="${yb}" r="5" fill="${s.col}" stroke="#fff" stroke-width="1.4"/>`;
+    out += `<text x="${rx0 + 8}" y="${ya - 7}" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="${s.col}">${s.a.toFixed(1)}%</text>`;
+    out += `<text x="${rx1 + 8}" y="${yb + s.dyB}" font-family="Inconsolata,monospace" font-size="10.5" font-weight="700" fill="${s.col}">${s.b.toFixed(1)}%</text>`;
+    const mx = (rx0 + rx1) / 2, my = (ya + yb) / 2;
+    out += `<text x="${mx}" y="${my - 8}" text-anchor="middle" font-family="Inconsolata,monospace" font-size="10" font-weight="700" fill="${s.col}">${s.name}</text>`;
+  });
+
+  // Bottom legend
+  [
+    ["#1E6F54", "Opus 5.5 (Claude Code)"],
+    ["#ea580c", "Opus 5.5 (Antigravity agy)"],
+    ["#7c3aed", "Gemini 4 Neon (agy)"]
+  ].forEach(([c, t], i) => {
+    const x = 112 + i * 210;
+    out += `<rect x="${x}" y="${H - 18}" width="10" height="10" fill="${c}" rx="1"/>`;
+    out += `<text x="${x + 15}" y="${H - 9}" font-family="Source Serif 4,serif" font-size="11.5" fill="#111827">${t}</text>`;
+  });
+
+  svg.innerHTML = out;
+}
+
+function renderTrajTable() {
+  const tbody = document.querySelector("#trajTable tbody");
+  if (!tbody) return;
+  tbody.innerHTML = TRAJ_DATA.map(d => {
+    const bg = d.group === "Opus 5.5 (agy)" ? "background:#fff7ed" : (d.group === "Gemini 4 Neon" ? "background:#faf5ff" : "");
+    const vBadge = d.pass
+      ? (d.norm >= 0.999 ? `<span class="badge b-super">FASTEST (1.00&times;)</span>` : `<span class="badge b-pass">PASS</span>`)
+      : `<span class="badge b-fail">FAIL</span>`;
+    return `<tr style="${bg}">
+      <td><strong>${d.caseId}</strong> (${d.kernel})<br><small class="mono" style="color:${d.color}">${d.group}</small></td>
+      <td>${vBadge}</td>
+      <td class="num"><strong>${d.pass ? d.norm.toFixed(2) + '&times;' : '—'}</strong></td>
+      <td class="num">${d.sloc}</td>
+      <td class="num">${d.cyc}</td>
+      <td class="num">${d.sync} / ${d.ptx}</td>
+      <td class="num"><strong>${d.cci.toFixed(1)}</strong></td>
+      <td class="num">${d.steps} <small style="color:var(--muted)">(${d.min.toFixed(1)}m)</small></td>
+      <td class="num">${d.en}</td>
+      <td class="num">${d.dbg.toFixed(1)}% <small style="color:var(--muted)">(${d.mttr.toFixed(1)})</small></td>
+      <td class="num">${d.lowD.toFixed(1)}% &rarr; ${d.hiD.toFixed(1)}%</td>
+    </tr>`;
+  }).join("");
+}
+
 // Init
 drawRoofline();
 drawBars();
 renderTable();
 renderDetail();
 renderTraceTable();
+drawTrajScatter();
+drawTrajProfiles();
+renderTrajTable();
 </script>
 </body>
 </html>
