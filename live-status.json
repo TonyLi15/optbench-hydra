@@ -1,10 +1,10 @@
 {
-  "updated_jst": "2026-12-07 20:35 JST",
+  "updated_jst": "2026-12-07 20:50 JST",
   "queue_status": "running",
   "done_count": 3,
   "total_count": 4,
   "paused_count": 4,
-  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "active_arm": "c17-neon-arm-c",
   "arms": [
     {
@@ -98,10 +98,10 @@
       "arm": "Arm C",
       "seed_cci": 31.17,
       "status": "running",
-      "elapsed_sec": 2049.511714696884,
-      "steps": 80,
-      "live_cci": 40.13,
-      "live_sloc": 893,
+      "elapsed_sec": 2953.426189661026,
+      "steps": 134,
+      "live_cci": 42.48,
+      "live_sloc": 958,
       "l1_pass": null,
       "l1_html": null
     },
