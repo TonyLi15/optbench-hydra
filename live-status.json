@@ -1,10 +1,10 @@
 {
-  "updated_jst": "2026-12-07 17:20 JST",
+  "updated_jst": "2026-12-07 17:35 JST",
   "queue_status": "running",
-  "done_count": 0,
+  "done_count": 1,
   "total_count": 8,
-  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
-  "active_arm": "c01-neon-arm-b",
+  "gpu1": "0% util \u00b7 34\u00b0C \u00b7 68 W \u00b7 2 MiB",
+  "active_arm": "c01-opus-arm-b",
   "arms": [
     {
       "arm_id": "c01-neon-arm-b",
@@ -12,11 +12,11 @@
       "model": "Neon",
       "arm": "Arm B",
       "seed_cci": 4.43,
-      "status": "running",
-      "elapsed_sec": 1708.4358067512512,
-      "steps": 84,
-      "live_cci": 4.43,
-      "live_sloc": 73,
+      "status": "done",
+      "elapsed_sec": 2203.1,
+      "steps": 107,
+      "live_cci": 81.41,
+      "live_sloc": 1301,
       "l1_pass": null,
       "l1_html": null
     },
@@ -26,11 +26,11 @@
       "model": "Opus 5.5",
       "arm": "Arm B",
       "seed_cci": 4.43,
-      "status": "queued",
-      "elapsed_sec": null,
-      "steps": null,
-      "live_cci": null,
-      "live_sloc": null,
+      "status": "running",
+      "elapsed_sec": 406.2864844799042,
+      "steps": 43,
+      "live_cci": 20.06,
+      "live_sloc": 321,
       "l1_pass": null,
       "l1_html": null
     },
@@ -120,9 +120,12 @@
     }
   ],
   "log_tail": [
-    "[2026-12-07 16:52:09 JST] === STARTING exp-seed-complexity-v1 8-ARM CAUSAL QUEUE ON GPU 1 ===",
-    "[2026-12-07 16:52:10 JST] PREPARE c01-neon-arm-b (case-01, gemini-4-neon-high, arm-b, seed=case-01_arm-b_simple.cu)",
-    "[2026-12-07 16:52:11 JST] SEEDED c01-neon-arm-b: copied case-01_arm-b_simple.cu (sha256=5cfd83d596b7) into workspace/candidate/solution.cu",
-    "[2026-12-07 16:52:12 JST] LAUNCH c01-neon-arm-b window 1 (--run-prepared)"
+    "[2026-12-07 17:28:53 JST]   L1 c01-neon-arm-b-real: finished rc=2",
+    "[2026-12-07 17:28:54 JST]   L1 c01-neon-arm-b-v9: starting pilot_round --spec c01-neon-arm-b-v9.json",
+    "[2026-12-07 17:28:54 JST]   L1 c01-neon-arm-b-v9: finished rc=2",
+    "[2026-12-07 17:28:54 JST] COMPLETED c01-neon-arm-b in 36.7m",
+    "[2026-12-07 17:28:55 JST] PREPARE c01-opus-arm-b (case-01, claude-opus-5-5-high, arm-b, seed=case-01_arm-b_simple.cu)",
+    "[2026-12-07 17:28:57 JST] SEEDED c01-opus-arm-b: copied case-01_arm-b_simple.cu (sha256=5cfd83d596b7) into workspace/candidate/solution.cu",
+    "[2026-12-07 17:28:57 JST] LAUNCH c01-opus-arm-b window 1 (--run-prepared)"
   ]
 }
