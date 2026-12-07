@@ -746,7 +746,7 @@
           <span>Causal Seed-Complexity Experiment (<code>exp-seed-complexity-v1</code>)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-07 18:35 JST</span>
+          <span id="live-updated">Updated 2026-12-07 18:50 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
@@ -754,8 +754,8 @@
       <div class="live-kpis">
         <div class="live-kpi"><span class="live-kpi-k">Queue Progress</span><span class="live-kpi-v">1 / 4 Neon arms (25%) · 4 Claude paused</span></div>
         <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">case-01 · Neon Arm C</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 40.30 · 555 SLOC · 81 ev</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 33°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 83.62 · 1562 SLOC · 116 ev</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 43°C · 64 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0 0 0.55rem">
         <strong>Design (2 &times; 2 &times; 3 = 12 cells, <code>agy</code> harness held constant):</strong>
@@ -784,7 +784,7 @@
             <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>31.5m</td><td>134</td><td>19.71</td><td><strong>264.29 ms</strong> DS2</td></tr>
             <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-b">Arm B</span></td><td>4.43</td><td class="st-pass">PASS</td><td>36.7m</td><td>107</td><td>81.41</td><td><strong>249.81 ms</strong> DS2 / <strong>276.49 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-b">Arm B</span></td><td>4.43</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>29.9m</td><td>200</td><td>23.25</td><td>&mdash;</td></tr>
-            <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>40.30</td><td class="st-run">RUNNING</td><td>26.1m</td><td>81</td><td>40.30</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>40.30</td><td class="st-run">VERIFYING</td><td>36.7m</td><td>116</td><td>83.62</td><td><em>verifying…</em></td></tr>
             <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-c">Arm C</span></td><td>40.30</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>53.7m</td><td>153</td><td>33.84</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>64.6m</td><td>166</td><td>18.94</td><td><strong>92.06 ms</strong> v4-r4</td></tr>
@@ -796,13 +796,13 @@
         </table>
       </div>
       <div class="live-log"><strong>Recent queue log:</strong>
-[2026-12-07 18:05:17 JST]   L1 c01-neon-arm-b-v9: starting pilot_round --spec c01-neon-arm-b-v9.json
-[2026-12-07 18:09:25 JST]   L1 c01-neon-arm-b-v9: finished rc=0
 [2026-12-07 18:09:26 JST] SKIP c01-neon-arm-b: already done
 [2026-12-07 18:09:26 JST] DEFER c01-opus-arm-b: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)
 [2026-12-07 18:09:27 JST] PREPARE c01-neon-arm-c (case-01, gemini-4-neon-high, arm-c, seed=case-01_arm-c_complex.cu)
 [2026-12-07 18:09:28 JST] SEEDED c01-neon-arm-c: copied case-01_arm-c_complex.cu (sha256=fc7d320550d7) into workspace/candidate/solution.cu
-[2026-12-07 18:09:29 JST] LAUNCH c01-neon-arm-c window 1 (--run-prepared)</div>
+[2026-12-07 18:09:29 JST] LAUNCH c01-neon-arm-c window 1 (--run-prepared)
+[2026-12-07 18:46:09 JST] WINDOW 1 c01-neon-arm-c ended: rc=0, status=frozen
+[2026-12-07 18:46:09 JST]   L1 c01-neon-arm-c-real: starting pilot_round --spec c01-neon-arm-c-real.json</div>
     </div>
   </section>
   <!-- LIVE-MONITOR-END -->

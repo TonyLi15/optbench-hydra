@@ -1,10 +1,10 @@
 {
-  "updated_jst": "2026-12-07 18:35 JST",
-  "queue_status": "running",
+  "updated_jst": "2026-12-07 18:50 JST",
+  "queue_status": "verifying",
   "done_count": 1,
   "total_count": 4,
   "paused_count": 4,
-  "gpu1": "0% util \u00b7 33\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 43\u00b0C \u00b7 64 W \u00b7 2 MiB",
   "active_arm": "c01-neon-arm-c",
   "arms": [
     {
@@ -41,11 +41,11 @@
       "model": "Neon",
       "arm": "Arm C",
       "seed_cci": 40.3,
-      "status": "running",
-      "elapsed_sec": 1568.7316513061523,
-      "steps": 81,
-      "live_cci": 40.3,
-      "live_sloc": 555,
+      "status": "verifying",
+      "elapsed_sec": 2202.3,
+      "steps": 116,
+      "live_cci": 83.62,
+      "live_sloc": 1562,
       "l1_pass": null,
       "l1_html": null
     },
@@ -121,12 +121,12 @@
     }
   ],
   "log_tail": [
-    "[2026-12-07 18:05:17 JST]   L1 c01-neon-arm-b-v9: starting pilot_round --spec c01-neon-arm-b-v9.json",
-    "[2026-12-07 18:09:25 JST]   L1 c01-neon-arm-b-v9: finished rc=0",
     "[2026-12-07 18:09:26 JST] SKIP c01-neon-arm-b: already done",
     "[2026-12-07 18:09:26 JST] DEFER c01-opus-arm-b: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)",
     "[2026-12-07 18:09:27 JST] PREPARE c01-neon-arm-c (case-01, gemini-4-neon-high, arm-c, seed=case-01_arm-c_complex.cu)",
     "[2026-12-07 18:09:28 JST] SEEDED c01-neon-arm-c: copied case-01_arm-c_complex.cu (sha256=fc7d320550d7) into workspace/candidate/solution.cu",
-    "[2026-12-07 18:09:29 JST] LAUNCH c01-neon-arm-c window 1 (--run-prepared)"
+    "[2026-12-07 18:09:29 JST] LAUNCH c01-neon-arm-c window 1 (--run-prepared)",
+    "[2026-12-07 18:46:09 JST] WINDOW 1 c01-neon-arm-c ended: rc=0, status=frozen",
+    "[2026-12-07 18:46:09 JST]   L1 c01-neon-arm-c-real: starting pilot_round --spec c01-neon-arm-c-real.json"
   ]
 }
