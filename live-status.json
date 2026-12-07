@@ -1,9 +1,9 @@
 {
-  "updated_jst": "2026-12-07 18:01 JST",
+  "updated_jst": "2026-12-07 18:05 JST",
   "queue_status": "verifying",
   "done_count": 0,
   "total_count": 8,
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 38\u00b0C \u00b7 15 W \u00b7 2 MiB",
   "active_arm": "c01-neon-arm-b",
   "arms": [
     {
@@ -120,12 +120,12 @@
     }
   ],
   "log_tail": [
-    "[2026-12-07 17:28:57 JST] LAUNCH c01-opus-arm-b window 1 (--run-prepared)",
-    "[2026-12-07 17:58:50 JST] WINDOW 1 c01-opus-arm-b ended: rc=0, status=usage-limited",
     "[2026-12-07 17:58:50 JST]   c01-opus-arm-b hit usage-limited; sleeping 30m before auto-resume...",
     "[2026-12-07 17:58:51 JST] === QUEUE STOPPED GRACEFULLY ===",
     "[2026-12-07 18:00:55 JST] === STARTING/RESUMING exp-seed-complexity-v1 CAUSAL QUEUE ON GPU 1 ===",
     "[2026-12-07 18:00:55 JST] BACKFILL L1 c01-neon-arm-b: running official Level-1 verification",
-    "[2026-12-07 18:00:56 JST]   L1 c01-neon-arm-b-real: starting pilot_round --spec c01-neon-arm-b-real.json"
+    "[2026-12-07 18:00:56 JST]   L1 c01-neon-arm-b-real: starting pilot_round --spec c01-neon-arm-b-real.json",
+    "[2026-12-07 18:05:17 JST]   L1 c01-neon-arm-b-real: finished rc=0",
+    "[2026-12-07 18:05:17 JST]   L1 c01-neon-arm-b-v9: starting pilot_round --spec c01-neon-arm-b-v9.json"
   ]
 }
