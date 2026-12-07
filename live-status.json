@@ -1,9 +1,9 @@
 {
-  "updated_jst": "2026-12-07 18:05 JST",
+  "updated_jst": "2026-12-07 18:06 JST",
   "queue_status": "verifying",
   "done_count": 0,
   "total_count": 8,
-  "gpu1": "0% util \u00b7 38\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 38\u00b0C \u00b7 69 W \u00b7 564 MiB",
   "active_arm": "c01-neon-arm-b",
   "arms": [
     {
@@ -17,8 +17,8 @@
       "steps": 107,
       "live_cci": 81.41,
       "live_sloc": 1301,
-      "l1_pass": null,
-      "l1_html": null
+      "l1_pass": true,
+      "l1_html": "<strong>249.81 ms</strong> DS2"
     },
     {
       "arm_id": "c01-opus-arm-b",
