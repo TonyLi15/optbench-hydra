@@ -1,9 +1,9 @@
 {
-  "updated_jst": "2026-12-07 17:35 JST",
+  "updated_jst": "2026-12-07 17:50 JST",
   "queue_status": "running",
   "done_count": 1,
   "total_count": 8,
-  "gpu1": "0% util \u00b7 34\u00b0C \u00b7 68 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "active_arm": "c01-opus-arm-b",
   "arms": [
     {
@@ -27,10 +27,10 @@
       "arm": "Arm B",
       "seed_cci": 4.43,
       "status": "running",
-      "elapsed_sec": 406.2864844799042,
-      "steps": 43,
-      "live_cci": 20.06,
-      "live_sloc": 321,
+      "elapsed_sec": 1298.9439704418182,
+      "steps": 121,
+      "live_cci": 20.22,
+      "live_sloc": 407,
       "l1_pass": null,
       "l1_html": null
     },
