@@ -742,27 +742,27 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1</span>
+          <span class="live-pill done"><span class="live-dot"></span>NEON BLOCK COMPLETE</span>
           <span>Causal Seed-Complexity Experiment (<code>exp-seed-complexity-v1</code>)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-07 20:50 JST</span>
+          <span id="live-updated">Updated 2026-12-07 21:05 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:75%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">Queue Progress</span><span class="live-kpi-v">3 / 4 Neon arms (75%) · 4 Claude paused</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">case-17 · Neon Arm C</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 42.48 · 958 SLOC · 134 ev</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 32°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Queue Progress</span><span class="live-kpi-v">4 / 4 Neon arms (100%) · 4 Claude paused</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">All 4 Neon (agy) arms done</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Seeds verified (0 warn)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0 0 0.55rem">
-        <strong>Design (2 &times; 2 &times; 3 = 12 cells, <code>agy</code> harness held constant):</strong>
+        <strong>Design (2 &times; 2 &times; 3, <code>agy</code> harness held constant):</strong>
         Tests whether starting from a speed-matched <strong>Simple Seed</strong> (Arm B: <code>CCI 4.4–5.3</code>) vs.
         <strong>Complex Legacy Seed</strong> (Arm C: <code>CCI 31.2–40.3</code>, within 10–14% runtime of Arm B) causally shifts
-        trajectory length, post-commit debugging, and final Level-1 performance relative to <strong>Arm A</strong> clean baselines.
-        Auto-updated every ~15 min while running; bookmark this URL on your phone.
+        trajectory length, edit churn, and final Level-1 performance relative to <strong>Arm A</strong> clean baselines.
+        <a href="#causal-experiment"><strong>Jump to Causal Results &amp; Figure 7 &darr;</strong></a>
       </p>
       <div class="live-table-wrap">
         <table class="live-tbl">
@@ -790,19 +790,19 @@
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>64.6m</td><td>166</td><td>18.94</td><td><strong>92.06 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-b">Arm B</span></td><td>5.26</td><td class="st-pass">PASS</td><td>1h 01m</td><td>150</td><td>76.23</td><td><strong>71.32 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-b">Arm B</span></td><td>5.26</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-            <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-run">RUNNING</td><td>49.2m</td><td>134</td><td>42.48</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-pass">PASS</td><td>50.5m</td><td>144</td><td>42.48</td><td><strong>97.24 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
           </tbody>
         </table>
       </div>
       <div class="live-log"><strong>Recent queue log:</strong>
-[2026-12-07 19:57:08 JST]   L1 c17-neon-arm-b-v4r4: starting pilot_round --spec c17-neon-arm-b-v4r4.json
-[2026-12-07 20:01:26 JST]   L1 c17-neon-arm-b-v4r4: finished rc=0
-[2026-12-07 20:01:26 JST] COMPLETED c17-neon-arm-b in 61.4m
-[2026-12-07 20:01:27 JST] DEFER c17-opus-arm-b: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)
-[2026-12-07 20:01:27 JST] PREPARE c17-neon-arm-c (case-17, gemini-4-neon-high, arm-c, seed=case-17_arm-c_complex.cu)
-[2026-12-07 20:01:29 JST] SEEDED c17-neon-arm-c: copied case-17_arm-c_complex.cu (sha256=4b4a41dfeb48) into workspace/candidate/solution.cu
-[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)</div>
+[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)
+[2026-12-07 20:51:57 JST] WINDOW 1 c17-neon-arm-c ended: rc=0, status=frozen
+[2026-12-07 20:51:58 JST]   L1 c17-neon-arm-c-v4r4: starting pilot_round --spec c17-neon-arm-c-v4r4.json
+[2026-12-07 20:57:48 JST]   L1 c17-neon-arm-c-v4r4: finished rc=0
+[2026-12-07 20:57:48 JST] COMPLETED c17-neon-arm-c in 50.5m
+[2026-12-07 20:57:49 JST] DEFER c17-opus-arm-c: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)
+[2026-12-07 20:57:49 JST] === ALL UNBLOCKED ARMS COMPLETE (4 arms deferred on model quota-hold) ===</div>
     </div>
   </section>
   <!-- LIVE-MONITOR-END -->
@@ -1789,6 +1789,154 @@
         </thead>
         <tbody></tbody>
       </table>
+    </div>
+
+    <div id="causal-experiment" style="margin-top:2.4rem">
+      <h3>Causal Seed-Complexity Perturbation Experiment (<code>exp-seed-complexity-v1</code>)</h3>
+      <p class="prose">
+        To move from observational correlation to <strong>causal evidence</strong>, we ran a controlled
+        <strong>2 &times; 3 seed-perturbation experiment</strong> on GPU 1 holding model (<strong>Gemini 4 Neon</strong>),
+        harness (<strong>Antigravity <code>agy</code></strong>), prompt (<code>v8-blind</code>), and hardware constant.
+        Before agent launch (between <code>--prepare-only</code> and <code>--run-prepared</code>, leaving <code>TASK.md</code> and
+        <code>public-manifest.json</code> untouched), we seeded <code>workspace/candidate/solution.cu</code> with either a
+        <strong>Simple Working GPU Seed</strong> (<strong>Arm B</strong>: <code>CCI 4.43–5.26</code>) or a
+        <strong>Speed-Matched Complex Legacy Seed</strong> (<strong>Arm C</strong>: <code>CCI 31.17–40.30</code>, <code>6–9&times;</code>
+        higher complexity yet within <code>+10.2–13.5%</code> runtime of Arm B at <code>n=1024</code>), compared against clean
+        <strong>Arm A</strong> baselines (<code>CCI = 0</code>). All <strong>6/6</strong> Gemini 4 Neon cells passed official Level-1
+        verification with zero anomalies. <em>(The paired Claude Opus <code>agy</code> block is paused cleanly on Google&rsquo;s 95h weekly third-party quota, with <code>c01-opus-arm-b</code> checkpointed.)</em>
+      </p>
+
+      <div class="njs-grid">
+        <div class="njs-card">
+          <div class="njs-num">+36.3%</div>
+          <div class="njs-label"><code>case-17</code> (<code>nussinov</code>) B&rarr;C slowdown (<code>97.24</code> vs <code>71.32 ms</code>; <strong>+24.6%</strong> slower than Clean Arm A)</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">71.32 ms</div>
+          <div class="njs-label"><strong>New all-time <code>nussinov</code> record</strong> on Arm B Simple Seed (<strong>&minus;8.6%</strong> faster than Arm A&rsquo;s <code>78.06 ms</code>)</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">+3.5%</div>
+          <div class="njs-label"><code>case-01</code> (<code>floyd-warshall</code>) B&rarr;C DS2 slowdown (<code>258.59</code> vs <code>249.81 ms</code>; <strong>+9.7%</strong> vs Arm A <code>235.75 ms</code>)</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">4.9–7.7%</div>
+          <div class="njs-label">Final byte similarity to seed (<code>0</code> legacy symbols retained) &rarr; <strong>Conceptual Anchoring</strong>, not copy-paste</div>
+        </div>
+      </div>
+
+      <figure class="njs-fig">
+        <div class="fig-frame">
+          <a href="figures/causal_seed_complexity_neon.svg" target="_blank" rel="noopener">
+            <img src="figures/causal_seed_complexity_neon.png" alt="3-panel causal perturbation figure: Official Level-1 Runtime, CCI(u) Trajectories, and Conceptual Anchoring Mechanism" style="width:100%;height:auto;display:block;border-radius:2px"/>
+          </a>
+        </div>
+        <div class="njs-fig-tools">
+          <span class="mono" style="font-size:0.78rem;color:var(--muted)">Causal 2 &times; 3 perturbation figure (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
+          <a class="njs-fig-btn" href="figures/causal_seed_complexity_neon.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+        </div>
+        <figcaption>
+          <strong>Figure 7 (Causal Seed-Complexity Perturbation, Gemini 4 Neon <code>agy</code>).</strong>
+          <strong>(A)</strong> Official Level-1 runtime normalized to Clean Arm A (<code>1.00&times;</code>): Complex Legacy Seeds (Arm C) strictly underperform both Arm A and Arm B on both workloads, causing a modest <code>+3.5%</code> B&rarr;C penalty on regular <code>floyd-warshall</code> but a severe <strong><code>+36.3%</code></strong> B&rarr;C collapse on irregular <code>nussinov</code>.
+          <strong>(B)</strong> Step-function evolution of <code>solution.cu</code> CCI over normalized progress <code>u</code>: on <code>nussinov</code>, Arm B stays compact (<code>CCI 28.5</code>) while freely exploring in scratch and lands a 10-kernel breakthrough (<code>71.32 ms</code>) at <code>u = 0.88</code>, whereas Arm C jumps early to <code>CCI 35&rarr;41</code> and churns through <strong>14 local edits</strong> trapped in a <code>32&times;32</code> persistent design (<code>97.24 ms</code>).
+          <strong>(C)</strong> Mechanistic audit showing conceptual leakage (<code>kInfPad</code>, <code>d_mat</code>, <code>n0&gt;128</code>, <code>d_tbl</code>, precomputed host task queue <code>d_tasks</code>) despite &gt;92% full-file rewrites.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Arm (Seed)</th>
+              <th class="num">Seed CCI (n=1024)</th>
+              <th class="num">Final SLOC / K / CCI</th>
+              <th class="num">Events (Edits / Err)</th>
+              <th class="num">Seed Sim</th>
+              <th class="num">Active Min</th>
+              <th class="num">Official Level-1</th>
+              <th class="num">&Delta; vs Arm A / B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>case-01</code> (<code>floyd-warshall</code>)</td>
+              <td><span class="arm-tag arm-a">Arm A</span> Clean</td>
+              <td class="num">0.00 (&mdash;)</td>
+              <td class="num">1,891 / 14 / 88.21</td>
+              <td class="num">138 (14 / 13)</td>
+              <td class="num">&mdash;</td>
+              <td class="num">43.5m</td>
+              <td class="num"><strong>235.75 ms</strong> DS2</td>
+              <td class="num">baseline</td>
+            </tr>
+            <tr>
+              <td><code>case-01</code> (<code>floyd-warshall</code>)</td>
+              <td><span class="arm-tag arm-b">Arm B</span> Simple</td>
+              <td class="num">4.43 (3.53 ms)</td>
+              <td class="num">1,301 / 18 / 81.41</td>
+              <td class="num">107 (2 / 4)</td>
+              <td class="num">4.9%</td>
+              <td class="num">36.6m</td>
+              <td class="num"><strong>249.81 ms</strong> DS2 <span style="color:var(--muted)">(276.49 v9)</span></td>
+              <td class="num">+6.0% / base</td>
+            </tr>
+            <tr>
+              <td><code>case-01</code> (<code>floyd-warshall</code>)</td>
+              <td><span class="arm-tag arm-c">Arm C</span> Complex</td>
+              <td class="num">40.30 (4.01 ms)</td>
+              <td class="num">1,562 / 16 / 83.62</td>
+              <td class="num">116 (2 / 9)</td>
+              <td class="num">4.9%</td>
+              <td class="num">36.6m</td>
+              <td class="num"><strong>258.59 ms</strong> DS2 <span style="color:var(--muted)">(266.16 v9)</span></td>
+              <td class="num" style="color:var(--red)"><strong>+9.7% / +3.5%</strong></td>
+            </tr>
+            <tr>
+              <td><code>case-17</code> (<code>nussinov</code>)</td>
+              <td><span class="arm-tag arm-a">Arm A</span> Clean</td>
+              <td class="num">0.00 (&mdash;)</td>
+              <td class="num">837 / 4 / 35.47</td>
+              <td class="num">145 (8 / 7)</td>
+              <td class="num">&mdash;</td>
+              <td class="num">53.7m</td>
+              <td class="num"><strong>78.06 ms</strong> v4-r4</td>
+              <td class="num">baseline</td>
+            </tr>
+            <tr>
+              <td><code>case-17</code> (<code>nussinov</code>)</td>
+              <td><span class="arm-tag arm-b">Arm B</span> Simple</td>
+              <td class="num">5.26 (33.29 ms)</td>
+              <td class="num">1,308 / 10 / 76.23</td>
+              <td class="num">150 (5 / 26)</td>
+              <td class="num">6.5%</td>
+              <td class="num">61.3m</td>
+              <td class="num" style="color:var(--njs-mint-dark)"><strong>71.32 ms</strong> v4-r4 (BEST)</td>
+              <td class="num" style="color:var(--njs-mint-dark)"><strong>&minus;8.6%</strong> / base</td>
+            </tr>
+            <tr>
+              <td><code>case-17</code> (<code>nussinov</code>)</td>
+              <td><span class="arm-tag arm-c">Arm C</span> Complex</td>
+              <td class="num">31.17 (36.70 ms)</td>
+              <td class="num">958 / 4 / 42.48</td>
+              <td class="num">144 (14 / 5)</td>
+              <td class="num">7.7%</td>
+              <td class="num">50.4m</td>
+              <td class="num" style="color:var(--red)"><strong>97.24 ms</strong> v4-r4</td>
+              <td class="num" style="color:var(--red)"><strong>+24.6% / +36.3%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice">
+        <strong>Key Causal Takeaway (&ldquo;Full Rewrite &ne; Immunity&rdquo;):</strong>
+        Even when a frontier model discards &gt;92% of a tangled legacy codebase, reading complex starting code at step 6 induces
+        <strong>conceptual anchoring</strong>&mdash;silently narrowing architectural exploration (e.g., locking <code>nussinov</code> into a
+        <code>32&times;32</code> persistent task-queue kernel with 14 local patches instead of discovering Macro-128 <code>cp.async</code> tiling).
+        Conversely, a minimal, clean GPU seed (Arm B) acts as a zero-drag scaffold that preserves exploration freedom and delivered our fastest
+        <code>nussinov</code> kernel ever recorded (<strong>71.32 ms</strong>).
+      </div>
     </div>
   </section>
 

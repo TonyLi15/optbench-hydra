@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-07 20:50 JST",
-  "queue_status": "running",
-  "done_count": 3,
+  "updated_jst": "2026-12-07 21:05 JST",
+  "queue_status": "partial-quota-hold",
+  "done_count": 4,
   "total_count": 4,
   "paused_count": 4,
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
-  "active_arm": "c17-neon-arm-c",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "active_arm": null,
   "arms": [
     {
       "arm_id": "c01-neon-arm-b",
@@ -97,13 +97,13 @@
       "model": "Neon",
       "arm": "Arm C",
       "seed_cci": 31.17,
-      "status": "running",
-      "elapsed_sec": 2953.426189661026,
-      "steps": 134,
+      "status": "done",
+      "elapsed_sec": 3030.5,
+      "steps": 144,
       "live_cci": 42.48,
       "live_sloc": 958,
-      "l1_pass": null,
-      "l1_html": null
+      "l1_pass": true,
+      "l1_html": "<strong>97.24 ms</strong> v4-r4"
     },
     {
       "arm_id": "c17-opus-arm-c",
@@ -121,12 +121,12 @@
     }
   ],
   "log_tail": [
-    "[2026-12-07 19:57:08 JST]   L1 c17-neon-arm-b-v4r4: starting pilot_round --spec c17-neon-arm-b-v4r4.json",
-    "[2026-12-07 20:01:26 JST]   L1 c17-neon-arm-b-v4r4: finished rc=0",
-    "[2026-12-07 20:01:26 JST] COMPLETED c17-neon-arm-b in 61.4m",
-    "[2026-12-07 20:01:27 JST] DEFER c17-opus-arm-b: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)",
-    "[2026-12-07 20:01:27 JST] PREPARE c17-neon-arm-c (case-17, gemini-4-neon-high, arm-c, seed=case-17_arm-c_complex.cu)",
-    "[2026-12-07 20:01:29 JST] SEEDED c17-neon-arm-c: copied case-17_arm-c_complex.cu (sha256=4b4a41dfeb48) into workspace/candidate/solution.cu",
-    "[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)"
+    "[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)",
+    "[2026-12-07 20:51:57 JST] WINDOW 1 c17-neon-arm-c ended: rc=0, status=frozen",
+    "[2026-12-07 20:51:58 JST]   L1 c17-neon-arm-c-v4r4: starting pilot_round --spec c17-neon-arm-c-v4r4.json",
+    "[2026-12-07 20:57:48 JST]   L1 c17-neon-arm-c-v4r4: finished rc=0",
+    "[2026-12-07 20:57:48 JST] COMPLETED c17-neon-arm-c in 50.5m",
+    "[2026-12-07 20:57:49 JST] DEFER c17-opus-arm-c: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)",
+    "[2026-12-07 20:57:49 JST] === ALL UNBLOCKED ARMS COMPLETE (4 arms deferred on model quota-hold) ==="
   ]
 }
