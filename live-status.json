@@ -1,5 +1,5 @@
 {
-  "updated_jst": "2026-12-07 20:20 JST",
+  "updated_jst": "2026-12-07 20:35 JST",
   "queue_status": "running",
   "done_count": 3,
   "total_count": 4,
@@ -98,10 +98,10 @@
       "arm": "Arm C",
       "seed_cci": 31.17,
       "status": "running",
-      "elapsed_sec": 1149.6665017604828,
-      "steps": 44,
-      "live_cci": 34.97,
-      "live_sloc": 817,
+      "elapsed_sec": 2049.511714696884,
+      "steps": 80,
+      "live_cci": 40.13,
+      "live_sloc": 893,
       "l1_pass": null,
       "l1_html": null
     },
