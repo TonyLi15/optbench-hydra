@@ -536,6 +536,178 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+
+    /* Mobile-first Live Experiment Monitor */
+    .live-panel {
+      border: 1.5px solid #000000;
+      border-radius: 3px;
+      background: #ffffff;
+      padding: 1rem 1.15rem 1.1rem;
+      margin: 0 0 2rem;
+    }
+    .live-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .live-title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #000000;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .live-pill.running { color: var(--njs-mint-dark); background: var(--njs-mint-wash); }
+    .live-pill.waiting { color: var(--amber); background: var(--amber-wash); }
+    .live-pill.done { color: var(--blue); background: var(--blue-wash); }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .live-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .live-refresh-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.24rem 0.6rem;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #000000;
+      cursor: pointer;
+    }
+    .live-refresh-btn:hover { background: var(--njs-mint-wash); color: var(--njs-mint-dark); border-color: var(--njs-mint-dark); }
+    .live-prog-bar {
+      height: 8px;
+      background: #eef0f2;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0.75rem 0 0.85rem;
+      border: 1px solid #d1d5db;
+    }
+    .live-prog-fill {
+      height: 100%;
+      background: var(--njs-mint-dark);
+      transition: width 0.3s ease;
+    }
+    .live-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .live-kpi {
+      border: 1px solid var(--rule);
+      background: #fafafa;
+      padding: 0.55rem 0.7rem;
+      border-radius: 2px;
+    }
+    .live-kpi-k {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .live-kpi-v {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #000000;
+      margin-top: 0.14rem;
+      word-break: break-word;
+    }
+    .live-table-wrap { overflow-x: auto; margin-top: 0.5rem; }
+    table.live-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+    }
+    table.live-tbl th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1px solid #000000;
+      white-space: nowrap;
+    }
+    table.live-tbl td {
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1px solid #eef0f2;
+      white-space: nowrap;
+    }
+    table.live-tbl tr:last-child td { border-bottom: none; }
+    .arm-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.08rem 0.38rem;
+      border-radius: 2px;
+      border: 1px solid #d1d5db;
+    }
+    .arm-a { background: #f3f4f6; color: #374151; }
+    .arm-b { background: var(--njs-mint-wash); color: var(--njs-mint-dark); border-color: var(--njs-mint-mid); }
+    .arm-c { background: var(--amber-wash); color: var(--amber); border-color: #f59e0b; }
+    .st-pass { color: var(--njs-mint-dark); font-weight: 700; font-family: var(--mono); }
+    .st-run { color: var(--blue); font-weight: 700; font-family: var(--mono); }
+    .st-queue { color: var(--muted); font-family: var(--mono); }
+    .st-fail { color: var(--red); font-weight: 700; font-family: var(--mono); }
+    .live-log {
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      background: #f9fafb;
+      border: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: #374151;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    @media (max-width: 640px) {
+      main { padding: 1.1rem 0.75rem 3rem; }
+      h1 { font-size: 1.55rem; }
+      .live-panel { padding: 0.8rem 0.8rem 0.9rem; }
+      .live-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+      .live-kpi-v { font-size: 0.88rem; }
+      table.live-tbl { font-size: 0.76rem; }
+      table.live-tbl th, table.live-tbl td { padding: 0.34rem 0.38rem; }
+    }
   </style>
 </head>
 <body>
@@ -547,10 +719,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
         <span>Not-Just-Speedup · Blackwell Max-Q Local Run</span>
       </a>
-      <span class="brand-sub">RTX PRO 6000 Blackwell Max-Q (sm_120, 300 W) · 2026-11-28 – 2026-12-02</span>
+      <span class="brand-sub">RTX PRO 6000 Blackwell Max-Q (sm_120, 300 W) · 2026-11-28 – 2026-12-07</span>
     </div>
     <nav class="site-tabs" aria-label="Sections">
-      <a href="#overview" class="active">Overview</a>
+      <a href="#live-monitor" class="active">Live Monitor</a>
+      <a href="#overview">Overview</a>
       <a href="#hardware">Hardware &amp; Specs</a>
       <a href="#roofline">Roofline Plots</a>
       <a href="#roofline-table">Roofline Table</a>
@@ -564,6 +737,68 @@
 </header>
 
 <main>
+  <!-- LIVE-MONITOR-START -->
+  <section id="live-monitor" aria-label="Live Causal Experiment Monitor">
+    <div class="live-panel">
+      <div class="live-head">
+        <div class="live-title">
+          <span class="live-pill waiting"><span class="live-dot"></span>PREPARING</span>
+          <span>Causal Seed-Complexity Experiment (<code>exp-seed-complexity-v1</code>)</span>
+        </div>
+        <div class="live-meta">
+          <span id="live-updated">Updated 2026-12-07 16:50 JST</span>
+          <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
+        </div>
+      </div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:0%"></div></div>
+      <div class="live-kpis">
+        <div class="live-kpi"><span class="live-kpi-k">Queue Progress</span><span class="live-kpi-v">0 / 8 arms (0%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">Waiting to launch…</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Seeds verified (0 warn)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 30°C · 14 W · 2 MiB</span></div>
+      </div>
+      <p style="font-size:0.84rem;color:#374151;margin:0 0 0.55rem">
+        <strong>Design (2 &times; 2 &times; 3 = 12 cells, <code>agy</code> harness held constant):</strong>
+        Tests whether starting from a speed-matched <strong>Simple Seed</strong> (Arm B: <code>CCI 4.4–5.3</code>) vs.
+        <strong>Complex Legacy Seed</strong> (Arm C: <code>CCI 31.2–40.3</code>, within 10–14% runtime of Arm B) causally shifts
+        trajectory length, post-commit debugging, and final Level-1 performance relative to <strong>Arm A</strong> clean baselines.
+        Auto-updated every ~15 min while running; bookmark this URL on your phone.
+      </p>
+      <div class="live-table-wrap">
+        <table class="live-tbl">
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Model (agy)</th>
+              <th>Arm</th>
+              <th>Seed CCI</th>
+              <th>Status</th>
+              <th>Elapsed</th>
+              <th>Events</th>
+              <th>Final CCI</th>
+              <th>Level-1 Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>43.5m</td><td>150</td><td>81.71</td><td><strong>235.75 ms</strong> DS2</td></tr>
+            <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>31.5m</td><td>134</td><td>19.71</td><td><strong>264.29 ms</strong> DS2</td></tr>
+            <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-b">Arm B</span></td><td>4.43</td><td class="st-queue">QUEUED #1</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-b">Arm B</span></td><td>4.43</td><td class="st-queue">QUEUED #2</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>40.30</td><td class="st-queue">QUEUED #3</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-c">Arm C</span></td><td>40.30</td><td class="st-queue">QUEUED #4</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>53.7m</td><td>153</td><td>33.84</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>64.6m</td><td>166</td><td>18.94</td><td><strong>92.06 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-b">Arm B</span></td><td>5.26</td><td class="st-queue">QUEUED #5</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-b">Arm B</span></td><td>5.26</td><td class="st-queue">QUEUED #6</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-queue">QUEUED #7</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-queue">QUEUED #8</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <!-- LIVE-MONITOR-END -->
+
   <section id="overview" class="prose">
     <h1>Blackwell Max-Q Local Evaluation</h1>
     <p class="lead">
