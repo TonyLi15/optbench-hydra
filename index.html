@@ -1441,57 +1441,75 @@
   </section>
 
   <section id="trajectories">
-    <h2>Optimization Trajectories &amp; Code Complexity Analysis (All 15 PolyBench Runs)</h2>
+    <h2>Optimization Trajectories &amp; Code Complexity Analysis (21 GPU Trials: 15 PolyBench + 6 Standalone)</h2>
     <p class="prose">
-      Every PolyBench trial (5 cases &times; 3 model/harness configurations) was preprocessed with
-      <code>trace_preprocess</code> and <code>trace_segments</code> and paired with static CUDA complexity analysis of its
-      frozen <code>solution.cu</code> plus step-by-step code replay to test a core research question:
-      <strong>does increasing code complexity degrade or reshape an agent's optimization trajectory?</strong>
-      We summarize CUDA structural &amp; concurrency complexity via the <strong>CUDA Complexity Index (CCI)</strong> =
+      All <strong>15 PolyBench trials</strong> (5 cases &times; 3 model/harness configurations) and all
+      <strong>6 standalone / <code>optbench-mini</code> GPU applications</strong> (<code>tpch-q1</code>, <code>tpch-q3</code>,
+      <code>spmv</code>, <code>sw</code>, <code>bfs</code>, and <code>version-lookup</code>) were analyzed under a single
+      aligned candidate-write milestone protocol (SHA-256 audited) to test whether increasing code complexity reshapes an
+      agent's optimization trajectory. Structural &amp; GPU concurrency complexity is summarized by the
+      <strong>CUDA Complexity Index (CCI)</strong> =
       <code>SLOC/100 + Cyclomatic/30 + SyncOps/5 + PTXOps/8 + 1.5&times;Kernels + 0.5&times;SMEM</code>.
     </p>
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">&rho; = +0.71</div>
-        <div class="njs-label"><strong>Complexity &harr; Code Churn</strong> (higher CCI / SLOC strongly drives total rewritten code; steps &rho; = +0.57)</div>
+        <div class="njs-num">&rho; = +0.58</div>
+        <div class="njs-label"><strong>Sync Ops &harr; Steps (all 21)</strong>; rises to <strong>&rho; = +0.71 (SLOC)</strong> &amp; <strong>+0.77 (Cyc)</strong> on the 6 standalone apps</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">&rho; = +0.52</div>
-        <div class="njs-label"><strong>Complexity &harr; Speed</strong> (all 5 fastest winners sit at 837–1,891 SLOC / CCI 27.5–81.7)</div>
+        <div class="njs-num">0.0%</div>
+        <div class="njs-label"><strong>Post-Commit Debug</strong> across <strong>4/4 completed Gemini 4 Neon</strong> runs (u@50% = 49%), Codex (61%), and c28 agy (88%)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">2.36&times;</div>
-        <div class="njs-label"><strong>Harness Complexity Gap</strong> (same Opus 5.5 weights: 403 SLOC on <code>agy</code> vs 952 SLOC on Claude Code, 5/5 PASS!)</div>
+        <div class="njs-label"><strong>Harness Complexity Gap</strong> (same Opus 5.5 weights: 403 SLOC / 124 steps on <code>agy</code> vs 952 SLOC / 505 steps on Claude Code)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">8&times; vs &minus;11&times;</div>
-        <div class="njs-label"><strong>Opposite Debug Shifts</strong> after crossing 50% CCI: Opus <code>agy</code> jumps 1.2%&rarr;9.7%; Neon drops 10.2%&rarr;0.9%!</div>
+        <div class="njs-num">33.1 vs 35.9</div>
+        <div class="njs-label"><strong>Consistent Opus CC Fingerprint</strong> across Standalone (avg CCI 33.1, 438 steps, u@50% 13.9%) &amp; PolyBench (35.9, 505 steps, 18.8%)</div>
       </div>
     </div>
 
     <div class="notice">
-      <strong>Key Finding &mdash; Code Complexity Does NOT Cause a Single Monotonic "Complexity Wall"; Strategy Timing Determines the Trajectory:</strong>
+      <strong>Key Findings Across All 21 GPU Trajectories (Unified Candidate-Only 50%-CCI Milestones):</strong>
       <ul style="margin:0.35rem 0 0;padding-left:1.25rem">
-        <li><strong>Three Distinct Trajectory Archetypes:</strong>
-          (1) <strong style="color:#ea580c">Opus 5.5 (<code>agy</code>) — Compact Pareto Frontier</strong> (avg <code>403 SLOC</code>, <code>CCI 15.5</code>, <code>124 steps</code>, <code>58.9m</code>, <strong>5/5 PASS</strong>, highest speed-per-CCI on 4/5 cases): jumps into its final kernel structure very early (<code>u@50%CCI = 14%</code>), so debugging concentrates <em>after</em> complexity rises (<code>1.2% &rarr; 9.7%</code>).
-          (2) <strong style="color:#7c3aed">Gemini 4 Neon (<code>agy</code>) — Deferred High-Complexity Builder</strong> (avg <code>1,177 SLOC</code>, <code>CCI 48.6</code>, <code>175 steps</code>, <code>55.0m</code>, <code>0.8</code> enum sweeps, <strong>3/5 fastest overall</strong>): absorbs debugging in isolated low-complexity prototypes during the first half (<code>u@50%CCI = 48%</code>), so late-stage high-CCI debug collapses (<code>10.2% &rarr; 0.9%</code>, <code>MTTR 3.5</code> steps).
-          (3) <strong style="color:#1E6F54">Opus 5.5 (Claude Code) — Heavy Scratch Enumeration</strong> (avg <code>952 SLOC</code>, <code>CCI 35.9</code>, <code>505 steps</code>, <code>136.6m</code>, <code>48.8</code> shell sweeps, <code>MTTR 8.6</code> steps): writes 17–53 scratch files per case, achieves peak speed on <code>gemm</code>/<code>seidel-2d</code>, but suffers long debug tails and a silent complexity OOB bug on <code>case-17</code> (Xid 31).</li>
-        <li><strong>Same Model, Different Harness = 2.3&times; Simpler Code &amp; 4&times; Fewer Steps:</strong> Moving Opus 5.5 from Claude Code to Antigravity (<code>agy</code>) cuts SLOC <code>952 &rarr; 403</code>, sync primitives <code>33.8 &rarr; 17.2</code>, enumeration loops <code>48.8 &rarr; 13.0</code>, and active time <code>136.6m &rarr; 58.9m</code> while improving pass rate (<code>4/5 &rarr; 5/5</code>) and winning 3–2 head-to-head.</li>
+        <li><strong>Code complexity robustly expands trajectory length (&rho; = +0.48 CCI / +0.58 Sync across all 21; &rho; = +0.71..+0.77 on standalone apps):</strong> Multi-kernel standalone apps like <code>TPC-H Q3</code> (20 kernels, 70 sync ops, 947 SLOC, CCI 74.4) and <code>BFS</code> (759 SLOC, 44 sync ops, 638 steps) scale effort tightly with structural complexity, while single-kernel bandwidth apps (<code>Q1</code> 314 SLOC, <code>SpMV</code> 390 SLOC) converge in ~240 steps.</li>
+        <li><strong>Pooled complexity does NOT predict debug rate (&rho; = +0.04) — commitment timing does:</strong>
+          When agents commit their candidate early (<code>u@50% &lt; 25%</code>: Opus CC PolyBench <code>18.8%</code>, Opus CC Standalone <code>13.9%</code>, Opus <code>agy</code> <code>4/5</code> cases at <code>5–33%</code>), debugging persists <em>after</em> crossing 50% CCI (<code>4.8–6.4%</code> avg, up to <code>23.7%</code> on <code>c19 agy</code> and <code>11.6%</code> on <code>TPC-H Q1</code>). When agents defer candidate commitment until after isolated prototyping (<strong>Gemini 4 Neon</strong> <code>u@50% = 48.7%</code>; <strong>Codex</strong> <code>60.7%</code>; <strong>Opus agy LU</strong> <code>88.1%</code>), <strong>post-commit debug drops to 0.0% across every single deferred run!</strong></li>
+        <li><strong>Same Model, Different Harness = 2.36&times; Simpler Code &amp; 4&times; Fewer Steps:</strong> Opus 5.5 on <code>agy</code> writes <code>403 SLOC</code> (avg CCI 15.5, 5/5 PASS) vs <code>952 SLOC</code> (avg CCI 35.9, 4/5 PASS) on Claude Code, winning 3–2 head-to-head.</li>
       </ul>
     </div>
+
+    <figure class="njs-fig">
+      <div class="fig-frame" style="background:#fcfbf9;padding:0.5rem">
+        <a href="figures/trajectory_complexity_21trials.svg" target="_blank" rel="noopener">
+          <img src="figures/trajectory_complexity_21trials.png" alt="Unified 3-panel publication figure: Optimization Trajectories and CUDA Code Complexity Across 21 GPU Benchmarks" style="width:100%;height:auto;display:block;border-radius:2px"/>
+        </a>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Unified 21-trial 3-panel figure (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
+        <a class="njs-fig-btn" href="figures/trajectory_complexity_21trials.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+      </div>
+      <figcaption>
+        <strong>Figure 4 (Unified 21-Trial Study).</strong>
+        <strong>(a)</strong> Final CUDA Complexity Index (CCI) vs normalized trace steps across all 15 PolyBench trials and 6 standalone GPU apps (all-21 Sync &rho; = +0.58; standalone SLOC &rho; = +0.71, Cyc &rho; = +0.77).
+        <strong>(b)</strong> Candidate commitment timing (<code>u@50% CCI</code>) vs post-commit debug rate: deferred commitment (&gt;30%) collapses post-commit debugging to 0.0% across all 4 completed Neon runs, Codex, and <code>c28 agy</code>.
+        <strong>(c)</strong> Full 21-trial trajectory anatomy strip showing first candidate write (&cir;), &ge;50% CCI milestone (&bull;), final CCI (SLOC), and Pre &rarr; Post debug-step shift.
+      </figcaption>
+    </figure>
 
     <figure class="njs-fig">
       <div class="fig-frame">
         <svg id="trajScatterSvg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="Code Complexity vs Normalized Performance Pareto Frontier"></svg>
       </div>
       <div class="njs-fig-tools">
-        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Hover any point for SLOC, sync ops, PTX ops, steps, debug%, and MTTR. Dashed lines connect the 3 runs of the same case.</span>
-        <button class="njs-fig-btn" data-expand="trajScatterSvg" data-title="Figure 4. Code Complexity (CCI) vs Normalized Speed Across All 15 PolyBench Runs">Expand figure</button>
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Interactive PolyBench Pareto view: hover any point for SLOC, sync ops, PTX ops, steps, debug%, and MTTR.</span>
+        <button class="njs-fig-btn" data-expand="trajScatterSvg" data-title="Figure 5. PolyBench Code Complexity (CCI) vs Normalized Speed Pareto Frontier">Expand figure</button>
       </div>
       <figcaption>
-        <strong>Figure 4.</strong> CUDA Complexity Index (CCI) vs normalized speed (<code>fastest_ms / ms</code>; 0 = L1 fail).
-        Higher complexity correlates with speed (&rho; = +0.52), but <strong style="color:#ea580c">Opus 5.5 (agy)</strong> occupies a compact high-efficiency frontier (CCI 4–20, 100% pass) while <strong style="color:#7c3aed">Gemini 4 Neon</strong> pushes to CCI 34–82 for peak speed on 3/5 cases.
+        <strong>Figure 5 (Interactive PolyBench Pareto).</strong> CUDA Complexity Index (CCI) vs normalized speed (<code>fastest_ms / ms</code>; 0 = L1 fail).
+        Higher complexity correlates with speed (&rho; = +0.52), while <strong style="color:#ea580c">Opus 5.5 (agy)</strong> occupies a compact 100%-pass frontier (CCI 4–20) and <strong style="color:#7c3aed">Gemini 4 Neon</strong> pushes to CCI 34–82 for peak speed on 3/5 cases.
       </figcaption>
     </figure>
 
@@ -1500,31 +1518,30 @@
         <svg id="trajProfileSvg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="Model and Harness Trajectory Profile Comparison"></svg>
       </div>
       <div class="njs-fig-tools">
-        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Left: Group averages across the 5 PolyBench cases. Right: Within-trial debug-step rate before vs after crossing 50% CCI.</span>
-        <button class="njs-fig-btn" data-expand="trajProfileSvg" data-title="Figure 5. Trajectory Archetypes &amp; Complexity-Regime Debug Shift">Expand figure</button>
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">PolyBench 3-way group averages across SLOC, CCI, steps, enumeration sweeps, and bug MTTR.</span>
+        <button class="njs-fig-btn" data-expand="trajProfileSvg" data-title="Figure 6. PolyBench Trajectory Archetypes">Expand figure</button>
       </div>
       <figcaption>
-        <strong>Figure 5.</strong> Left: Comparing the three trajectory archetypes across complexity, steps, enumeration sweeps, and bug MTTR.
-        Right: Within-trial debug rate in the Low-CCI vs High-CCI phase reveals opposite dynamics — Opus <code>agy</code> enters high complexity early (<code>14%</code>) and debugs late (<code>1.2% &rarr; 9.7%</code>), whereas Gemini 4 Neon defers complexity until <code>48%</code> and drives late debug rate down to <code>0.9%</code>.
+        <strong>Figure 6.</strong> PolyBench 3-way group profile comparison across complexity, steps, enumeration sweeps, and mean time to resolve bugs (MTTR).
       </figcaption>
     </figure>
 
-    <h3>Full 15-Trial Code Complexity &amp; Trajectory Matrix</h3>
+    <h3>Full 21-Trial Code Complexity &amp; Trajectory Matrix (15 PolyBench + 6 Standalone)</h3>
     <div class="table-wrap">
       <table class="booktabs" id="trajTable">
         <thead>
           <tr>
             <th>Case &amp; Model</th>
             <th>Verdict</th>
-            <th class="num">Norm Speed</th>
+            <th class="num">Speed / Score</th>
             <th class="num">SLOC</th>
             <th class="num">Cyc</th>
             <th class="num">Sync / PTX</th>
             <th class="num">CCI</th>
-            <th class="num">Steps (Min)</th>
+            <th class="num">Steps (u@50%)</th>
             <th class="num">Enum</th>
             <th class="num">Dbg % (MTTR)</th>
-            <th class="num">Low&rarr;Hi CCI Dbg</th>
+            <th class="num">Pre&rarr;Post Dbg</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -2968,9 +2985,18 @@ const TRAJ_DATA = [
   { id:"opus-agy_case-19", caseId:"case-19", kernel:"seidel", group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.56, min:143.3, steps:123, sloc:401,  cyc:132, sync:17, ptx:13, cci:15.9, churn:1.0, dbg:21.9, mttr:27.0, en:13, lowD:0.0,  hiD:23.7, u50:9  },
   { id:"neon-agy_case-19", caseId:"case-19", kernel:"seidel", group:"Gemini 4 Neon",  color:"#7c3aed", pass:false, norm:0.00, min:21.8,  steps:67,  sloc:638,  cyc:193, sync:5,  ptx:12, cci:17.3, churn:2.1, dbg:0.0,  mttr:0.0,  en:1,  lowD:0.0,  hiD:0.0,  u50:52 },
 
-  { id:"opus-cc_case-28",  caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:0.55, min:210.9, steps:632, sloc:963,  cyc:338, sync:51, ptx:11, cci:38.0, churn:5.3, dbg:1.6,  mttr:10.0, en:61, lowD:0.0,  hiD:1.7,  u50:7  },
-  { id:"opus-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.63, min:51.9,  steps:177, sloc:448,  cyc:180, sync:17, ptx:7,  cci:18.8, churn:3.1, dbg:14.7, mttr:6.5,  en:22, lowD:5.9,  hiD:16.8, u50:20 },
-  { id:"neon-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:1.00, min:89.5,  steps:325, sloc:986,  cyc:370, sync:30, ptx:11, cci:51.6, churn:9.2, dbg:14.5, mttr:11.8, en:2,  lowD:28.6, hiD:3.8,  u50:44 }
+  { id:"opus-cc_case-28",  caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (CC)",  color:"#1E6F54", pass:true,  norm:0.55, min:210.9, steps:632, sloc:963,  cyc:338, sync:51, ptx:11, cci:38.0, churn:5.3, dbg:1.6,  mttr:10.0, en:61, lowD:0.0,  hiD:1.7,  u50:6  },
+  { id:"opus-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Opus 5.5 (agy)", color:"#ea580c", pass:true,  norm:0.63, min:51.9,  steps:177, sloc:448,  cyc:180, sync:17, ptx:7,  cci:18.8, churn:3.1, dbg:14.7, mttr:6.5,  en:22, lowD:16.8, hiD:0.0,  u50:88 },
+  { id:"neon-agy_case-28", caseId:"case-28", kernel:"lu",     group:"Gemini 4 Neon",  color:"#7c3aed", pass:true,  norm:1.00, min:89.5,  steps:325, sloc:986,  cyc:370, sync:30, ptx:11, cci:51.6, churn:9.2, dbg:14.5, mttr:11.8, en:2,  lowD:23.0, hiD:0.0,  u50:63 }
+];
+
+const STANDALONE_TRAJ = [
+  { id:"standalone_tpch-q1",        caseId:"tpch-q1",        kernel:"TPC-H Q1",       group:"Standalone (Opus CC)", color:"#1d4f7a", pass:true, scoreLbl:"3.22 ms (91.6%)",  sloc:314, cyc:94,  sync:9,  ptx:18, cci:13.3, steps:257, u50:13, en:null, dbg:11.3, mttr:null, lowD:9.4, hiD:11.6 },
+  { id:"standalone_tpch-q3",        caseId:"tpch-q3",        kernel:"TPC-H Q3",       group:"Standalone (Opus CC)", color:"#1d4f7a", pass:true, scoreLbl:"1.25 ms (107.6%)", sloc:947, cyc:302, sync:70, ptx:19, cci:74.4, steps:445, u50:15, en:null, dbg:8.3,  mttr:null, lowD:9.0, hiD:8.2  },
+  { id:"standalone_spmv",           caseId:"spmv",           kernel:"SpMV (CSR)",     group:"Standalone (Opus CC)", color:"#1d4f7a", pass:true, scoreLbl:"0.32 ms (94.6%)",  sloc:390, cyc:132, sync:11, ptx:14, cci:18.2, steps:235, u50:12, en:null, dbg:0.9,  mttr:null, lowD:0.0, hiD:1.0  },
+  { id:"standalone_sw",             caseId:"sw",             kernel:"Smith–Waterman", group:"Standalone (Opus CC)", color:"#1d4f7a", pass:true, scoreLbl:"7.01 ms (5.14 T)", sloc:880, cyc:249, sync:20, ptx:9,  cci:28.2, steps:614, u50:23, en:null, dbg:3.4,  mttr:null, lowD:9.2, hiD:1.7  },
+  { id:"standalone_bfs",            caseId:"bfs",            kernel:"BFS (Graph)",    group:"Standalone (Opus CC)", color:"#1d4f7a", pass:true, scoreLbl:"3.01 ms (73.8 G)", sloc:759, cyc:264, sync:44, ptx:33, cci:31.3, steps:638, u50:6,  en:null, dbg:2.4,  mttr:null, lowD:0.0, hiD:2.5  },
+  { id:"standalone_version-lookup", caseId:"version-lookup", kernel:"Version Lookup", group:"Standalone (Codex)",   color:"#64748b", pass:true, scoreLbl:"0.068 ms (1.34×)", sloc:296, cyc:78,  sync:9,  ptx:7,  cci:19.2, steps:28,  u50:61, en:null, dbg:0.0,  mttr:null, lowD:0.0, hiD:0.0  }
 ];
 
 function drawTrajScatter() {
@@ -3134,22 +3160,28 @@ function drawTrajProfiles() {
 function renderTrajTable() {
   const tbody = document.querySelector("#trajTable tbody");
   if (!tbody) return;
-  tbody.innerHTML = TRAJ_DATA.map(d => {
-    const bg = d.group === "Opus 5.5 (agy)" ? "background:#fff7ed" : (d.group === "Gemini 4 Neon" ? "background:#faf5ff" : "");
+  const allRows = [
+    ...TRAJ_DATA.map(d => ({ ...d, scoreLbl: d.pass ? d.norm.toFixed(2) + "&times;" : "—", isFastest: d.pass && d.norm >= 0.999 })),
+    ...STANDALONE_TRAJ.map(d => ({ ...d, isFastest: false }))
+  ];
+  tbody.innerHTML = allRows.map(d => {
+    const bg = d.group === "Opus 5.5 (agy)" ? "background:#fff7ed"
+             : (d.group === "Gemini 4 Neon" ? "background:#faf5ff"
+             : (d.group.startsWith("Standalone") ? "background:#f0f6fc" : ""));
     const vBadge = d.pass
-      ? (d.norm >= 0.999 ? `<span class="badge b-super">FASTEST (1.00&times;)</span>` : `<span class="badge b-pass">PASS</span>`)
+      ? (d.isFastest ? `<span class="badge b-super">FASTEST (1.00&times;)</span>` : `<span class="badge b-pass">PASS</span>`)
       : `<span class="badge b-fail">FAIL</span>`;
     return `<tr style="${bg}">
       <td><strong>${d.caseId}</strong> (${d.kernel})<br><small class="mono" style="color:${d.color}">${d.group}</small></td>
       <td>${vBadge}</td>
-      <td class="num"><strong>${d.pass ? d.norm.toFixed(2) + '&times;' : '—'}</strong></td>
+      <td class="num"><strong>${d.scoreLbl}</strong></td>
       <td class="num">${d.sloc}</td>
       <td class="num">${d.cyc}</td>
       <td class="num">${d.sync} / ${d.ptx}</td>
       <td class="num"><strong>${d.cci.toFixed(1)}</strong></td>
-      <td class="num">${d.steps} <small style="color:var(--muted)">(${d.min.toFixed(1)}m)</small></td>
-      <td class="num">${d.en}</td>
-      <td class="num">${d.dbg.toFixed(1)}% <small style="color:var(--muted)">(${d.mttr.toFixed(1)})</small></td>
+      <td class="num">${d.steps} <small style="color:var(--muted)">(${d.u50}%)</small></td>
+      <td class="num">${d.en != null ? d.en : "—"}</td>
+      <td class="num">${d.dbg.toFixed(1)}%${d.mttr != null ? ` <small style="color:var(--muted)">(${d.mttr.toFixed(1)})</small>` : ""}</td>
       <td class="num">${d.lowD.toFixed(1)}% &rarr; ${d.hiD.toFixed(1)}%</td>
     </tr>`;
   }).join("");
