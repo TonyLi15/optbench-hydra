@@ -1,8 +1,8 @@
 {
-  "updated_jst": "2026-12-09 03:37 JST",
-  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 03:52 JST",
+  "gpu1": "0% util \u00b7 37\u00b0C \u00b7 69 W \u00b7 2 MiB",
   "fv_experiment": {
-    "status": "running",
+    "status": "verifying",
     "done_count": 8,
     "total_count": 12,
     "active_arm": "case-01 \u00b7 Arm 1: Sanitizer",
@@ -172,18 +172,18 @@
         "case": "case-01",
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
-        "status": "running",
-        "elapsed_sec": 657.416455745697,
-        "events": 46,
+        "status": "verifying",
+        "elapsed_sec": 1483.0,
+        "events": 102,
         "fv_calls": {
-          "sanitizer": 0,
+          "sanitizer": 2,
           "z3": 0,
           "lean": 0,
-          "ptx": 6,
+          "ptx": 10,
           "read_fv_md": true
         },
-        "live_cci": 68.54,
-        "live_sloc": 1184,
+        "live_cci": 66.77,
+        "live_sloc": 1202,
         "l1_pass": null,
         "l1_html": null
       },
@@ -231,13 +231,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 03:23:13 JST] ARCHIVED c19-fv-lean-req: calls={'sanitizer': 0, 'z3': 0, 'lean': 7, 'ptx': 5, 'read_fv_md': True}, saved=['FV_TOOLS.md', 'proof.lean'], lean=1",
-      "[2026-12-09 03:23:14 JST]   L1 c19-fv-lean-req-v4r4: starting pilot_round --spec c19-fv-lean-req-v4r4.json",
-      "[2026-12-09 03:26:55 JST]   L1 c19-fv-lean-req-v4r4: finished rc=0",
       "[2026-12-09 03:26:55 JST] COMPLETED c19-fv-lean-req in 37.4m",
       "[2026-12-09 03:26:55 JST] PREPARE c01-fv-sanitizer (case-01, gemini-4-neon-high, fv=sanitizer)",
       "[2026-12-09 03:27:00 JST] INJECTED c01-fv-sanitizer: fv=sanitizer (already=False)",
-      "[2026-12-09 03:27:00 JST] LAUNCH c01-fv-sanitizer window 1 (--run-prepared)"
+      "[2026-12-09 03:27:00 JST] LAUNCH c01-fv-sanitizer window 1 (--run-prepared)",
+      "[2026-12-09 03:51:38 JST] WINDOW 1 c01-fv-sanitizer ended: rc=0, status=frozen",
+      "[2026-12-09 03:51:41 JST] ARCHIVED c01-fv-sanitizer: calls={'sanitizer': 2, 'z3': 0, 'lean': 0, 'ptx': 10, 'read_fv_md': True}, saved=['FV_TOOLS.md'], lean=0",
+      "[2026-12-09 03:51:41 JST]   L1 c01-fv-sanitizer-real: starting pilot_round --spec c01-fv-sanitizer-real.json"
     ]
   },
   "seed_experiment": {
