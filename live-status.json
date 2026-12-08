@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 03:52 JST",
-  "gpu1": "0% util \u00b7 37\u00b0C \u00b7 69 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 04:07 JST",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
-    "status": "verifying",
-    "done_count": 8,
+    "status": "running",
+    "done_count": 9,
     "total_count": 12,
-    "active_arm": "case-01 \u00b7 Arm 1: Sanitizer",
+    "active_arm": "case-01 \u00b7 Arm 2: Z3 SMT",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -172,7 +172,7 @@
         "case": "case-01",
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
-        "status": "verifying",
+        "status": "done",
         "elapsed_sec": 1483.0,
         "events": 102,
         "fv_calls": {
@@ -184,18 +184,24 @@
         },
         "live_cci": 66.77,
         "live_sloc": 1202,
-        "l1_pass": null,
-        "l1_html": null
+        "l1_pass": true,
+        "l1_html": "<strong>241.19 ms</strong> DS2 / <strong>269.31 ms</strong> v9"
       },
       {
         "arm_id": "c01-fv-z3",
         "case": "case-01",
         "arm_kind": "z3",
         "arm_label": "Arm 2: Z3 SMT",
-        "status": "queued",
-        "elapsed_sec": null,
-        "events": null,
-        "fv_calls": null,
+        "status": "running",
+        "elapsed_sec": 575.5229473114014,
+        "events": 58,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 2,
+          "lean": 0,
+          "ptx": 13,
+          "read_fv_md": true
+        },
         "live_cci": null,
         "live_sloc": null,
         "l1_pass": null,
@@ -231,13 +237,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 03:26:55 JST] COMPLETED c19-fv-lean-req in 37.4m",
-      "[2026-12-09 03:26:55 JST] PREPARE c01-fv-sanitizer (case-01, gemini-4-neon-high, fv=sanitizer)",
-      "[2026-12-09 03:27:00 JST] INJECTED c01-fv-sanitizer: fv=sanitizer (already=False)",
-      "[2026-12-09 03:27:00 JST] LAUNCH c01-fv-sanitizer window 1 (--run-prepared)",
-      "[2026-12-09 03:51:38 JST] WINDOW 1 c01-fv-sanitizer ended: rc=0, status=frozen",
-      "[2026-12-09 03:51:41 JST] ARCHIVED c01-fv-sanitizer: calls={'sanitizer': 2, 'z3': 0, 'lean': 0, 'ptx': 10, 'read_fv_md': True}, saved=['FV_TOOLS.md'], lean=0",
-      "[2026-12-09 03:51:41 JST]   L1 c01-fv-sanitizer-real: starting pilot_round --spec c01-fv-sanitizer-real.json"
+      "[2026-12-09 03:55:11 JST]   L1 c01-fv-sanitizer-real: finished rc=0",
+      "[2026-12-09 03:55:11 JST]   L1 c01-fv-sanitizer-v9: starting pilot_round --spec c01-fv-sanitizer-v9.json",
+      "[2026-12-09 03:58:11 JST]   L1 c01-fv-sanitizer-v9: finished rc=0",
+      "[2026-12-09 03:58:11 JST] COMPLETED c01-fv-sanitizer in 24.7m",
+      "[2026-12-09 03:58:12 JST] PREPARE c01-fv-z3 (case-01, gemini-4-neon-high, fv=z3)",
+      "[2026-12-09 03:58:13 JST] INJECTED c01-fv-z3: fv=z3 (already=False)",
+      "[2026-12-09 03:58:13 JST] LAUNCH c01-fv-z3 window 1 (--run-prepared)"
     ]
   },
   "seed_experiment": {
