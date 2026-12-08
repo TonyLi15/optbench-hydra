@@ -1,6 +1,6 @@
 {
-  "updated_jst": "2026-12-09 02:22 JST",
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 02:37 JST",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
     "done_count": 6,
@@ -133,13 +133,13 @@
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
         "status": "running",
-        "elapsed_sec": 2378.6198403835297,
-        "events": 130,
+        "elapsed_sec": 3279.256537437439,
+        "events": 165,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
           "lean": 4,
-          "ptx": 6,
+          "ptx": 9,
           "read_fv_md": true
         },
         "live_cci": 21.5,
