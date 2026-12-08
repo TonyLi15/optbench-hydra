@@ -1,10 +1,10 @@
 {
-  "updated_jst": "2026-12-08 10:43 JST",
+  "updated_jst": "2026-12-08 10:59 JST",
   "queue_status": "partial-quota-hold",
   "done_count": 4,
   "total_count": 4,
   "paused_count": 4,
-  "gpu1": "100% util \u00b7 41\u00b0C \u00b7 83 W \u00b7 2 MiB",
+  "gpu1": "0% util \u00b7 42\u00b0C \u00b7 70 W \u00b7 2742 MiB",
   "active_arm": null,
   "env_queue": [
     {
@@ -19,10 +19,10 @@
     {
       "case": "case-01",
       "condition": "Profiler (ncu+nsys stated)",
-      "status": "RUNNING",
-      "events": 75,
-      "cci": 69.63,
-      "sloc": 1318,
+      "status": "VERIFYING",
+      "events": 111,
+      "cci": 62.52,
+      "sloc": 1217,
       "l1_html": null
     },
     {
