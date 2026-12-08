@@ -1,6 +1,6 @@
 {
-  "updated_jst": "2026-12-08 15:52 JST",
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-08 16:07 JST",
+  "gpu1": "100% util \u00b7 53\u00b0C \u00b7 102 W \u00b7 754 MiB",
   "fv_experiment": {
     "status": "running",
     "done_count": 1,
@@ -33,17 +33,17 @@
         "arm_kind": "z3",
         "arm_label": "Arm 2: Z3 SMT",
         "status": "running",
-        "elapsed_sec": 560.0803096294403,
-        "events": 58,
+        "elapsed_sec": 1465.3323545455933,
+        "events": 95,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
           "lean": 0,
-          "ptx": 9,
+          "ptx": 15,
           "read_fv_md": true
         },
-        "live_cci": 8.3,
-        "live_sloc": 170,
+        "live_cci": 33.0,
+        "live_sloc": 635,
         "l1_pass": null,
         "l1_html": null
       },
