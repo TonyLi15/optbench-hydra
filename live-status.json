@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-08 22:37 JST",
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-08 22:52 JST",
+  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 47 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
-    "done_count": 2,
+    "done_count": 3,
     "total_count": 12,
-    "active_arm": "case-17 \u00b7 Arm 3a: Lean 4 (opt)",
+    "active_arm": "case-17 \u00b7 Arm 3b: Lean 4 (req)",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -52,9 +52,9 @@
         "case": "case-17",
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
-        "status": "running",
-        "elapsed_sec": 9323.531088590622,
-        "events": 164,
+        "status": "done",
+        "elapsed_sec": 9360.1,
+        "events": 171,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
@@ -64,18 +64,24 @@
         },
         "live_cci": 36.97,
         "live_sloc": 867,
-        "l1_pass": null,
-        "l1_html": null
+        "l1_pass": true,
+        "l1_html": "<strong>71.68 ms</strong> v4-r4"
       },
       {
         "arm_id": "c17-fv-lean-req",
         "case": "case-17",
         "arm_kind": "lean-req",
         "arm_label": "Arm 3b: Lean 4 (req)",
-        "status": "queued",
-        "elapsed_sec": null,
-        "events": null,
-        "fv_calls": null,
+        "status": "running",
+        "elapsed_sec": 504.099689245224,
+        "events": 45,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 7,
+          "read_fv_md": true
+        },
         "live_cci": null,
         "live_sloc": null,
         "l1_pass": null,
@@ -195,13 +201,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-08 19:55:54 JST] GPU 1 busy (optbench worker lock held (optbench-worker-1184-fe4ac85e064779c9f960f609.lock)); waiting cleanly until released...",
-      "[2026-12-08 20:02:25 JST] PREPARE c17-fv-lean-opt (case-17, gemini-4-neon-high, fv=lean-opt)",
-      "[2026-12-08 20:04:00 JST] INJECTED c17-fv-lean-opt: fv=lean-opt (already=False)",
-      "[2026-12-08 20:04:01 JST] LAUNCH c17-fv-lean-opt window 1 (--run-prepared)",
-      "[2026-12-08 22:04:04 JST] WINDOW 1 c17-fv-lean-opt ended: rc=0, status=paused",
-      "[2026-12-08 22:04:04 JST]   c17-fv-lean-opt paused at soft window (sig=('d72147f7b9b8db9e', 61)); resuming immediately...",
-      "[2026-12-08 22:04:10 JST] LAUNCH c17-fv-lean-opt window 2 (--resume)"
+      "[2026-12-08 22:39:34 JST] ARCHIVED c17-fv-lean-opt: calls={'sanitizer': 0, 'z3': 0, 'lean': 1, 'ptx': 18, 'read_fv_md': True}, saved=['FV_TOOLS.md'], lean=0",
+      "[2026-12-08 22:39:34 JST]   L1 c17-fv-lean-opt-v4r4: starting pilot_round --spec c17-fv-lean-opt-v4r4.json",
+      "[2026-12-08 22:44:22 JST]   L1 c17-fv-lean-opt-v4r4: finished rc=0",
+      "[2026-12-08 22:44:22 JST] COMPLETED c17-fv-lean-opt in 156.0m",
+      "[2026-12-08 22:44:23 JST] PREPARE c17-fv-lean-req (case-17, gemini-4-neon-high, fv=lean-req)",
+      "[2026-12-08 22:45:57 JST] INJECTED c17-fv-lean-req: fv=lean-req (already=False)",
+      "[2026-12-08 22:45:58 JST] LAUNCH c17-fv-lean-req window 1 (--run-prepared)"
     ]
   },
   "seed_experiment": {
