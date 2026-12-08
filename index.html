@@ -925,7 +925,7 @@
       <div class="live-kpis">
         <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">0 / 12 FV arms (0%)</span></div>
         <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-17 · Arm 1: Sanitizer</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">0 ev · FV(0)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">17 ev · FV(0 (read))</span></div>
         <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
@@ -951,7 +951,7 @@
           </thead>
           <tbody>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>53.7m</td><td>145</td><td>0</td><td>35.50 (1067)</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
-            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">PREPARING</td><td>0.2m</td><td>&mdash;</td><td>0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">RUNNING</td><td>0.9m</td><td>17</td><td>0 (read)</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
@@ -970,7 +970,9 @@
       </div>
       <div class="live-log"><strong>Recent Formal Verification queue log:</strong>
 [2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===
-[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)</div>
+[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)
+[2026-12-08 14:38:19 JST] INJECTED c17-fv-sanitizer: fv=sanitizer (already=False)
+[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)</div>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)

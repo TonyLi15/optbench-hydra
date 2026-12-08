@@ -12,15 +12,15 @@
         "case": "case-17",
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
-        "status": "preparing",
-        "elapsed_sec": 13.470011711120605,
-        "events": null,
+        "status": "running",
+        "elapsed_sec": 55.573455810546875,
+        "events": 17,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
           "lean": 0,
           "ptx": 0,
-          "read_fv_md": false
+          "read_fv_md": true
         },
         "live_cci": null,
         "live_sloc": null,
@@ -184,7 +184,9 @@
     ],
     "log_tail": [
       "[2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
-      "[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)"
+      "[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)",
+      "[2026-12-08 14:38:19 JST] INJECTED c17-fv-sanitizer: fv=sanitizer (already=False)",
+      "[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)"
     ]
   },
   "seed_experiment": {
