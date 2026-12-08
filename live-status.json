@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-08 19:52 JST",
-  "gpu1": "0% util \u00b7 34\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-08 19:56 JST",
+  "gpu1": "0% util \u00b7 33\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
-    "status": "running",
+    "status": "gpu-wait",
     "done_count": 2,
     "total_count": 12,
-    "active_arm": "case-17 \u00b7 Arm 3a: Lean 4 (opt)",
+    "active_arm": "case-17 \u00b7 Arm 3a: Lean 4 (opt) (waiting)",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -52,8 +52,8 @@
         "case": "case-17",
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
-        "status": "running",
-        "elapsed_sec": 430.322491645813,
+        "status": "gpu-wait",
+        "elapsed_sec": null,
         "events": null,
         "fv_calls": {
           "sanitizer": 0,
@@ -195,13 +195,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-08 19:47:00 JST] INJECTED c17-fv-lean-opt: fv=lean-opt (already=False)",
-      "[2026-12-08 19:47:00 JST] LAUNCH c17-fv-lean-opt window 1 (--run-prepared)",
-      "[2026-12-08 19:47:02 JST] WINDOW 1 c17-fv-lean-opt ended: rc=0, status=infrastructure-error",
-      "[2026-12-08 19:47:02 JST]   c17-fv-lean-opt unexpected status=infrastructure-error; sleeping 5m before retry",
       "[2026-12-08 19:52:03 JST] LAUNCH c17-fv-lean-opt window 2 (--run-prepared)",
       "[2026-12-08 19:52:04 JST] WINDOW 2 c17-fv-lean-opt ended: rc=1, status=unknown",
-      "[2026-12-08 19:52:04 JST]   c17-fv-lean-opt unexpected status=unknown; sleeping 5m before retry"
+      "[2026-12-08 19:52:04 JST]   c17-fv-lean-opt unexpected status=unknown; sleeping 5m before retry",
+      "[2026-12-08 19:55:53 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
+      "[2026-12-08 19:55:54 JST] SKIP c17-fv-sanitizer: already done",
+      "[2026-12-08 19:55:54 JST] SKIP c17-fv-z3: recorded deadlock-timeout",
+      "[2026-12-08 19:55:54 JST] GPU 1 busy (optbench worker lock held (optbench-worker-1184-fe4ac85e064779c9f960f609.lock)); waiting cleanly until released..."
     ]
   },
   "seed_experiment": {
