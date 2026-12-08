@@ -707,6 +707,176 @@
       .live-kpi-v { font-size: 0.88rem; }
       table.live-tbl { font-size: 0.76rem; }
       table.live-tbl th, table.live-tbl td { padding: 0.34rem 0.38rem; }
+      .tx-controls { flex-direction: column; align-items: stretch; }
+      .tx-select { width: 100%; }
+      .tx-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive Optimization Trajectory Explorer */
+    .tx-shell {
+      border: 1.5px solid #000000;
+      border-radius: 3px;
+      background: #ffffff;
+      padding: 1rem 1.15rem 1.15rem;
+      margin: 1rem 0 1.8rem;
+    }
+    .tx-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin: 0 0 0.8rem;
+    }
+    .tx-preset {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.28rem 0.58rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 2px;
+      background: #f8fafc;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .tx-preset:hover, .tx-preset.active {
+      border-color: var(--njs-mint-dark);
+      background: var(--njs-mint-wash);
+      color: var(--njs-mint-dark);
+      font-weight: 700;
+    }
+    .tx-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      align-items: flex-end;
+      padding: 0.65rem 0.75rem;
+      background: #f9fafb;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      margin-bottom: 0.85rem;
+    }
+    .tx-field { display: flex; flex-direction: column; gap: 0.22rem; min-width: 190px; flex: 1; }
+    .tx-field label {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .tx-select {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.34rem 0.5rem;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #000000;
+    }
+    .tx-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .tx-run-card {
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--njs-mint-dark);
+      padding: 0.55rem 0.75rem;
+      background: #fafafa;
+      font-size: 0.83rem;
+    }
+    .tx-run-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: #000000;
+    }
+    .tx-run-meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0.22rem 0 0.28rem;
+    }
+    .tx-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      margin: 0.35rem 0 0.55rem;
+    }
+    .tx-leg-item { display: inline-flex; align-items: center; gap: 0.32rem; }
+    .tx-swatch { width: 10px; height: 10px; border-radius: 1.5px; display: inline-block; }
+    .tx-svg-wrap {
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      overflow-x: auto;
+      padding: 0.4rem 0.35rem;
+      border-radius: 2px;
+    }
+    .tx-svg-wrap svg { display: block; width: 100%; height: auto; min-width: 680px; cursor: crosshair; }
+    .tx-comp-bar {
+      display: flex;
+      height: 12px;
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 0.65rem 0 0.3rem;
+    }
+    .tx-comp-labels {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .tx-inspector {
+      border: 1px solid #000000;
+      background: #f8fafc;
+      border-radius: 2px;
+      padding: 0.65rem 0.8rem;
+    }
+    .tx-insp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .tx-btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.24rem 0.52rem;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #000000;
+      cursor: pointer;
+    }
+    .tx-btn:hover { background: var(--njs-mint-wash); color: var(--njs-mint-dark); border-color: var(--njs-mint-dark); }
+    .tx-slider { flex: 1; min-width: 140px; accent-color: var(--njs-mint-dark); }
+    .tx-step-detail {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: #111827;
+      word-break: break-word;
+    }
+    .tx-act-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.08rem 0.42rem;
+      border-radius: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-right: 0.35rem;
     }
   </style>
 </head>
@@ -723,6 +893,7 @@
     </div>
     <nav class="site-tabs" aria-label="Sections">
       <a href="#live-monitor" class="active">Live Monitor</a>
+      <a href="#trajectory-explorer">Trajectory Explorer</a>
       <a href="#overview">Overview</a>
       <a href="#hardware">Hardware &amp; Specs</a>
       <a href="#roofline">Roofline Plots</a>
@@ -1696,6 +1867,75 @@
       <code>mvdcc-pilot/</code>, plus a symlink to <code>~/optbench-mini</code> which stays in place until the live queue finishes).
       In <code>mvdcc-pilot</code> (CPU concurrency control, <strong>Serval</strong> vs <strong>Cheetah</strong> in <code>TonyLi15/mvdcc</code>),
       calibration completed across <strong>640 fresh processes</strong> (10.49M read checks verified exact); the blinded Claude trial awaits sandbox DNS.
+    </div>
+  </section>
+
+  <section id="trajectory-explorer">
+    <h2>Interactive Optimization Trajectory Explorer</h2>
+    <p class="prose">
+      Inspect the <strong>exact step-by-step optimization path</strong> taken by each model across 14 recorded GPU trials.
+      Compare any two runs side-by-side across three synchronized tracks: <strong>(1) Code Complexity <code>CCI</code></strong>,
+      <strong>(2) Self-Benchmarked Throughput (<code>T/s</code> / <code>TB/s</code>)</strong>, and
+      <strong>(3) Color-Coded Action Swimlane</strong> (Read, Scratch Prototype, Edit <code>solution.cu</code>, Benchmark, Profile <code>ncu</code>/<code>nsys</code>, Error, Reasoning).
+      Click/hover the chart or drag the step slider below to inspect any single step or jump between milestones.
+    </p>
+
+    <div class="tx-shell">
+      <div class="tx-presets" id="txPresets" aria-label="Quick comparison presets">
+        <button class="tx-preset active" type="button" data-a="c17-neon-profiler" data-b="c17-neon-arm-c">Nussinov: Profiler (42.2 ms) vs Complex Seed (97.2 ms)</button>
+        <button class="tx-preset" type="button" data-a="c17-neon-arm-b" data-b="c17-neon-arm-a">Nussinov: Simple Seed (71.3 ms) vs Clean (78.1 ms)</button>
+        <button class="tx-preset" type="button" data-a="c17-opus-agy" data-b="c17-opus-cc">Nussinov: Opus agy (92.1 ms PASS) vs Opus CC (FAIL)</button>
+        <button class="tx-preset" type="button" data-a="c01-neon-arm-a" data-b="c01-neon-arm-c">Floyd-Warshall: Clean (235.8 ms) vs Complex Seed (258.6 ms)</button>
+        <button class="tx-preset" type="button" data-a="c19-opus-cc" data-b="c19-neon-rerun">Seidel-2D: Opus CC (42.5 ms) vs Neon Rerun (115.3 ms)</button>
+      </div>
+
+      <div class="tx-controls">
+        <div class="tx-field">
+          <label for="txPrimarySel">Primary Run (Solid Line + Top Swimlane)</label>
+          <select id="txPrimarySel" class="tx-select"></select>
+        </div>
+        <div class="tx-field">
+          <label for="txCompareSel">Compare Overlay (Dashed Line + Bottom Swimlane)</label>
+          <select id="txCompareSel" class="tx-select"></select>
+        </div>
+        <div class="tx-field" style="flex:0 0 auto;min-width:170px">
+          <label>X-Axis Scale</label>
+          <div class="seg-group" role="group" aria-label="Trajectory X-axis scale">
+            <button type="button" id="txAxisU" aria-pressed="true">Progress u (0–1)</button>
+            <button type="button" id="txAxisStep" aria-pressed="false">Step #</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tx-summary-grid" id="txSummaryGrid"></div>
+
+      <div class="tx-legend" aria-label="Action Swimlane Legend">
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#64748B"></span>Read / Inspect</span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#0D9488"></span>Scratch Prototype</span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#2563EB"></span>Edit <code>solution.cu</code></span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#65A30D"></span>Build / Benchmark / Check</span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#7C3AED"></span>Profile (<code>ncu</code>/<code>nsys</code>)</span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#DC2626"></span>Compile / Runtime Error</span>
+        <span class="tx-leg-item"><span class="tx-swatch" style="background:#CBD5E1"></span>Reasoning / Notes</span>
+      </div>
+
+      <div class="tx-svg-wrap">
+        <svg id="txSvg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-label="Interactive step-by-step optimization trajectory chart"></svg>
+      </div>
+
+      <div class="tx-comp-bar" id="txCompBar" aria-label="Action composition breakdown"></div>
+      <div class="tx-comp-labels" id="txCompLabels"></div>
+
+      <div class="tx-inspector">
+        <div class="tx-insp-bar">
+          <button type="button" class="tx-btn" id="txPrevMile">&laquo; Prev Milestone</button>
+          <button type="button" class="tx-btn" id="txPrevStep">&lsaquo; Step</button>
+          <input type="range" id="txSlider" class="tx-slider" min="1" max="100" value="1" aria-label="Scrub optimization steps">
+          <button type="button" class="tx-btn" id="txNextStep">Step &rsaquo;</button>
+          <button type="button" class="tx-btn" id="txNextMile">Next Milestone &raquo;</button>
+        </div>
+        <div class="tx-step-detail" id="txStepDetail">Loading trajectory dataset&hellip;</div>
+      </div>
     </div>
   </section>
 
@@ -3702,6 +3942,374 @@ renderTraceTable();
 drawTrajScatter();
 drawTrajProfiles();
 renderTrajTable();
+
+/* ==========================================================================
+   Interactive Optimization Trajectory Explorer (loads ./trajectories-data.json)
+   ========================================================================== */
+(function initTrajectoryExplorer() {
+  const ACT_COLORS = {
+    read: "#64748B",
+    scratch: "#0D9488",
+    edit: "#2563EB",
+    bench: "#65A30D",
+    profile: "#7C3AED",
+    error: "#DC2626",
+    think: "#CBD5E1",
+  };
+  const ACT_LABELS = {
+    read: "Read",
+    scratch: "Scratch",
+    edit: "Edit sol.cu",
+    bench: "Bench/Check",
+    profile: "Profile",
+    error: "Error",
+    think: "Reasoning",
+  };
+
+  let allRuns = [];
+  let byId = {};
+  let primaryId = "c17-neon-profiler";
+  let compareId = "c17-neon-arm-c";
+  let axisMode = "u"; // "u" or "step"
+  let selectedStepIdx = 0;
+
+  const selA = document.getElementById("txPrimarySel");
+  const selB = document.getElementById("txCompareSel");
+  const btnAxisU = document.getElementById("txAxisU");
+  const btnAxisStep = document.getElementById("txAxisStep");
+  const sumGrid = document.getElementById("txSummaryGrid");
+  const svgEl = document.getElementById("txSvg");
+  const compBar = document.getElementById("txCompBar");
+  const compLbl = document.getElementById("txCompLabels");
+  const slider = document.getElementById("txSlider");
+  const detail = document.getElementById("txStepDetail");
+  const presetsBox = document.getElementById("txPresets");
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderSummaries(rA, rB) {
+    function card(r, role) {
+      const profTxt = (r.ncu_runs || r.nsys_runs) ? `${r.ncu_runs} ncu + ${r.nsys_runs} nsys` : "0 profiler";
+      return `<div class="tx-run-card" style="border-left-color:${r.color}">
+        <div class="tx-run-head">
+          <span>${role}: ${escHtml(r.title)}</span>
+          <span style="color:${r.pass ? '#1E6F54' : '#B91C1C'};font-family:var(--mono);font-size:0.78rem">${escHtml(r.l1_label)}</span>
+        </div>
+        <div class="tx-run-meta">
+          ${r.total_steps} steps &middot; ${r.total_min}m &middot; CCI ${r.seed_cci.toFixed(1)} &rarr; <strong>${r.final_cci.toFixed(1)}</strong> (${r.final_sloc} SLOC, ${r.final_kernels}K) &middot; ${r.sol_edits} sol edits &middot; ${profTxt} &middot; ${r.counts.error} err
+        </div>
+        <div style="color:#374151;line-height:1.4">${escHtml(r.summary)}</div>
+      </div>`;
+    }
+    sumGrid.innerHTML = card(rA, "Primary") + (rB ? card(rB, "Compare") : `<div class="tx-run-card" style="border-left-color:#cbd5e1;color:var(--muted);display:flex;align-items:center">Select a second run in &ldquo;Compare Overlay&rdquo; to overlay its CCI curve and Action Swimlane side-by-side.</div>`);
+  }
+
+  function renderComposition(rA) {
+    const order = ["read", "scratch", "edit", "bench", "profile", "error", "think"];
+    const tot = Math.max(1, rA.total_steps);
+    compBar.innerHTML = order.map(k => {
+      const c = rA.counts[k] || 0;
+      const pct = (100 * c / tot).toFixed(2);
+      return c > 0 ? `<div title="${ACT_LABELS[k]}: ${c} steps (${pct}%)" style="width:${pct}%;background:${ACT_COLORS[k]}"></div>` : "";
+    }).join("");
+    compLbl.innerHTML = order.filter(k => (rA.counts[k] || 0) > 0).map(k => {
+      const c = rA.counts[k];
+      const pct = (100 * c / tot).toFixed(1);
+      return `<span><strong style="color:${ACT_COLORS[k]}">${ACT_LABELS[k]}</strong>: ${c} (${pct}%)</span>`;
+    }).join("");
+  }
+
+  function renderStepInspector(rA) {
+    const st = rA.steps[selectedStepIdx] || rA.steps[0];
+    if (!st) return;
+    slider.min = 1;
+    slider.max = rA.steps.length;
+    slider.value = selectedStepIdx + 1;
+    const col = ACT_COLORS[st.a] || "#64748B";
+    const perfBadge = st.pt ? ` &middot; <strong style="color:#1E6F54">Measured: ${escHtml(st.pt)}</strong>` : "";
+    const mileBadge = st.m ? ` <span style="background:#fef3c7;color:#92400e;padding:0.06rem 0.35rem;border-radius:2px;font-size:0.7rem;font-weight:700">MILESTONE</span>` : "";
+    detail.innerHTML = `
+      <div>
+        <span class="tx-act-pill" style="background:${col}">${ACT_LABELS[st.a] || st.a}</span>${mileBadge}
+        <strong>Step ${st.n} / ${rA.total_steps}</strong> (<code>u=${st.u.toFixed(2)}</code>, <code>t+${st.t.toFixed(1)}m</code>)
+        &middot; <code>solution.cu</code>: <strong>${st.sloc} SLOC</strong>, <strong>CCI ${st.cci.toFixed(1)}</strong>${perfBadge}
+      </div>
+      <div style="margin-top:0.28rem;color:#1f2937">${escHtml(st.lbl)}</div>`;
+  }
+
+  function drawChart(rA, rB) {
+    const W = 980, H = rB ? 448 : 398;
+    svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svgEl.setAttribute("height", H);
+
+    const x0 = 58, x1 = W - 22;
+    const maxStep = Math.max(rA.total_steps, rB ? rB.total_steps : 1);
+    const xMap = (st) => axisMode === "u"
+      ? x0 + st.u * (x1 - x0)
+      : x0 + (st.n / maxStep) * (x1 - x0);
+
+    // Track 1: CCI (y: 26..164)
+    const y1Top = 26, y1Bot = 164;
+    const cciMax = Math.max(25, Math.ceil(Math.max(
+      rA.final_cci, rA.seed_cci, ...rA.steps.map(s => s.cci),
+      rB ? Math.max(rB.final_cci, rB.seed_cci, ...rB.steps.map(s => s.cci)) : 0
+    ) / 10) * 10 + 5);
+    const y1 = (v) => y1Bot - (v / cciMax) * (y1Bot - y1Top);
+
+    // Track 2: Self-benchmarked Throughput (y: 194..288)
+    const y2Top = 194, y2Bot = 288;
+    const pvA = rA.steps.filter(s => s.pv != null);
+    const pvB = rB ? rB.steps.filter(s => s.pv != null) : [];
+    const pvMax = Math.max(10, ...pvA.map(s => s.pv), ...pvB.map(s => s.pv)) * 1.12;
+    const y2 = (v) => y2Bot - (v / pvMax) * (y2Bot - y2Top);
+
+    // Track 3: Swimlane(s) (y: 318..360 [and 368..410])
+    const y3Top = 318, laneH = 38;
+
+    let s = [];
+    s.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`);
+
+    // Track 1 background & grid
+    s.push(`<text x="${x0}" y="16" font-family="var(--mono)" font-size="11" font-weight="700" fill="#111827">1. CODE COMPLEXITY TRAJECTORY — solution.cu CCI</text>`);
+    s.push(`<rect x="${x0}" y="${y1Top}" width="${x1-x0}" height="${y1Bot-y1Top}" fill="#f8fafc" stroke="#e5e7eb"/>`);
+    for (let k = 0; k <= 4; k++) {
+      const val = Math.round(cciMax * k / 4);
+      const yy = y1(val);
+      s.push(`<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="#e5e7eb" stroke-width="0.8"/>`);
+      s.push(`<text x="${x0-6}" y="${(yy+3.5).toFixed(1)}" text-anchor="end" font-family="var(--mono)" font-size="10" fill="#6b7280">${val}</text>`);
+    }
+
+    function stepPath(run) {
+      let pts = [];
+      let px = x0, py = y1(run.seed_cci);
+      pts.push(`M ${px.toFixed(1)} ${py.toFixed(1)}`);
+      for (const st of run.steps) {
+        const nx = xMap(st), ny = y1(st.cci);
+        if (Math.abs(ny - py) > 0.2) {
+          pts.push(`L ${nx.toFixed(1)} ${py.toFixed(1)} L ${nx.toFixed(1)} ${ny.toFixed(1)}`);
+          py = ny;
+        }
+        px = nx;
+      }
+      pts.push(`L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      return pts.join(" ");
+    }
+
+    if (rB) {
+      s.push(`<path d="${stepPath(rB)}" fill="none" stroke="${rB.color}" stroke-width="2" stroke-dasharray="5,3" opacity="0.85"/>`);
+      const lastB = rB.steps[rB.steps.length - 1];
+      s.push(`<circle cx="${xMap(lastB).toFixed(1)}" cy="${y1(rB.final_cci).toFixed(1)}" r="3.5" fill="${rB.color}"/>`);
+      s.push(`<text x="${(xMap(lastB)-6).toFixed(1)}" y="${(y1(rB.final_cci)-6).toFixed(1)}" text-anchor="end" font-family="var(--mono)" font-size="10" fill="${rB.color}">${escHtml(rB.short)} (${rB.final_cci.toFixed(1)})</text>`);
+    }
+    s.push(`<path d="${stepPath(rA)}" fill="none" stroke="${rA.color}" stroke-width="2.5"/>`);
+    // Edit, profiler, and error markers on Track 1 for Primary
+    for (const st of rA.steps) {
+      const xx = xMap(st), yy = y1(st.cci);
+      if (st.a === "edit") {
+        s.push(`<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.1" fill="${ACT_COLORS.edit}" stroke="#ffffff" stroke-width="0.8"/>`);
+      } else if (st.a === "profile") {
+        s.push(`<polygon points="${xx.toFixed(1)},${(y1Top+4)} ${(xx+4).toFixed(1)},${(y1Top+8.5)} ${xx.toFixed(1)},${(y1Top+13)} ${(xx-4).toFixed(1)},${(y1Top+8.5)}" fill="${ACT_COLORS.profile}"/>`);
+      } else if (st.a === "error") {
+        s.push(`<circle cx="${xx.toFixed(1)}" cy="${(y1Bot-6)}" r="2.7" fill="${ACT_COLORS.error}"/>`);
+      }
+    }
+    const lastA = rA.steps[rA.steps.length - 1];
+    s.push(`<circle cx="${xMap(lastA).toFixed(1)}" cy="${y1(rA.final_cci).toFixed(1)}" r="4.2" fill="${rA.color}" stroke="#ffffff" stroke-width="1"/>`);
+
+    // Track 2: Self-Benchmarked Performance Trajectory
+    s.push(`<text x="${x0}" y="${y2Top-8}" font-family="var(--mono)" font-size="11" font-weight="700" fill="#111827">2. SELF-BENCHMARKED THROUGHPUT MILESTONES (T/s or TB/s extracted from agent runs)</text>`);
+    s.push(`<rect x="${x0}" y="${y2Top}" width="${x1-x0}" height="${y2Bot-y2Top}" fill="#f8fafc" stroke="#e5e7eb"/>`);
+    for (let k = 0; k <= 3; k++) {
+      const val = (pvMax * k / 3);
+      const yy = y2(val);
+      s.push(`<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x1}" y2="${yy.toFixed(1)}" stroke="#e5e7eb" stroke-width="0.7"/>`);
+      s.push(`<text x="${x0-6}" y="${(yy+3.5).toFixed(1)}" text-anchor="end" font-family="var(--mono)" font-size="10" fill="#6b7280">${val.toFixed(0)}</text>`);
+    }
+    function drawPerfSeries(pts, col, dashed) {
+      if (!pts.length) return;
+      let env = [], best = 0;
+      for (const p of pts) {
+        if (p.pv > best) best = p.pv;
+        env.push(`${xMap(p).toFixed(1)},${y2(best).toFixed(1)}`);
+      }
+      if (env.length > 1) {
+        s.push(`<polyline points="${env.join(" ")}" fill="none" stroke="${col}" stroke-width="${dashed ? 1.6 : 2.1}" ${dashed ? 'stroke-dasharray="4,3"' : ''} opacity="0.85"/>`);
+      }
+      for (const p of pts) {
+        s.push(`<circle cx="${xMap(p).toFixed(1)}" cy="${y2(p.pv).toFixed(1)}" r="${dashed ? 2.6 : 3.4}" fill="${col}" stroke="#ffffff" stroke-width="0.7"/>`);
+      }
+    }
+    if (pvB.length) drawPerfSeries(pvB, rB.color, true);
+    if (pvA.length) {
+      drawPerfSeries(pvA, rA.color, false);
+    } else {
+      s.push(`<text x="${((x0+x1)/2).toFixed(1)}" y="${((y2Top+y2Bot)/2+4).toFixed(1)}" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="#6b7280">Agent reported timing primarily in raw ms / check-example rather than T/s — scrub milestones below.</text>`);
+    }
+
+    // Track 3: Color-Coded Action Swimlane(s)
+    s.push(`<text x="${x0}" y="${y3Top-8}" font-family="var(--mono)" font-size="11" font-weight="700" fill="#111827">3. ACTION SWIMLANE — EVERY STEP COLOR-CODED BY PHASE (click or drag to inspect)</text>`);
+    function drawLane(run, yTop, tag) {
+      s.push(`<rect x="${x0}" y="${yTop}" width="${x1-x0}" height="${laneH}" fill="#ffffff" stroke="#d1d5db"/>`);
+      s.push(`<text x="${x0-6}" y="${(yTop + laneH/2 + 3.5).toFixed(1)}" text-anchor="end" font-family="var(--mono)" font-size="9.5" font-weight="700" fill="${run.color}">${escHtml(tag)}</text>`);
+      const barW = Math.max(1.4, ((axisMode === "u" ? (x1 - x0) : (x1 - x0) * (run.total_steps / maxStep)) / run.steps.length));
+      for (let i = 0; i < run.steps.length; i++) {
+        const st = run.steps[i];
+        const rx = xMap(st) - barW;
+        s.push(`<rect x="${Math.max(x0, rx).toFixed(1)}" y="${yTop+1}" width="${Math.max(1.3, barW).toFixed(1)}" height="${laneH-2}" fill="${ACT_COLORS[st.a] || '#cbd5e1'}"/>`);
+      }
+    }
+    drawLane(rA, y3Top, "Primary");
+    if (rB) drawLane(rB, y3Top + laneH + 10, "Compare");
+
+    // X-axis labels
+    const axisY = rB ? (y3Top + 2 * laneH + 26) : (y3Top + laneH + 18);
+    for (let k = 0; k <= 4; k++) {
+      const frac = k / 4;
+      const xx = x0 + frac * (x1 - x0);
+      const lbl = axisMode === "u" ? frac.toFixed(2) : String(Math.round(frac * maxStep));
+      s.push(`<text x="${xx.toFixed(1)}" y="${axisY}" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="#4b5563">${lbl}</text>`);
+    }
+
+    // Active vertical cursor line
+    const cur = rA.steps[selectedStepIdx] || rA.steps[0];
+    if (cur) {
+      const cx = xMap(cur);
+      s.push(`<line x1="${cx.toFixed(1)}" y1="${y1Top}" x2="${cx.toFixed(1)}" y2="${axisY-14}" stroke="#000000" stroke-width="1.3" stroke-dasharray="2,2"/>`);
+      s.push(`<circle cx="${cx.toFixed(1)}" cy="${y1(cur.cci).toFixed(1)}" r="5" fill="#ffffff" stroke="#000000" stroke-width="2"/>`);
+    }
+
+    svgEl.innerHTML = s.join("");
+  }
+
+  function renderAll() {
+    const rA = byId[primaryId];
+    const rB = compareId ? byId[compareId] : null;
+    if (!rA) return;
+    if (selectedStepIdx >= rA.steps.length) selectedStepIdx = rA.steps.length - 1;
+    renderSummaries(rA, rB);
+    renderComposition(rA);
+    drawChart(rA, rB);
+    renderStepInspector(rA);
+  }
+
+  function pickStepFromClientX(clientX) {
+    const rA = byId[primaryId];
+    if (!rA) return;
+    const rect = svgEl.getBoundingClientRect();
+    const xSvg = (clientX - rect.left) / rect.width * 980;
+    const x0 = 58, x1 = 958;
+    const frac = Math.max(0, Math.min(1, (xSvg - x0) / (x1 - x0)));
+    const rB = compareId ? byId[compareId] : null;
+    const maxStep = Math.max(rA.total_steps, rB ? rB.total_steps : 1);
+    const targetIdx = axisMode === "u"
+      ? Math.round(frac * (rA.steps.length - 1))
+      : Math.min(rA.steps.length - 1, Math.round(frac * maxStep));
+    selectedStepIdx = Math.max(0, Math.min(rA.steps.length - 1, targetIdx));
+    drawChart(rA, rB);
+    renderStepInspector(rA);
+  }
+
+  function jumpMilestone(dir) {
+    const rA = byId[primaryId];
+    if (!rA) return;
+    let i = selectedStepIdx + dir;
+    while (i >= 0 && i < rA.steps.length) {
+      if (rA.steps[i].m) {
+        selectedStepIdx = i;
+        renderAll();
+        return;
+      }
+      i += dir;
+    }
+  }
+
+  fetch("trajectories-data.json")
+    .then(res => res.json())
+    .then(data => {
+      allRuns = data.runs || [];
+      byId = {};
+      allRuns.forEach(r => { byId[r.id] = r; });
+
+      selA.innerHTML = allRuns.map(r => `<option value="${r.id}">${escHtml(r.title)} (${escHtml(r.l1_label)})</option>`).join("");
+      selB.innerHTML = `<option value="">None (single run)</option>` + allRuns.map(r => `<option value="${r.id}">${escHtml(r.title)} (${escHtml(r.l1_label)})</option>`).join("");
+      selA.value = primaryId;
+      selB.value = compareId;
+
+      // Default cursor to first major milestone (e.g., step 189 ncu on c17-neon-profiler!)
+      const r0 = byId[primaryId];
+      if (r0) {
+        const mIdx = r0.steps.findIndex(st => st.a === "profile" && st.n >= 180);
+        selectedStepIdx = mIdx >= 0 ? mIdx : Math.floor(r0.steps.length * 0.5);
+      }
+      renderAll();
+
+      selA.addEventListener("change", () => {
+        primaryId = selA.value;
+        selectedStepIdx = 0;
+        presetsBox.querySelectorAll(".tx-preset").forEach(b => b.classList.remove("active"));
+        renderAll();
+      });
+      selB.addEventListener("change", () => {
+        compareId = selB.value;
+        presetsBox.querySelectorAll(".tx-preset").forEach(b => b.classList.remove("active"));
+        renderAll();
+      });
+      btnAxisU.addEventListener("click", () => {
+        axisMode = "u";
+        btnAxisU.setAttribute("aria-pressed", "true");
+        btnAxisStep.setAttribute("aria-pressed", "false");
+        renderAll();
+      });
+      btnAxisStep.addEventListener("click", () => {
+        axisMode = "step";
+        btnAxisStep.setAttribute("aria-pressed", "true");
+        btnAxisU.setAttribute("aria-pressed", "false");
+        renderAll();
+      });
+      presetsBox.querySelectorAll(".tx-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          presetsBox.querySelectorAll(".tx-preset").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          primaryId = btn.dataset.a;
+          compareId = btn.dataset.b || "";
+          selA.value = primaryId;
+          selB.value = compareId;
+          const rA = byId[primaryId];
+          const firstM = rA ? rA.steps.findIndex(st => st.a === "profile" || st.a === "edit") : 0;
+          selectedStepIdx = firstM >= 0 ? firstM : 0;
+          renderAll();
+        });
+      });
+
+      slider.addEventListener("input", () => {
+        selectedStepIdx = Math.max(0, parseInt(slider.value, 10) - 1);
+        const rA = byId[primaryId], rB = compareId ? byId[compareId] : null;
+        drawChart(rA, rB);
+        renderStepInspector(rA);
+      });
+      document.getElementById("txPrevStep").addEventListener("click", () => {
+        if (selectedStepIdx > 0) { selectedStepIdx--; renderAll(); }
+      });
+      document.getElementById("txNextStep").addEventListener("click", () => {
+        const rA = byId[primaryId];
+        if (rA && selectedStepIdx < rA.steps.length - 1) { selectedStepIdx++; renderAll(); }
+      });
+      document.getElementById("txPrevMile").addEventListener("click", () => jumpMilestone(-1));
+      document.getElementById("txNextMile").addEventListener("click", () => jumpMilestone(1));
+
+      let dragging = false;
+      svgEl.addEventListener("pointerdown", e => { dragging = true; pickStepFromClientX(e.clientX); });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      svgEl.addEventListener("pointermove", e => { if (dragging) pickStepFromClientX(e.clientX); });
+      svgEl.addEventListener("click", e => pickStepFromClientX(e.clientX));
+    })
+    .catch(err => {
+      detail.textContent = "Could not load trajectories-data.json: " + err;
+    });
+})();
 </script>
 </body>
 </html>
