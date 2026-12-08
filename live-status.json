@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 05:37 JST",
-  "gpu1": "0% util \u00b7 37\u00b0C \u00b7 70 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 05:51 JST",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
-    "status": "running",
-    "done_count": 11,
+    "status": "complete",
+    "done_count": 12,
     "total_count": 12,
-    "active_arm": "case-01 \u00b7 Arm 3b: Lean 4 (req)",
+    "active_arm": null,
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -232,30 +232,30 @@
         "case": "case-01",
         "arm_kind": "lean-req",
         "arm_label": "Arm 3b: Lean 4 (req)",
-        "status": "running",
-        "elapsed_sec": 1466.3819134235382,
-        "events": 73,
+        "status": "done",
+        "elapsed_sec": 1671.7,
+        "events": 92,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
-          "lean": 0,
+          "lean": 4,
           "ptx": 14,
           "read_fv_md": true
         },
         "live_cci": 69.52,
         "live_sloc": 1062,
-        "l1_pass": null,
-        "l1_html": null
+        "l1_pass": true,
+        "l1_html": "<strong>240.22 ms</strong> DS2 / <strong>268.82 ms</strong> v9"
       }
     ],
     "log_tail": [
-      "[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-real: finished rc=0",
-      "[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-v9: starting pilot_round --spec c01-fv-lean-opt-v9.json",
-      "[2026-12-09 05:13:19 JST]   L1 c01-fv-lean-opt-v9: finished rc=0",
-      "[2026-12-09 05:13:19 JST] COMPLETED c01-fv-lean-opt in 31.6m",
-      "[2026-12-09 05:13:19 JST] PREPARE c01-fv-lean-req (case-01, gemini-4-neon-high, fv=lean-req)",
-      "[2026-12-09 05:14:10 JST] INJECTED c01-fv-lean-req: fv=lean-req (already=False)",
-      "[2026-12-09 05:14:11 JST] LAUNCH c01-fv-lean-req window 1 (--run-prepared)"
+      "[2026-12-09 05:41:47 JST] ARCHIVED c01-fv-lean-req: calls={'sanitizer': 0, 'z3': 0, 'lean': 4, 'ptx': 14, 'read_fv_md': True}, saved=['FV_TOOLS.md', 'proof.lean'], lean=1",
+      "[2026-12-09 05:41:47 JST]   L1 c01-fv-lean-req-real: starting pilot_round --spec c01-fv-lean-req-real.json",
+      "[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-real: finished rc=0",
+      "[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-v9: starting pilot_round --spec c01-fv-lean-req-v9.json",
+      "[2026-12-09 05:46:39 JST]   L1 c01-fv-lean-req-v9: finished rc=0",
+      "[2026-12-09 05:46:39 JST] COMPLETED c01-fv-lean-req in 27.9m",
+      "[2026-12-09 05:46:40 JST] === ALL 12 ARMS OF exp-fv-trajectory-v1 COMPLETE ==="
     ]
   },
   "seed_experiment": {

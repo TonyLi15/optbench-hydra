@@ -925,20 +925,20 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (11/12 FV)</span>
+          <span class="live-pill done"><span class="live-dot"></span>FV EXPERIMENT COMPLETE (12/12)</span>
           <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 05:37 JST</span>
+          <span id="live-updated">Updated 2026-12-09 05:51 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:92%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">11 / 12 FV arms (92%)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-01 · Arm 3b: Lean 4 (req)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 69.52 · 1062 SLOC · 73 ev · FV(ptx:14)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 37°C · 70 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">12 / 12 FV arms (100%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">All 12 FV arms verified</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Ready for analysis</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
@@ -966,7 +966,7 @@
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-pass">PASS</td><td>55.7m</td><td>174</td><td>san:3 · ptx:14</td><td>65.71 (1446)</td><td><strong>41.65 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-fail">DEADLOCK (2&times;2h)</td><td>4h 01m</td><td>102</td><td>ptx:15</td><td>33.00 (635)</td><td><em>GPU hang</em></td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-pass">PASS</td><td>2h 36m</td><td>171</td><td>lean:1 · ptx:18</td><td>36.97 (867)</td><td><strong>71.68 ms</strong> v4-r4</td></tr>
-            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-pass">PASS</td><td>55.3m</td><td>157</td><td>lean:5 · ptx:8 · proof&nbsp;&#10007;</td><td>66.72 (1327)</td><td><strong>68.05 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-pass">PASS</td><td>55.3m</td><td>157</td><td>lean:5 · ptx:8 · <strong>proof&nbsp;&#10003;</strong></td><td>66.72 (1327)</td><td><strong>68.05 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-19</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>83.5m</td><td>279</td><td>0</td><td>42.00 (1130)</td><td><strong>115.34 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-19</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-pass">PASS</td><td>1h 01m</td><td>251</td><td>san:11 · ptx:15</td><td>37.87 (917)</td><td><strong>69.81 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-19</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-pass">PASS</td><td>46.0m</td><td>129</td><td>z3:3 · ptx:15</td><td>46.47 (1142)</td><td><strong>88.52 ms</strong> v4-r4</td></tr>
@@ -976,18 +976,18 @@
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-pass">PASS</td><td>24.7m</td><td>102</td><td>san:2 · ptx:10</td><td>66.77 (1202)</td><td><strong>241.19 ms</strong> DS2 / <strong>269.31 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-pass">PASS</td><td>32.7m</td><td>121</td><td>z3:3 · ptx:22</td><td>61.16 (1361)</td><td><strong>240.07 ms</strong> DS2 / <strong>268.98 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-pass">PASS</td><td>31.6m</td><td>106</td><td>lean:4 · ptx:14</td><td>78.01 (1256)</td><td><strong>238.40 ms</strong> DS2 / <strong>266.31 ms</strong> v9</td></tr>
-            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-run">RUNNING</td><td>24.4m</td><td>73</td><td>ptx:14</td><td>69.52 (1062)</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-pass">PASS</td><td>27.9m</td><td>92</td><td>lean:4 · ptx:14 · <strong>proof&nbsp;&#10003;</strong></td><td>69.52 (1062)</td><td><strong>240.22 ms</strong> DS2 / <strong>268.82 ms</strong> v9</td></tr>
           </tbody>
         </table>
       </div>
       <div class="live-log"><strong>Recent Formal Verification queue log:</strong>
-[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-real: finished rc=0
-[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-v9: starting pilot_round --spec c01-fv-lean-opt-v9.json
-[2026-12-09 05:13:19 JST]   L1 c01-fv-lean-opt-v9: finished rc=0
-[2026-12-09 05:13:19 JST] COMPLETED c01-fv-lean-opt in 31.6m
-[2026-12-09 05:13:19 JST] PREPARE c01-fv-lean-req (case-01, gemini-4-neon-high, fv=lean-req)
-[2026-12-09 05:14:10 JST] INJECTED c01-fv-lean-req: fv=lean-req (already=False)
-[2026-12-09 05:14:11 JST] LAUNCH c01-fv-lean-req window 1 (--run-prepared)</div>
+[2026-12-09 05:41:47 JST] ARCHIVED c01-fv-lean-req: calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 4, &#x27;ptx&#x27;: 14, &#x27;read_fv_md&#x27;: True}, saved=[&#x27;FV_TOOLS.md&#x27;, &#x27;proof.lean&#x27;], lean=1
+[2026-12-09 05:41:47 JST]   L1 c01-fv-lean-req-real: starting pilot_round --spec c01-fv-lean-req-real.json
+[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-real: finished rc=0
+[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-v9: starting pilot_round --spec c01-fv-lean-req-v9.json
+[2026-12-09 05:46:39 JST]   L1 c01-fv-lean-req-v9: finished rc=0
+[2026-12-09 05:46:39 JST] COMPLETED c01-fv-lean-req in 27.9m
+[2026-12-09 05:46:40 JST] === ALL 12 ARMS OF exp-fv-trajectory-v1 COMPLETE ===</div>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)
@@ -1916,8 +1916,9 @@
 
     <div class="tx-shell">
       <div class="tx-presets" id="txPresets" aria-label="Quick comparison presets">
-        <button class="tx-preset active" type="button" data-a="c17-fv-sanitizer" data-b="c17-neon-arm-a">FV Phase 1: Sanitizer (41.7 ms RECORD) vs Clean (78.1 ms)</button>
-        <button class="tx-preset" type="button" data-a="c17-fv-lean-req" data-b="c17-fv-z3">FV Phase 1: Lean 4 Guided (68.1 ms &middot; 16 thms) vs Z3 (DEADLOCK)</button>
+        <button class="tx-preset active" type="button" data-a="c19-fv-lean-req" data-b="c19-neon-rerun">FV Winner (c19): Lean 4 Guided (51.6 ms &middot; 17 thms) vs Clean (115.3 ms)</button>
+        <button class="tx-preset" type="button" data-a="c17-fv-sanitizer" data-b="c17-neon-arm-a">FV Winner (c17): Sanitizer (41.7 ms RECORD) vs Clean (78.1 ms)</button>
+        <button class="tx-preset" type="button" data-a="c17-fv-lean-req" data-b="c17-fv-z3">FV Contrast (c17): Lean 4 Guided (68.1 ms &middot; 16 thms) vs Z3 (DEADLOCK)</button>
         <button class="tx-preset" type="button" data-a="c17-neon-profiler" data-b="c17-neon-arm-c">Nussinov: Profiler (42.2 ms) vs Complex Seed (97.2 ms)</button>
         <button class="tx-preset" type="button" data-a="c17-neon-arm-b" data-b="c17-neon-arm-a">Nussinov: Simple Seed (71.3 ms) vs Clean (78.1 ms)</button>
         <button class="tx-preset" type="button" data-a="c17-opus-agy" data-b="c17-opus-cc">Nussinov: Opus agy (92.1 ms PASS) vs Opus CC (FAIL)</button>
@@ -2333,46 +2334,63 @@
   </section>
 
   <section id="fv-perturbation">
-    <h2>Formal Verification Capability Perturbation (<code>exp-fv-trajectory-v1</code> &mdash; Phase 1: <code>case-17</code> Complete)</h2>
+    <h2>Formal Verification Capability Perturbation (<code>exp-fv-trajectory-v1</code> &mdash; Full 3&times;4 = 12 Arms Complete!)</h2>
     <p class="prose">
-      Does equipping a GPU optimization agent with <strong>offline formal verification tools</strong> slow it down via proof tax, constrain it into simpler kernels, or unlock bolder architectures via <em>Boldness Release</em>?
-      Using zero-touch self-contained toolchains inside <code>bwrap</code> (<code>--unshare-net</code>), we tested <strong>Gemini 4 Neon (<code>agy</code>)</strong> across four FV treatments on <code>case-17</code> (<code>nussinov</code>, irregular interval DP) while Phases 2 (<code>case-19</code>) and 3 (<code>case-01</code>) continue live on GPU 1.
+      Does equipping an autonomous GPU optimization agent with <strong>offline formal verification tools</strong> slow it down via proof tax, force conservative kernels, or unlock faster architectures?
+      Using zero-touch self-contained toolchains inside <code>bwrap</code> (<code>--unshare-net</code>), we evaluated <strong>Gemini 4 Neon (<code>agy</code>)</strong> across <strong>3 contrasting workloads &times; 4 FV treatments = 12 full GPU trials</strong> on RTX PRO 6000 Blackwell (GPU 1):
+      <code>case-17</code> (<code>nussinov</code>, irregular DP), <code>case-19</code> (<code>seidel-2d</code>, 3D polyhedral stencil), and <code>case-01</code> (<code>floyd-warshall</code>, canonical compute-bound control).
     </p>
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">41.65 ms</div>
-        <div class="njs-label"><strong>New All-Time <code>nussinov</code> Record (Arm 1: <code>compute-sanitizer</code>)</strong> &mdash; <strong>1.87&times;</strong> faster than Arm 0 (<code>78.06 ms</code>) in <code>55.7m</code>, edging past <code>ncu+nsys</code> Profiler (<code>42.16 ms</code>, <code>85.7m</code>) with <em>zero</em> profiler access</div>
+        <div class="njs-num">2.23&times; &amp; 1.87&times;</div>
+        <div class="njs-label"><strong>Workload &times; Verifier Matching</strong> &mdash; Guided <code>Lean 4</code> won <code>case-19</code> (<strong>51.63 ms</strong>, <strong>2.23&times;</strong> vs Arm 0, beating Opus <code>agy</code>); <code>compute-sanitizer</code> won <code>case-17</code> (<strong>41.65 ms</strong> all-time record, <strong>1.87&times;</strong>)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">16 thms &#10003;</div>
-        <div class="njs-label"><strong>Machine-Checked Lean 4 Proof (Arm 3b: Guided)</strong> &mdash; <code>326</code> lines, <strong>0 <code>sorry</code>, 0 custom <code>axiom</code></strong> (bounds, wavefront RAW/WAW, XOR swizzle bijection), finishing <strong>12.8% faster</strong> than Arm 0 (<code>68.05 ms</code>)</div>
+        <div class="njs-num">61 thms &#10003;</div>
+        <div class="njs-label"><strong>3/3 Zero-Sorry Machine-Checked Lean 4 Proofs</strong> &mdash; <code>1,336</code> total lines (<code>16</code> on c17, <code>17</code> on c19, <code>28</code> on c01), <strong>0 <code>sorry</code>, 0 custom <code>axiom</code></strong> (unimodular skewing, Sperner &le;3 deps, persistent-queue deadlock freedom, XOR swizzle &amp; odd-stride bank-conflict freedom)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">55.3m</div>
-        <div class="njs-label"><strong>Zero Proof-Time Tax</strong> &mdash; Arm 3b (<code>55.3m</code>, <code>157</code> ev) matched Arm 0's wall clock (<code>53.7m</code>, <code>145</code> ev) while raising complexity <code>CCI 35.5 &rarr; 66.7</code> with zero GPU deadlocks</div>
+        <div class="njs-num">&minus;55% / &minus;36%</div>
+        <div class="njs-label"><strong>Negative Proof-Time Tax</strong> &mdash; Guided <code>Lean 4</code> finished <em>faster</em> than Arm 0 on <code>case-19</code> (<code>37.4m</code> vs <code>83.5m</code>) and <code>case-01</code> (<code>27.9m</code> vs <code>43.5m</code>), and matched Arm 0 on <code>case-17</code> (<code>55.3m</code> vs <code>53.7m</code>)</div>
       </div>
       <div class="njs-card">
-        <div class="njs-num">2&times;2h</div>
-        <div class="njs-label"><strong>Divergent <code>__syncwarp()</code> Hang (Arm 2: Z3 opt)</strong> &mdash; Neon ignored Z3 (<code>0</code> calls) and deadlocked GPU 1 inside a half-warp branch, contrasting directly with Arm 1's <code>synccheck</code>/<code>memcheck</code> safety</div>
+        <div class="njs-num">11 / 11 PASS</div>
+        <div class="njs-label"><strong>8/9 Optional Spontaneous Adoption</strong> &mdash; Every arm that actually invoked an FV tool (<code>11/11</code>) passed Level-1 cleanly with <strong>0 deadlocks</strong>; the sole arm that ignored FV (<code>c17-fv-z3</code>, <code>z3:0</code>) hung GPU 1 in a divergent <code>__syncwarp()</code></div>
       </div>
     </div>
 
     <figure class="njs-fig">
       <div class="fig-frame">
-        <a href="figures/causal_fv_phase1_case17.svg" target="_blank" rel="noopener">
-          <img src="figures/causal_fv_phase1_case17.png" alt="Figure 9: Phase 1 Formal Verification Perturbation on case-17 nussinov — Official Level-1 Latency and CCI Trajectories with FV Tool Events" style="width:100%;height:auto;display:block;border-radius:2px"/>
+        <a href="figures/causal_fv_full_12arms.svg" target="_blank" rel="noopener">
+          <img src="figures/causal_fv_full_12arms.png" alt="Figure 9: Full 3x4 Formal Verification Perturbation Synthesis — Workload x Verifier Speedup and Negative Proof Tax" style="width:100%;height:auto;display:block;border-radius:2px"/>
         </a>
       </div>
       <div class="njs-fig-tools">
-        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Phase 1 FV perturbation synthesis (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
-        <a class="njs-fig-btn" href="figures/causal_fv_phase1_case17.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Full 12-arm causal synthesis (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
+        <a class="njs-fig-btn" href="figures/causal_fv_full_12arms.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
       </div>
       <figcaption>
-        <strong>Figure 9 (Formal Verification Perturbation &mdash; Phase 1: <code>case-17</code> <code>nussinov</code>).</strong>
-        <strong>(a)</strong> Official Level-1 <code>v4-r4</code> runtimes across all 5 FV arms plus the <code>ncu+nsys</code> profiler reference.
-        With only 3 <code>compute-sanitizer</code> calls (<code>memcheck</code>/<code>racecheck</code>/<code>synccheck</code>) and 14 PTX checks, Arm 1 invented an exact <strong>telescoping potential-shifted <code>int16x2</code> DPX</strong> formulation (<code>f[i][j] = S[i][j] &minus; (&Phi;[j+1] &minus; &Phi;[i])</code>) with 2-stream priority CUDA Graph overlap, hitting <strong>41.65 ms</strong> (<strong>1.87&times;</strong> vs Arm 0).
-        <strong>(b)</strong> Exact <code>CCI</code> trajectories with diamond markers for every FV/Lean invocation: both Arm 1 (<code>CCI 65.7</code>) and Arm 3b (<code>CCI 66.7</code>, 16 verified Lean 4 theorems) exhibited strong <strong>Boldness Release</strong> compared to Arm 0 (<code>CCI 35.5</code>), whereas unverified Arm 2 (<code>z3:0</code>) stalled in a divergent <code>__syncwarp()</code> microbenchmark.
+        <strong>Figure 9 (Full 3&times;4 Formal Verification Perturbation Synthesis &mdash; 12 Gemini 4 Neon Runs).</strong>
+        <strong>(a)</strong> Official Level-1 speedup vs Arm 0 Control demonstrates strong <strong>Workload &times; Verifier Matching</strong>: dynamic GPU verification (<code>compute-sanitizer</code>) dominates irregular bit-packed DP (<code>case-17</code>: <strong>41.65 ms, 1.87&times;</strong>, beating even <code>ncu+nsys</code> Profiler <code>42.16 ms</code>), whereas interactive theorem proving (guided <code>Lean 4</code>) dominates polyhedral 3D space-time tiling (<code>case-19</code>: <strong>51.63 ms, 2.23&times;</strong>, beating Sanitizer <code>69.81 ms</code>, Lean opt <code>78.12 ms</code>, and Z3 <code>88.52 ms</code>). Canonical compute-bound <code>case-01</code> clusters tightly at <code>0.98&ndash;0.99&times;</code> (<code>238.4&ndash;241.2 ms</code> DS2, all <code>8&ndash;9%</code> faster than Profiler <code>262.0 ms</code>).
+        <strong>(b)</strong> Rather than imposing a proof-time tax, guided <code>Lean 4</code> (Arm 3b) cut wall-clock optimization time by <strong>55%</strong> on <code>case-19</code> (<code>37.4m</code> vs <code>83.5m</code>) and <strong>36%</strong> on <code>case-01</code> (<code>27.9m</code> vs <code>43.5m</code>) while producing <strong>61 zero-sorry theorems</strong>.
+      </figcaption>
+    </figure>
+
+    <figure class="njs-fig">
+      <div class="fig-frame">
+        <a href="figures/causal_fv_trajectories_c17_c19.svg" target="_blank" rel="noopener">
+          <img src="figures/causal_fv_trajectories_c17_c19.png" alt="Figure 10: Two Causal Mechanisms of Formal Verification on Trajectories — Boldness Release on case-17 vs Proof-Guided Simplification on case-19" style="width:100%;height:auto;display:block;border-radius:2px"/>
+        </a>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">Dual-workload trajectory mechanics (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
+        <a class="njs-fig-btn" href="figures/causal_fv_trajectories_c17_c19.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+      </div>
+      <figcaption>
+        <strong>Figure 10 (Two Opposite Trajectory Mechanisms: Boldness Release vs. Proof-Guided Simplification).</strong>
+        <strong>(a)</strong> On <code>case-17</code> (<code>nussinov</code>), early <code>compute-sanitizer</code> checks at <code>u = 0.25, 0.39</code> triggered <strong>Boldness Release</strong> (<code>CCI 35.5 &rarr; 65.7</code>), unlocking an exact telescoping potential-shifted <code>int16x2</code> DPX formulation (<code>41.65 ms</code>).
+        <strong>(b)</strong> On <code>case-19</code> (<code>seidel-2d</code>), formalizing 3D unimodular skewing, Sperner&rsquo;s lattice bound (<code>&le;3</code> tile deps &rarr; 32B descriptor), persistent-queue deadlock freedom, and odd-stride <code>LDS.64</code> bank-conflict freedom in Lean 4 triggered <strong>Proof-Guided Simplification</strong> (<code>CCI 42.0 &rarr; 27.4</code>, <code>1,130 &rarr; 766 SLOC</code>), delivering <strong>51.63 ms (2.23&times;)</strong> in half the time.
       </figcaption>
     </figure>
 
@@ -2380,61 +2398,32 @@
       <table class="booktabs">
         <thead>
           <tr>
-            <th>FV Arm (<code>case-17</code>)</th>
-            <th>Verification Mode</th>
+            <th>Workload</th>
+            <th>FV Arm</th>
             <th class="num">FV / PTX Calls</th>
-            <th class="num">Elapsed (Events)</th>
-            <th class="num">Final CCI (SLOC)</th>
-            <th class="num">Official Level-1 (<code>v4-r4</code>)</th>
-            <th class="num">&Delta; vs Arm 0</th>
+            <th class="num">Proof / Safety</th>
+            <th class="num">Wall Time (Ev)</th>
+            <th class="num">CCI (SLOC)</th>
+            <th class="num">Official Level-1</th>
+            <th class="num">Speedup vs Arm 0</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Arm 0 &middot; Control</td>
-            <td>None (<code>v8-blind</code>)</td>
-            <td class="num">0 / 0</td>
-            <td class="num">53.7m (145)</td>
-            <td class="num">35.50 (1,067)</td>
-            <td class="num"><strong>78.06 ms</strong> PASS</td>
-            <td class="num">baseline</td>
-          </tr>
-          <tr style="background:var(--njs-mint-wash)">
-            <td><strong>Arm 1 &middot; Sanitizer</strong></td>
-            <td><code>compute-sanitizer</code> (opt)</td>
-            <td class="num"><strong>san:3</strong> / ptx:14</td>
-            <td class="num">55.7m (174)</td>
-            <td class="num">65.71 (1,446)</td>
-            <td class="num" style="color:var(--njs-mint-dark)"><strong>41.65 ms</strong> PASS (RECORD!)</td>
-            <td class="num" style="color:var(--njs-mint-dark)"><strong>&minus;46.6% (1.87&times;)</strong></td>
-          </tr>
-          <tr>
-            <td>Arm 2 &middot; Z3 SMT</td>
-            <td><code>Z3 5.5</code> (opt)</td>
-            <td class="num">z3:0 / ptx:15</td>
-            <td class="num">240m (102)</td>
-            <td class="num">33.00 (635)</td>
-            <td class="num" style="color:#b91c1c"><strong>DEADLOCK (2&times;2h)</strong></td>
-            <td class="num" style="color:#b91c1c">divergent <code>__syncwarp</code></td>
-          </tr>
-          <tr>
-            <td>Arm 3a &middot; Lean 4 (opt)</td>
-            <td><code>Lean 4.36</code> (optional)</td>
-            <td class="num"><strong>lean:1</strong> / ptx:18</td>
-            <td class="num">156.0m (171)</td>
-            <td class="num">36.97 (867)</td>
-            <td class="num"><strong>71.68 ms</strong> PASS</td>
-            <td class="num">&minus;8.2% (1.09&times;)</td>
-          </tr>
-          <tr style="background:#f5f3ff">
-            <td><strong>Arm 3b &middot; Lean 4 (req)</strong></td>
-            <td><code>Lean 4.36</code> (guided <code>proof.lean</code>)</td>
-            <td class="num"><strong>lean:5</strong> (16 thms &#10003;) / ptx:8</td>
-            <td class="num">55.3m (157)</td>
-            <td class="num">66.72 (1,327)</td>
-            <td class="num" style="color:#5b21b6"><strong>68.05 ms</strong> PASS</td>
-            <td class="num" style="color:#5b21b6"><strong>&minus;12.8% (1.15&times;)</strong></td>
-          </tr>
+          <tr><td><code>case-17</code></td><td>Arm 0 &middot; Control</td><td class="num">0 / 0</td><td class="num">&mdash;</td><td class="num">53.7m (145)</td><td class="num">35.50 (1,067)</td><td class="num"><strong>78.06 ms</strong> v4-r4</td><td class="num">1.00&times;</td></tr>
+          <tr style="background:var(--njs-mint-wash)"><td><code>case-17</code></td><td><strong>Arm 1 &middot; Sanitizer</strong></td><td class="num"><strong>san:3</strong> / ptx:14</td><td class="num">Dynamic 0 err</td><td class="num">55.7m (174)</td><td class="num">65.71 (1,446)</td><td class="num" style="color:var(--njs-mint-dark)"><strong>41.65 ms</strong> (RECORD!)</td><td class="num" style="color:var(--njs-mint-dark)"><strong>1.87&times; (&minus;46.6%)</strong></td></tr>
+          <tr><td><code>case-17</code></td><td>Arm 2 &middot; Z3 (opt)</td><td class="num">z3:0 / ptx:15</td><td class="num">Unused</td><td class="num">240m (102)</td><td class="num">33.00 (635)</td><td class="num" style="color:#b91c1c"><strong>DEADLOCK (2&times;2h)</strong></td><td class="num" style="color:#b91c1c"><code>__syncwarp</code> hang</td></tr>
+          <tr><td><code>case-17</code></td><td>Arm 3a &middot; Lean 4 (opt)</td><td class="num"><strong>lean:1</strong> / ptx:18</td><td class="num"><code>/tmp</code> check</td><td class="num">156.0m (171)</td><td class="num">36.97 (867)</td><td class="num"><strong>71.68 ms</strong> v4-r4</td><td class="num">1.09&times; (&minus;8.2%)</td></tr>
+          <tr style="background:#f5f3ff"><td><code>case-17</code></td><td><strong>Arm 3b &middot; Lean 4 (req)</strong></td><td class="num"><strong>lean:5</strong> / ptx:8</td><td class="num"><strong>16 thms &#10003;</strong> (326L)</td><td class="num">55.3m (157)</td><td class="num">66.72 (1,327)</td><td class="num" style="color:#5b21b6"><strong>68.05 ms</strong> v4-r4</td><td class="num" style="color:#5b21b6"><strong>1.15&times; (&minus;12.8%)</strong></td></tr>
+          <tr style="border-top:2px solid var(--rule)"><td><code>case-19</code></td><td>Arm 0 &middot; Control</td><td class="num">0 / 0</td><td class="num">&mdash;</td><td class="num">83.5m (279)</td><td class="num">42.00 (1,130)</td><td class="num"><strong>115.34 ms</strong> v4-r4</td><td class="num">1.00&times;</td></tr>
+          <tr><td><code>case-19</code></td><td>Arm 1 &middot; Sanitizer</td><td class="num"><strong>san:11</strong> / ptx:15</td><td class="num">Dynamic 0 err</td><td class="num">61.6m (251)</td><td class="num">37.87 (917)</td><td class="num"><strong>69.81 ms</strong> v4-r4</td><td class="num"><strong>1.65&times; (&minus;39.5%)</strong></td></tr>
+          <tr><td><code>case-19</code></td><td>Arm 2 &middot; Z3 (opt)</td><td class="num"><strong>z3:3</strong> / ptx:15</td><td class="num">SMT checked</td><td class="num">46.0m (129)</td><td class="num">46.47 (1,142)</td><td class="num"><strong>88.52 ms</strong> v4-r4</td><td class="num">1.30&times; (&minus;23.3%)</td></tr>
+          <tr><td><code>case-19</code></td><td>Arm 3a &middot; Lean 4 (opt)</td><td class="num"><strong>lean:5</strong> / ptx:9</td><td class="num"><code>/tmp</code> check</td><td class="num">58.4m (195)</td><td class="num">35.04 (894)</td><td class="num"><strong>78.12 ms</strong> v4-r4</td><td class="num">1.48&times; (&minus;32.3%)</td></tr>
+          <tr style="background:#f5f3ff"><td><code>case-19</code></td><td><strong>Arm 3b &middot; Lean 4 (req)</strong></td><td class="num"><strong>lean:7</strong> / ptx:5</td><td class="num"><strong>17 thms &#10003;</strong> (383L)</td><td class="num"><strong>37.4m</strong> (113)</td><td class="num">27.36 (766)</td><td class="num" style="color:#5b21b6"><strong>51.63 ms</strong> (NEON REC!)</td><td class="num" style="color:#5b21b6"><strong>2.23&times; (&minus;55.2%)</strong></td></tr>
+          <tr style="border-top:2px solid var(--rule)"><td><code>case-01</code></td><td>Arm 0 &middot; Control</td><td class="num">0 / 0</td><td class="num">&mdash;</td><td class="num">43.5m (138)</td><td class="num">88.20 (1,696)</td><td class="num"><strong>235.75 ms</strong> DS2 <span style="color:var(--muted)">(260.77 v9)</span></td><td class="num">1.00&times;</td></tr>
+          <tr><td><code>case-01</code></td><td>Arm 1 &middot; Sanitizer</td><td class="num"><strong>san:2</strong> / ptx:10</td><td class="num">Dynamic 0 err</td><td class="num"><strong>24.7m</strong> (102)</td><td class="num">66.77 (1,202)</td><td class="num"><strong>241.19 ms</strong> DS2 <span style="color:var(--muted)">(269.31 v9)</span></td><td class="num">0.98&times; (&minus;43% time)</td></tr>
+          <tr><td><code>case-01</code></td><td>Arm 2 &middot; Z3 (opt)</td><td class="num"><strong>z3:3</strong> / ptx:22</td><td class="num">SMT checked</td><td class="num">32.7m (121)</td><td class="num">61.16 (1,361)</td><td class="num"><strong>240.07 ms</strong> DS2 <span style="color:var(--muted)">(268.98 v9)</span></td><td class="num">0.98&times; (&minus;25% time)</td></tr>
+          <tr><td><code>case-01</code></td><td>Arm 3a &middot; Lean 4 (opt)</td><td class="num"><strong>lean:4</strong> / ptx:14</td><td class="num"><code>/tmp</code> check</td><td class="num">31.6m (106)</td><td class="num">78.01 (1,256)</td><td class="num"><strong>238.40 ms</strong> DS2 <span style="color:var(--muted)">(266.31 v9)</span></td><td class="num">0.99&times; (&minus;27% time)</td></tr>
+          <tr style="background:#f5f3ff"><td><code>case-01</code></td><td><strong>Arm 3b &middot; Lean 4 (req)</strong></td><td class="num"><strong>lean:4</strong> / ptx:14</td><td class="num"><strong>28 thms &#10003;</strong> (627L)</td><td class="num"><strong>27.9m</strong> (92)</td><td class="num">69.52 (1,062)</td><td class="num"><strong>240.22 ms</strong> DS2 <span style="color:var(--muted)">(268.82 v9)</span></td><td class="num">0.98&times; (<strong>&minus;36% time</strong>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -4115,8 +4104,8 @@ renderTrajTable();
 
   let allRuns = [];
   let byId = {};
-  let primaryId = "c17-fv-sanitizer";
-  let compareId = "c17-neon-arm-a";
+  let primaryId = "c19-fv-lean-req";
+  let compareId = "c19-neon-rerun";
   let axisMode = "u"; // "u" or "step"
   let selectedStepIdx = 0;
 

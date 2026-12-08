@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="520" viewBox="0 0 1260 520">
+<defs>
+  <pattern id="hatch-dead" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="7" height="7" fill="#FEF2F2"/>
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#DC2626" stroke-width="1.5" stroke-opacity="0.5"/>
+  </pattern>
+</defs>
+<style>
+  .serif { font-family: "STIX Two Text", "DejaVu Serif", Georgia, serif; }
+  .sans  { font-family: "Nimbus Sans", "Liberation Sans", Helvetica, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+  .sub   { font-size: 12px; fill: #475569; }
+  .ptitle{ font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .axlbl { font-size: 11.5px; font-weight: 700; fill: #334155; }
+  .tick  { font-size: 10.5px; fill: #475569; }
+  .glbl  { font-size: 11.5px; font-weight: 700; fill: #0F172A; }
+  .gsub  { font-size: 9.8px; fill: #64748B; }
+  .val   { font-size: 10px; font-weight: 700; fill: #0F172A; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; }
+</style>
+<rect width="1260" height="520" fill="#FFFFFF"/>
+<text x="28" y="32" class="serif title">Figure 9. Formal Verification Perturbation Across 3 Workloads × 4 FV Arms (12 Neon Runs, RTX PRO 6000)</text>
+<text x="28" y="51" class="sans sub">Offline zero-touch toolchains (compute-sanitizer, Z3 5.5, Lean 4.36) · 11/12 Official Level-1 PASS · 61 machine-checked Lean 4 theorems (0 sorry, 0 custom axiom)</text>
+<rect x="28" y="64" width="12" height="12" rx="2" fill="#64748B"/>
+<text x="45" y="74" class="sans tick" style="fill:#1E293B;font-weight:700">Arm 0: Control (0 FV)</text>
+<rect x="193" y="64" width="12" height="12" rx="2" fill="#0F766E"/>
+<text x="210" y="74" class="sans tick" style="fill:#1E293B;font-weight:700">Arm 1: compute-sanitizer</text>
+<rect x="358" y="64" width="12" height="12" rx="2" fill="#0284C7"/>
+<text x="375" y="74" class="sans tick" style="fill:#1E293B;font-weight:700">Arm 2: Z3 5.5 SMT (opt)</text>
+<rect x="523" y="64" width="12" height="12" rx="2" fill="#A855F7"/>
+<text x="540" y="74" class="sans tick" style="fill:#1E293B;font-weight:700">Arm 3a: Lean 4 (opt)</text>
+<rect x="688" y="64" width="12" height="12" rx="2" fill="#5B21B6"/>
+<text x="705" y="74" class="sans tick" style="fill:#1E293B;font-weight:700">Arm 3b: Lean 4 (guided proof.lean)</text>
+<text x="28" y="102" class="serif ptitle">(a) Workload × Verifier Matching: Official Level-1 Speedup vs Arm 0 (higher is better)</text>
+<line x1="66" y1="408.0" x2="626" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="58" y="411.5" text-anchor="end" class="sans tick">0.0×</text>
+<line x1="66" y1="356.2" x2="626" y2="356.2" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="58" y="359.7" text-anchor="end" class="sans tick">0.5×</text>
+<line x1="66" y1="304.4" x2="626" y2="304.4" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="58" y="307.9" text-anchor="end" class="sans tick">1.0×</text>
+<line x1="66" y1="252.6" x2="626" y2="252.6" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="58" y="256.1" text-anchor="end" class="sans tick">1.5×</text>
+<line x1="66" y1="200.9" x2="626" y2="200.9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="58" y="204.4" text-anchor="end" class="sans tick">2.0×</text>
+<line x1="66" y1="149.1" x2="626" y2="149.1" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="58" y="152.6" text-anchor="end" class="sans tick">2.5×</text>
+<text x="622" y="278.4" text-anchor="end" class="sans gsub" style="font-weight:700;fill:#475569">Dashed line = Arm 0 Control (1.00×)</text>
+<text x="159.3" y="428" text-anchor="middle" class="sans glbl">case-17 (nussinov)</text>
+<text x="159.3" y="442" text-anchor="middle" class="sans gsub">Arm 0: 78.06 ms · Irregular DP</text>
+<rect x="83.1" y="213.9" width="34.0" height="194.1" rx="2" fill="#0F766E" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="100.1" y="208.9" text-anchor="middle" class="sans val" style="fill:#0F766E">1.87×</text>
+<text x="100.1" y="227.9" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">41.7ms</text>
+<rect x="122.6" y="374.0" width="34.0" height="34.0" rx="2" fill="url(#hatch-dead)" stroke="#DC2626" stroke-width="1.2"/>
+<text x="139.6" y="369.0" text-anchor="middle" class="sans val" style="fill:#B91C1C">HANG</text>
+<text x="139.6" y="394.0" text-anchor="middle" class="sans gsub" style="fill:#B91C1C;font-weight:700">z3:0</text>
+<rect x="162.1" y="295.2" width="34.0" height="112.8" rx="2" fill="#A855F7" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="179.1" y="290.2" text-anchor="middle" class="sans val" style="fill:#A855F7">1.09×</text>
+<text x="179.1" y="309.2" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">71.7ms</text>
+<rect x="201.6" y="289.2" width="34.0" height="118.8" rx="2" fill="#5B21B6" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="218.6" y="284.2" text-anchor="middle" class="sans val" style="fill:#5B21B6">1.15×</text>
+<text x="218.6" y="303.2" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">68.1ms</text>
+<text x="346.0" y="428" text-anchor="middle" class="sans glbl">case-19 (seidel-2d)</text>
+<text x="346.0" y="442" text-anchor="middle" class="sans gsub">Arm 0: 115.34 ms · 3D Stencil</text>
+<rect x="269.8" y="236.9" width="34.0" height="171.1" rx="2" fill="#0F766E" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="286.8" y="231.9" text-anchor="middle" class="sans val" style="fill:#0F766E">1.65×</text>
+<text x="286.8" y="250.9" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">69.8ms</text>
+<rect x="309.2" y="273.0" width="34.0" height="135.0" rx="2" fill="#0284C7" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="326.2" y="268.0" text-anchor="middle" class="sans val" style="fill:#0284C7">1.30×</text>
+<text x="326.2" y="287.0" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">88.5ms</text>
+<rect x="348.8" y="255.1" width="34.0" height="152.9" rx="2" fill="#A855F7" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="365.8" y="250.1" text-anchor="middle" class="sans val" style="fill:#A855F7">1.48×</text>
+<text x="365.8" y="269.1" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">78.1ms</text>
+<rect x="388.2" y="176.6" width="34.0" height="231.4" rx="2" fill="#5B21B6" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="405.2" y="171.6" text-anchor="middle" class="sans val" style="fill:#5B21B6">2.23×</text>
+<text x="405.2" y="190.6" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">51.6ms</text>
+<text x="532.7" y="428" text-anchor="middle" class="sans glbl">case-01 (floyd-warshall)</text>
+<text x="532.7" y="442" text-anchor="middle" class="sans gsub">Arm 0: 235.75 ms · Regular Control</text>
+<rect x="456.4" y="306.8" width="34.0" height="101.2" rx="2" fill="#0F766E" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="473.4" y="301.8" text-anchor="middle" class="sans val" style="fill:#0F766E">0.98×</text>
+<text x="473.4" y="320.8" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">241ms</text>
+<rect x="495.9" y="306.3" width="34.0" height="101.7" rx="2" fill="#0284C7" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="512.9" y="301.3" text-anchor="middle" class="sans val" style="fill:#0284C7">0.98×</text>
+<text x="512.9" y="320.3" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">240ms</text>
+<rect x="535.4" y="305.6" width="34.0" height="102.4" rx="2" fill="#A855F7" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="552.4" y="300.6" text-anchor="middle" class="sans val" style="fill:#A855F7">0.99×</text>
+<text x="552.4" y="319.6" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">238ms</text>
+<rect x="574.9" y="306.4" width="34.0" height="101.6" rx="2" fill="#5B21B6" fill-opacity="0.90" stroke="#1E293B" stroke-width="0.6"/>
+<text x="591.9" y="301.4" text-anchor="middle" class="sans val" style="fill:#5B21B6">0.98×</text>
+<text x="591.9" y="320.4" text-anchor="middle" class="sans gsub" style="fill:#FFFFFF;font-size:8.2px;font-weight:700">240ms</text>
+<rect x="74" y="120" width="166" height="22" rx="4" fill="#ECFDF5" stroke="#0F766E" stroke-width="0.9"/>
+<text x="157" y="134.5" text-anchor="middle" class="sans gsub" style="fill:#065F46;font-weight:700">c17 Record: Sanitizer (41.65 ms)</text>
+<rect x="262.66666666666663" y="120" width="176" height="22" rx="4" fill="#F5F3FF" stroke="#5B21B6" stroke-width="0.9"/>
+<text x="350.66666666666663" y="134.5" text-anchor="middle" class="sans gsub" style="fill:#4C1D95;font-weight:700">c19 Record: Lean 4 req (51.63 ms)</text>
+<line x1="66" y1="118" x2="66" y2="408" stroke="#334155" stroke-width="1.1"/>
+<line x1="66" y1="408" x2="626" y2="408" stroke="#334155" stroke-width="1.1"/>
+<text x="22" y="263.0" text-anchor="middle" transform="rotate(-90 22 263.0)" class="sans axlbl">Speedup vs Arm 0 Control</text>
+<text x="676" y="102" class="serif ptitle">(b) Zero / Negative Proof Tax: Wall-Clock Time vs Arm 0 (minutes, lower is better)</text>
+<line x1="700" y1="408.0" x2="1230" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="411.5" text-anchor="end" class="sans tick">0m</text>
+<line x1="700" y1="352.2" x2="1230" y2="352.2" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="355.7" text-anchor="end" class="sans tick">20m</text>
+<line x1="700" y1="296.5" x2="1230" y2="296.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="300.0" text-anchor="end" class="sans tick">40m</text>
+<line x1="700" y1="240.7" x2="1230" y2="240.7" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="244.2" text-anchor="end" class="sans tick">60m</text>
+<line x1="700" y1="184.9" x2="1230" y2="184.9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="188.4" text-anchor="end" class="sans tick">80m</text>
+<line x1="700" y1="140.3" x2="1230" y2="140.3" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="692" y="143.8" text-anchor="end" class="sans tick">100m</text>
+<text x="788.3" y="428" text-anchor="middle" class="sans glbl">case-17 (nussinov)</text>
+<text x="788.3" y="442" text-anchor="middle" class="sans gsub" style="fill:#5B21B6;font-weight:700">16 Lean thms ✓</text>
+<rect x="716.8" y="258.3" width="25.0" height="149.7" rx="2" fill="#64748B" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="729.3" y="253.3" text-anchor="middle" class="sans val" style="fill:#64748B;font-size:9.2px">53.7</text>
+<rect x="746.3" y="252.7" width="25.0" height="155.3" rx="2" fill="#0F766E" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="758.8" y="247.7" text-anchor="middle" class="sans val" style="fill:#0F766E;font-size:9.2px">55.7</text>
+<rect x="775.8" y="143.1" width="25.0" height="264.9" rx="2" fill="url(#hatch-dead)" stroke="#DC2626" stroke-width="1.1"/>
+<text x="788.3" y="138.1" text-anchor="middle" class="sans val" style="fill:#B91C1C;font-size:9.2px">240*</text>
+<rect x="805.3" y="143.1" width="25.0" height="264.9" rx="2" fill="#A855F7" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<line x1="803.3" y1="159.1" x2="832.3" y2="153.1" stroke="#FFFFFF" stroke-width="3.2"/>
+<text x="817.8" y="138.1" text-anchor="middle" class="sans val" style="fill:#A855F7;font-size:9.2px">156*</text>
+<rect x="834.8" y="253.8" width="25.0" height="154.2" rx="2" fill="#5B21B6" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="847.3" y="248.8" text-anchor="middle" class="sans val" style="fill:#5B21B6;font-size:9.2px">55.3</text>
+<text x="965.0" y="428" text-anchor="middle" class="sans glbl">case-19 (seidel-2d)</text>
+<text x="965.0" y="442" text-anchor="middle" class="sans gsub" style="fill:#5B21B6;font-weight:700">17 Lean thms ✓</text>
+<rect x="893.5" y="175.2" width="25.0" height="232.8" rx="2" fill="#64748B" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="906.0" y="170.2" text-anchor="middle" class="sans val" style="fill:#64748B;font-size:9.2px">83.5</text>
+<rect x="923.0" y="236.2" width="25.0" height="171.8" rx="2" fill="#0F766E" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="935.5" y="231.2" text-anchor="middle" class="sans val" style="fill:#0F766E;font-size:9.2px">61.6</text>
+<rect x="952.5" y="279.7" width="25.0" height="128.3" rx="2" fill="#0284C7" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="965.0" y="274.7" text-anchor="middle" class="sans val" style="fill:#0284C7;font-size:9.2px">46.0</text>
+<rect x="982.0" y="245.2" width="25.0" height="162.8" rx="2" fill="#A855F7" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="994.5" y="240.2" text-anchor="middle" class="sans val" style="fill:#A855F7;font-size:9.2px">58.4</text>
+<rect x="1011.5" y="303.7" width="25.0" height="104.3" rx="2" fill="#5B21B6" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1024.0" y="298.7" text-anchor="middle" class="sans val" style="fill:#5B21B6;font-size:9.2px">37.4</text>
+<text x="1141.7" y="428" text-anchor="middle" class="sans glbl">case-01 (floyd-warshall)</text>
+<text x="1141.7" y="442" text-anchor="middle" class="sans gsub" style="fill:#5B21B6;font-weight:700">28 Lean thms ✓</text>
+<rect x="1070.2" y="286.7" width="25.0" height="121.3" rx="2" fill="#64748B" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1082.7" y="281.7" text-anchor="middle" class="sans val" style="fill:#64748B;font-size:9.2px">43.5</text>
+<rect x="1099.7" y="339.1" width="25.0" height="68.9" rx="2" fill="#0F766E" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1112.2" y="334.1" text-anchor="middle" class="sans val" style="fill:#0F766E;font-size:9.2px">24.7</text>
+<rect x="1129.2" y="316.8" width="25.0" height="91.2" rx="2" fill="#0284C7" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1141.7" y="311.8" text-anchor="middle" class="sans val" style="fill:#0284C7;font-size:9.2px">32.7</text>
+<rect x="1158.7" y="319.9" width="25.0" height="88.1" rx="2" fill="#A855F7" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1171.2" y="314.9" text-anchor="middle" class="sans val" style="fill:#A855F7;font-size:9.2px">31.6</text>
+<rect x="1188.2" y="330.2" width="25.0" height="77.8" rx="2" fill="#5B21B6" fill-opacity="0.88" stroke="#1E293B" stroke-width="0.6"/>
+<text x="1200.7" y="325.2" text-anchor="middle" class="sans val" style="fill:#5B21B6;font-size:9.2px">27.9</text>
+<rect x="992" y="122" width="234" height="52" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1002" y="138" class="sans gsub" style="fill:#0F172A;font-weight:700">Guided Lean 4 — Negative Proof Tax:</text>
+<text x="1002" y="153" class="sans gsub" style="fill:#4C1D95">c19: 37.4m (−55%) · c01: 27.9m (−36%)</text>
+<text x="1002" y="167" class="sans gsub" style="fill:#4C1D95">c17: 55.3m (≈53.7m) · 61 Lean thms ✓</text>
+<line x1="700" y1="118" x2="700" y2="408" stroke="#334155" stroke-width="1.1"/>
+<line x1="700" y1="408" x2="1230" y2="408" stroke="#334155" stroke-width="1.1"/>
+<text x="658" y="263.0" text-anchor="middle" transform="rotate(-90 658 263.0)" class="sans axlbl">Wall-Clock Session Time (min)</text>
+<rect x="28" y="476" width="1204" height="28" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="40" y="494" class="sans gsub" style="font-size:9.6px;fill:#334155">*Capped at 95m: c17 Z3 (240m, 0 Z3 calls, divergent __syncwarp hang) and c17 Lean opt (156m, recovered in window 2). Every arm that invoked an FV tool (11/11) passed Level-1 cleanly with 0 deadlocks; 8/9 optional arms spontaneously adopted FV.</text>
+</svg>
