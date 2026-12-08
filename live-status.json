@@ -1,5 +1,5 @@
 {
-  "updated_jst": "2026-12-08 15:07 JST",
+  "updated_jst": "2026-12-08 15:22 JST",
   "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
@@ -13,17 +13,17 @@
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
         "status": "running",
-        "elapsed_sec": 1789.8154497146606,
-        "events": 90,
+        "elapsed_sec": 2691.4249517917633,
+        "events": 122,
         "fv_calls": {
           "sanitizer": 1,
           "z3": 0,
           "lean": 0,
-          "ptx": 11,
+          "ptx": 14,
           "read_fv_md": true
         },
-        "live_cci": 32.89,
-        "live_sloc": 689,
+        "live_cci": 64.66,
+        "live_sloc": 1371,
         "l1_pass": null,
         "l1_html": null
       },
