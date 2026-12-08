@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-08 19:37 JST",
-  "gpu1": "100% util \u00b7 55\u00b0C \u00b7 103 W \u00b7 754 MiB",
+  "updated_jst": "2026-12-08 19:45 JST",
+  "gpu1": "0% util \u00b7 41\u00b0C \u00b7 15 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
-    "done_count": 1,
+    "done_count": 2,
     "total_count": 12,
-    "active_arm": "case-17 \u00b7 Arm 2: Z3 SMT",
+    "active_arm": "case-17 \u00b7 Arm 3a: Lean 4 (opt)",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -32,8 +32,8 @@
         "case": "case-17",
         "arm_kind": "z3",
         "arm_label": "Arm 2: Z3 SMT",
-        "status": "running",
-        "elapsed_sec": 14055.68965268135,
+        "status": "deadlock-timeout",
+        "elapsed_sec": 14496.4,
         "events": 102,
         "fv_calls": {
           "sanitizer": 0,
@@ -52,10 +52,16 @@
         "case": "case-17",
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
-        "status": "queued",
-        "elapsed_sec": null,
+        "status": "preparing",
+        "elapsed_sec": 15.008705854415894,
         "events": null,
-        "fv_calls": null,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 0,
+          "read_fv_md": false
+        },
         "live_cci": null,
         "live_sloc": null,
         "l1_pass": null,
@@ -189,13 +195,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-08 15:43:27 JST] COMPLETED c17-fv-sanitizer in 55.7m",
-      "[2026-12-08 15:43:28 JST] PREPARE c17-fv-z3 (case-17, gemini-4-neon-high, fv=z3)",
-      "[2026-12-08 15:43:34 JST] INJECTED c17-fv-z3: fv=z3 (already=False)",
-      "[2026-12-08 15:43:35 JST] LAUNCH c17-fv-z3 window 1 (--run-prepared)",
-      "[2026-12-08 17:43:38 JST] WINDOW 1 c17-fv-z3 ended: rc=0, status=paused",
-      "[2026-12-08 17:43:38 JST]   c17-fv-z3 paused at soft window; resuming immediately...",
-      "[2026-12-08 17:43:43 JST] LAUNCH c17-fv-z3 window 2 (--resume)"
+      "[2026-12-08 19:43:45 JST]   c17-fv-z3 paused at soft window; resuming immediately...",
+      "[2026-12-08 19:43:50 JST] STOP-FV-QUEUE detected mid-arm (c17-fv-z3); stopping gracefully.",
+      "[2026-12-08 19:43:51 JST] === FV QUEUE STOPPED GRACEFULLY ===",
+      "[2026-12-08 19:45:34 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
+      "[2026-12-08 19:45:35 JST] SKIP c17-fv-sanitizer: already done",
+      "[2026-12-08 19:45:35 JST] SKIP c17-fv-z3: recorded deadlock-timeout",
+      "[2026-12-08 19:45:35 JST] PREPARE c17-fv-lean-opt (case-17, gemini-4-neon-high, fv=lean-opt)"
     ]
   },
   "seed_experiment": {
