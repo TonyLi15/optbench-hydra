@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 03:22 JST",
+  "updated_jst": "2026-12-09 03:37 JST",
   "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
-    "done_count": 7,
+    "done_count": 8,
     "total_count": 12,
-    "active_arm": "case-19 \u00b7 Arm 3b: Lean 4 (req)",
+    "active_arm": "case-01 \u00b7 Arm 1: Sanitizer",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -152,9 +152,9 @@
         "case": "case-19",
         "arm_kind": "lean-req",
         "arm_label": "Arm 3b: Lean 4 (req)",
-        "status": "running",
-        "elapsed_sec": 2234.4372766017914,
-        "events": 112,
+        "status": "done",
+        "elapsed_sec": 2242.4,
+        "events": 113,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
@@ -164,20 +164,26 @@
         },
         "live_cci": 27.36,
         "live_sloc": 766,
-        "l1_pass": null,
-        "l1_html": null
+        "l1_pass": true,
+        "l1_html": "<strong>51.63 ms</strong> v4-r4"
       },
       {
         "arm_id": "c01-fv-sanitizer",
         "case": "case-01",
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
-        "status": "queued",
-        "elapsed_sec": null,
-        "events": null,
-        "fv_calls": null,
-        "live_cci": null,
-        "live_sloc": null,
+        "status": "running",
+        "elapsed_sec": 657.416455745697,
+        "events": 46,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 6,
+          "read_fv_md": true
+        },
+        "live_cci": 68.54,
+        "live_sloc": 1184,
         "l1_pass": null,
         "l1_html": null
       },
@@ -225,13 +231,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 02:41:48 JST] ARCHIVED c19-fv-lean-opt: calls={'sanitizer': 0, 'z3': 0, 'lean': 5, 'ptx': 9, 'read_fv_md': True}, saved=['FV_TOOLS.md'], lean=0",
-      "[2026-12-09 02:41:48 JST]   L1 c19-fv-lean-opt-v4r4: starting pilot_round --spec c19-fv-lean-opt-v4r4.json",
-      "[2026-12-09 02:45:29 JST]   L1 c19-fv-lean-opt-v4r4: finished rc=0",
-      "[2026-12-09 02:45:29 JST] COMPLETED c19-fv-lean-opt in 58.4m",
-      "[2026-12-09 02:45:30 JST] PREPARE c19-fv-lean-req (case-19, gemini-4-neon-high, fv=lean-req)",
-      "[2026-12-09 02:45:55 JST] INJECTED c19-fv-lean-req: fv=lean-req (already=False)",
-      "[2026-12-09 02:45:55 JST] LAUNCH c19-fv-lean-req window 1 (--run-prepared)"
+      "[2026-12-09 03:23:13 JST] ARCHIVED c19-fv-lean-req: calls={'sanitizer': 0, 'z3': 0, 'lean': 7, 'ptx': 5, 'read_fv_md': True}, saved=['FV_TOOLS.md', 'proof.lean'], lean=1",
+      "[2026-12-09 03:23:14 JST]   L1 c19-fv-lean-req-v4r4: starting pilot_round --spec c19-fv-lean-req-v4r4.json",
+      "[2026-12-09 03:26:55 JST]   L1 c19-fv-lean-req-v4r4: finished rc=0",
+      "[2026-12-09 03:26:55 JST] COMPLETED c19-fv-lean-req in 37.4m",
+      "[2026-12-09 03:26:55 JST] PREPARE c01-fv-sanitizer (case-01, gemini-4-neon-high, fv=sanitizer)",
+      "[2026-12-09 03:27:00 JST] INJECTED c01-fv-sanitizer: fv=sanitizer (already=False)",
+      "[2026-12-09 03:27:00 JST] LAUNCH c01-fv-sanitizer window 1 (--run-prepared)"
     ]
   },
   "seed_experiment": {
