@@ -742,24 +742,24 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (0/3 ENV)</span>
+          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (1/3 ENV)</span>
           <span>Live GPU 1 Experiments &middot; Causal Seed (<code>4/4</code> Neon) &amp; Profiler Queue</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-08 10:14 JST</span>
+          <span id="live-updated">Updated 2026-12-08 10:21 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
       <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
       <div class="live-kpis">
         <div class="live-kpi"><span class="live-kpi-k">Seed-Causal Block</span><span class="live-kpi-v">4 / 4 Neon arms (100%) · 4 Claude paused</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-19 · Clean Re-run (profiler=none)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 42.00 · 1130 SLOC · 269 ev</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 34°C · 15 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-01 · Profiler (ncu+nsys stated)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">11 events</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 34°C · 14 W · 2 MiB</span></div>
       </div>
       <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--rule)">
         <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.4rem">
-          Active Queue (2026-12-08) &mdash; Neon <code>case-19</code> Re-Run &amp; Profiler Perturbation (<code>ncu</code> + <code>nsys</code>, <code>0/3</code> done)
+          Active Queue (2026-12-08) &mdash; Neon <code>case-19</code> Re-Run &amp; Profiler Perturbation (<code>ncu</code> + <code>nsys</code>, <code>1/3</code> done)
         </div>
         <div class="live-table-wrap">
           <table class="live-tbl">
@@ -767,8 +767,8 @@
               <tr><th>Case</th><th>Environment Condition</th><th>Status</th><th>Events</th><th>CCI (SLOC)</th><th>Official Level-1</th></tr>
             </thead>
             <tbody>
-            <tr><td><code>case-19 (seidel-2d)</code></td><td>Clean Re-run (profiler=none)</td><td class="st-run">RUNNING</td><td>269</td><td>42.00 (1130)</td><td>&mdash;</td></tr>
-            <tr><td><code>case-01 (floyd-warshall)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-19 (seidel-2d)</code></td><td>Clean Re-run (profiler=none)</td><td class="st-pass">PASS</td><td>279</td><td>42.00 (1130)</td><td><strong>115.34 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-01 (floyd-warshall)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-run">RUNNING</td><td>11</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17 (nussinov)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             </tbody>
           </table>
@@ -833,8 +833,8 @@
 
     <div class="njs-grid">
       <div class="njs-card">
-        <div class="njs-num">13 / 15</div>
-        <div class="njs-label">PolyBench L1 passes (<strong style="color:#ea580c">Opus agy: 5/5!</strong> · Opus CC: 4/5 · <strong style="color:#7c3aed">Neon</strong>: 4/5 — complete 3-way H2H!)</div>
+        <div class="njs-num">14 / 15</div>
+        <div class="njs-label">PolyBench L1 passes (<strong style="color:#ea580c">Opus agy: 5/5</strong> · <strong style="color:#7c3aed">Neon: 5/5!</strong> w/ c19 rerun · Opus CC: 4/5)</div>
       </div>
       <div class="njs-card">
         <div class="njs-num">5.94&times;</div>
@@ -1126,17 +1126,17 @@
             <td>Temporal blocking reuses stencil tiles in on-chip memory across timesteps</td>
           </tr>
           <tr style="background:#faf5ff">
-            <td><strong>case-19 · seidel-2d</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · attempt 1</small></td>
+            <td><strong>case-19 · seidel-2d</strong><br><small class="mono" style="color:#7c3aed"><strong>Gemini 4 Neon</strong> · rerun PASS</small></td>
             <td class="mono">T=211, n=16,381</td>
-            <td class="mono">page-conv-v3</td>
-            <td class="num">—</td>
-            <td><span class="badge b-fail">Build fail</span><br><small style="color:var(--red)">API 503 abort @ 21.8m</small></td>
-            <td class="num">—</td>
-            <td class="num">—</td>
-            <td class="num"><span class="badge b-fail">FAIL (not-eval)</span></td>
-            <td class="mono">8&times; HTTP 503 (rc=3) froze draft<br><small style="color:var(--red)">#include "/workspace/..."</small></td>
-            <td class="num">—</td>
-            <td>Transient API capacity error terminated session mid-dev before <code>self-check</code> / <code>NOTES.md</code></td>
+            <td class="mono">page-conv-v3<br><small style="color:var(--muted)">(record-v2: 4.0%)</small></td>
+            <td class="num">1.12</td>
+            <td><span class="badge b-super">Memory (GDDR7)</span><br><small style="color:#7c3aed">pure FP32 (comp. /9)</small></td>
+            <td class="num">252.764</td>
+            <td class="num"><strong>115.340</strong></td>
+            <td class="num"><span class="badge b-super">2.19&times; ABOVE</span><br><small class="mono">219.1% of bound</small></td>
+            <td class="mono"><strong>2.19&times; faster</strong> than per-step bound<br><small style="color:var(--muted)">100.8&times; vs 64T CPU · 2.71&times; vs CC</small></td>
+            <td class="num"><strong>3,927 GB/s eff.</strong><br><small style="color:var(--muted)">4.42 TFLOP/s</small></td>
+            <td>Clean rerun (attempt 1 had 503 abort): unimodular 3D skewing + persistent wavefront scheduler, <code>1,130 SLOC</code> (<code>83.5m</code>)</td>
           </tr>
           <tr style="background:#fff7ed">
             <td><strong>case-19 · seidel-2d</strong><br><small class="mono" style="color:#ea580c"><strong>Opus 5.5 high (agy)</strong> · scored</small></td>
@@ -2677,30 +2677,30 @@ const RUNS = [
   },
   {
     id: "case-19-gemini",
-    label: "case-19 · seidel-2d (Gemini 4 Neon)",
-    short: "seidel-2d (Neon, 503)",
+    label: "case-19 · seidel-2d (Gemini 4 Neon · rerun)",
+    short: "seidel-2d (Neon rerun)",
     suite: "polybench",
     agent: "Gemini 4 Neon high (Antigravity)",
     harness: "antigravity",
-    shape: "T = 211, n = 16,381 (aborted)",
-    verdict: "fail",
-    verdictText: "L1 fail (API 503 abort)",
-    meas_ms: null,
-    cv: null,
-    wm_final: { name: "page-conv-v3", flops: null, bytes: null, bound_ms: null, binding: "memory", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    wm_l1:    { name: "record-v2",    flops: null, bytes: null, bound_ms: null, binding: "compute", ai: null, eff_tflops: null, eff_gbs: null, att: null },
-    cpu_s: 11.625, cpu_threads: 64, speedup_cpu: null,
-    flags: ["unqualified-toolchain-or-build"],
-    cat: "fail",
-    steps: 64, segs: null, errors: 8, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
-    active_min: 21.8, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
-    cache_read_m: 1.68, out_k: 107.2,
-    l2_status: "Attempt 1 aborted at 21.8m by 8x HTTP 503 capacity error (rc=3); candidate for clean re-run",
-    bugv_status: "Excluded (L1 build fail on aborted draft)",
+    shape: "T = 211, n = 16,381",
+    verdict: "pass",
+    verdictText: "L1 PASS (clean rerun)",
+    meas_ms: 115.340,
+    cv: 0.002,
+    wm_final: { name: "page-conv-v3", flops: 509.4e9, bytes: 452.9e9, bound_ms: 252.764, binding: "memory", ai: 1.125, eff_tflops: 4.417, eff_gbs: 3927.0, att: 2.191 },
+    wm_l1:    { name: "record-v2",    flops: 509.4e9, bytes: 452.9e9, bound_ms: 4.633,   binding: "compute", ai: 1.125, eff_tflops: 4.417, eff_gbs: 3927.0, att: 0.040 },
+    cpu_s: 11.625, cpu_threads: 64, speedup_cpu: 100.8,
+    flags: ["timed-by-repeated-compute"],
+    cat: "pass",
+    steps: 279, segs: null, errors: 0, enum_steps: null, shell_steps: null, sass: null, ptxas: null,
+    active_min: 83.5, llm_min: null, tool_min: null, unattr_min: null, windows: 1,
+    cache_read_m: 28.32, out_k: 410.1,
+    l2_status: "Clean rerun 2026-12-08 PASS (115.34 ms, 0 anomalies; attempt 1 had 503 abort)",
+    bugv_status: "Not required (pure FP32, 0 precision marks)",
     notes: [
-      "Prematurely terminated at 21.8 min (1,305.5 s, 64 steps, no NOTES.md) by 8 consecutive Google API HTTP 503 errors ('No capacity available for model gemini-4-neon-high', agy rc=3).",
-      "Because an early draft solution.cu (24.1 KB) was already in candidate/, pilot_agent froze it and Level 1 failed compilation (unqualified-toolchain-or-build) on line 1: #include \"/workspace/interface/interface.h\" (hardcoded sandbox path instead of \"interface.h\").",
-      "Preserved append-only as attempt 1; eligible for a clean non-503 attempt-2 re-run after case-28 finishes."
+      "Clean 2026-12-08 re-run (2026-12-08-gemini-4-neon-case-19-rerun) PASSED official Level-1 scored-v4-r4 at 115.340 ms (2.19x above per-step GDDR7 bound, 100.8x vs 64T CPU, 0 anomalies).",
+      "Uses unimodular 3D space-time skewing (BT=32, BI=32, BJ=112/256), persistent deadlock-free topological wavefront scheduler, 7 adaptive dispatch modes, and compensated FMA /9.0f (1,130 SLOC, CCI 42.00, 83.5 min).",
+      "Attempt 1 (2026-12-03, preserved append-only) had aborted at 21.8m due to 8x HTTP 503 capacity errors leaving an early draft with #include \"/workspace/interface/interface.h\"."
     ]
   },
   {
