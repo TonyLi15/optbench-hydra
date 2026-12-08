@@ -1,6 +1,6 @@
 {
-  "updated_jst": "2026-12-08 19:45 JST",
-  "gpu1": "0% util \u00b7 41\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-08 19:52 JST",
+  "gpu1": "0% util \u00b7 34\u00b0C \u00b7 15 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
     "done_count": 2,
@@ -52,8 +52,8 @@
         "case": "case-17",
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
-        "status": "preparing",
-        "elapsed_sec": 15.008705854415894,
+        "status": "running",
+        "elapsed_sec": 430.322491645813,
         "events": null,
         "fv_calls": {
           "sanitizer": 0,
@@ -195,13 +195,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-08 19:43:45 JST]   c17-fv-z3 paused at soft window; resuming immediately...",
-      "[2026-12-08 19:43:50 JST] STOP-FV-QUEUE detected mid-arm (c17-fv-z3); stopping gracefully.",
-      "[2026-12-08 19:43:51 JST] === FV QUEUE STOPPED GRACEFULLY ===",
-      "[2026-12-08 19:45:34 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
-      "[2026-12-08 19:45:35 JST] SKIP c17-fv-sanitizer: already done",
-      "[2026-12-08 19:45:35 JST] SKIP c17-fv-z3: recorded deadlock-timeout",
-      "[2026-12-08 19:45:35 JST] PREPARE c17-fv-lean-opt (case-17, gemini-4-neon-high, fv=lean-opt)"
+      "[2026-12-08 19:47:00 JST] INJECTED c17-fv-lean-opt: fv=lean-opt (already=False)",
+      "[2026-12-08 19:47:00 JST] LAUNCH c17-fv-lean-opt window 1 (--run-prepared)",
+      "[2026-12-08 19:47:02 JST] WINDOW 1 c17-fv-lean-opt ended: rc=0, status=infrastructure-error",
+      "[2026-12-08 19:47:02 JST]   c17-fv-lean-opt unexpected status=infrastructure-error; sleeping 5m before retry",
+      "[2026-12-08 19:52:03 JST] LAUNCH c17-fv-lean-opt window 2 (--run-prepared)",
+      "[2026-12-08 19:52:04 JST] WINDOW 2 c17-fv-lean-opt ended: rc=1, status=unknown",
+      "[2026-12-08 19:52:04 JST]   c17-fv-lean-opt unexpected status=unknown; sleeping 5m before retry"
     ]
   },
   "seed_experiment": {
