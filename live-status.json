@@ -1,5 +1,5 @@
 {
-  "updated_jst": "2026-12-08 11:43 JST",
+  "updated_jst": "2026-12-08 11:58 JST",
   "queue_status": "partial-quota-hold",
   "done_count": 4,
   "total_count": 4,
@@ -29,9 +29,9 @@
       "case": "case-17",
       "condition": "Profiler (ncu+nsys stated)",
       "status": "RUNNING",
-      "events": 147,
-      "cci": 48.49,
-      "sloc": 1059,
+      "events": 198,
+      "cci": 71.01,
+      "sloc": 1511,
       "l1_html": null
     }
   ],
