@@ -1,6 +1,6 @@
 {
-  "updated_jst": "2026-12-09 00:22 JST",
-  "gpu1": "0% util \u00b7 33\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 00:37 JST",
+  "gpu1": "100% util \u00b7 44\u00b0C \u00b7 84 W \u00b7 2 MiB",
   "fv_experiment": {
     "status": "running",
     "done_count": 4,
@@ -93,17 +93,17 @@
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
         "status": "running",
-        "elapsed_sec": 2238.3697249889374,
-        "events": 111,
+        "elapsed_sec": 3137.1012091636658,
+        "events": 167,
         "fv_calls": {
-          "sanitizer": 1,
+          "sanitizer": 4,
           "z3": 0,
           "lean": 0,
-          "ptx": 2,
+          "ptx": 3,
           "read_fv_md": true
         },
-        "live_cci": 20.43,
-        "live_sloc": 533,
+        "live_cci": 37.43,
+        "live_sloc": 913,
         "l1_pass": null,
         "l1_html": null
       },
