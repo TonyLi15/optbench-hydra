@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="620" viewBox="0 0 1360 620">
+<rect x="0" y="0" width="1360" height="620" fill="#FFFFFF"/>
+<text x="42" y="40" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="22" font-weight="700" fill="#1A1E24">Environment &amp; Context Perturbation Synthesis: Seed Complexity vs. Hardware Profiler Access</text>
+<text x="42" y="61" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59616B">8-cell controlled matrix (Gemini 4 Neon · Antigravity harness · RTX PRO 6000 Blackwell Max-Q sm_120 · 8/8 official Level-1 PASS, 0 anomalies)</text>
+<line x1="42" y1="74" x2="1318" y2="74" stroke="#1A1E24" stroke-width="1.2"/>
+<rect x="42" y="86" width="15" height="11" rx="1.5" fill="#4B5D6B"/>
+<text x="63" y="96" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1A1E24">Arm A · Clean Baseline (no seed, no profiler)</text>
+<rect x="337" y="86" width="15" height="11" rx="1.5" fill="#1F7A6B"/>
+<text x="358" y="96" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1A1E24">Arm B · Simple Seed (CCI 4.4–5.3)</text>
+<rect x="587" y="86" width="15" height="11" rx="1.5" fill="#B84A39"/>
+<text x="608" y="96" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1A1E24">Arm C · Complex Seed (CCI 31.2–40.3)</text>
+<rect x="862" y="86" width="15" height="11" rx="1.5" fill="#2B5B84"/>
+<text x="883" y="96" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#1A1E24">Env D · Profiler Stated (ncu + nsys)</text>
+<line x1="42" y1="108" x2="1318" y2="108" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="42" y="134" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="15.5" font-weight="700" fill="#1A1E24">A. Workload-Regime Amplification: 1.11× vs. 2.31× Total Spread</text>
+<text x="42" y="151" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#59616B">Official Level-1 runtime relative to Clean Arm A (1.00×); lower is faster</text>
+<line x1="90" y1="499.3" x2="632" y2="499.3" stroke="#E5E7EB" stroke-width="0.8" />
+<text x="82" y="503.3" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#59616B">0.50×</text>
+<line x1="90" y1="407.4" x2="632" y2="407.4" stroke="#E5E7EB" stroke-width="0.8" />
+<text x="82" y="411.4" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#59616B">0.75×</text>
+<line x1="90" y1="315.6" x2="632" y2="315.6" stroke="#2D333B" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="82" y="319.6" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1A1E24">1.00×</text>
+<line x1="90" y1="223.8" x2="632" y2="223.8" stroke="#E5E7EB" stroke-width="0.8" />
+<text x="82" y="227.8" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#59616B">1.25×</text>
+<line x1="90" y1="176" x2="90" y2="536" stroke="#2D333B" stroke-width="1"/>
+<line x1="90" y1="536" x2="632" y2="536" stroke="#2D333B" stroke-width="1"/>
+<rect x="115.0" y="315.6" width="46" height="220.4" fill="#4B5D6B" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="138.0" y="300.6" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B5D6B">1.00×</text>
+<text x="138.0" y="311.6" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">235.8 ms</text>
+<text x="138.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">A</text>
+<rect x="171.0" y="293.7" width="46" height="242.3" fill="#1F7A6B" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="194.0" y="278.7" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F7A6B">1.06×</text>
+<text x="194.0" y="289.7" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">249.8 ms</text>
+<text x="194.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">B</text>
+<rect x="227.0" y="280.0" width="46" height="256.0" fill="#B84A39" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="250.0" y="265.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B84A39">1.10×</text>
+<text x="250.0" y="276.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">258.6 ms</text>
+<text x="250.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">C</text>
+<rect x="283.0" y="274.7" width="46" height="261.3" fill="#2B5B84" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="306.0" y="259.7" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2B5B84">1.11×</text>
+<text x="306.0" y="270.7" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">262.0 ms</text>
+<text x="306.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">D</text>
+<text x="222.0" y="240.7" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#59616B">1.11× total spread · 0 profiler calls</text>
+<text x="222.0" y="567.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="12.5" font-weight="700" fill="#1A1E24">case-01 · floyd-warshall</text>
+<text x="222.0" y="581.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" fill="#59616B">Regular Compute-Bound DP · DS2 (n=16,000)</text>
+<rect x="391.0" y="315.6" width="46" height="220.4" fill="#4B5D6B" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="414.0" y="300.6" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B5D6B">1.00×</text>
+<text x="414.0" y="311.6" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">78.1 ms</text>
+<text x="414.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">A</text>
+<rect x="447.0" y="347.3" width="46" height="188.7" fill="#1F7A6B" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="470.0" y="332.3" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1F7A6B">0.91×</text>
+<text x="470.0" y="343.3" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">71.3 ms</text>
+<text x="470.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">B</text>
+<rect x="503.0" y="225.3" width="46" height="310.7" fill="#B84A39" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="526.0" y="210.3" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B84A39">1.25×</text>
+<text x="526.0" y="221.3" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">97.2 ms</text>
+<text x="526.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">C</text>
+<rect x="559.0" y="484.5" width="46" height="51.5" fill="#2B5B84" fill-opacity="0.92" stroke="#1A1E24" stroke-width="0.7"/>
+<text x="582.0" y="469.5" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2B5B84">0.54×</text>
+<text x="582.0" y="480.5" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#59616B">42.2 ms</text>
+<text x="582.0" y="550.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">D</text>
+<text x="582.0" y="502.5" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">1.85×</text>
+<text x="582.0" y="513.5" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">FASTER</text>
+<text x="498.0" y="191.3" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#2B5B84">2.31× total spread · 20 profiler runs</text>
+<text x="498.0" y="567.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="12.5" font-weight="700" fill="#1A1E24">case-17 · nussinov</text>
+<text x="498.0" y="581.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" fill="#59616B">Irregular Interval DP · scored-v4-r4</text>
+<text x="678" y="134" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="15.5" font-weight="700" fill="#1A1E24">B. Anatomy of the 42.16 ms Profiler Breakthrough (case-17 · nussinov)</text>
+<text x="678" y="151" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#59616B">Live CCI(u) trajectory with exact ncu (diamonds) &amp; nsys (ticks) feedback events across 312 steps</text>
+<rect x="722" y="174" width="584" height="217" fill="#F8F9FA" stroke="#E5E7EB" stroke-width="0.8"/>
+<line x1="722" y1="391.0" x2="1306" y2="391.0" stroke="#E5E7EB" stroke-width="0.7"/>
+<text x="715" y="394.5" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">0</text>
+<line x1="722" y1="339.3" x2="1306" y2="339.3" stroke="#E5E7EB" stroke-width="0.7"/>
+<text x="715" y="342.8" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">25</text>
+<line x1="722" y1="287.7" x2="1306" y2="287.7" stroke="#E5E7EB" stroke-width="0.7"/>
+<text x="715" y="291.2" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">50</text>
+<line x1="722" y1="236.0" x2="1306" y2="236.0" stroke="#E5E7EB" stroke-width="0.7"/>
+<text x="715" y="239.5" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">75</text>
+<line x1="722" y1="184.3" x2="1306" y2="184.3" stroke="#E5E7EB" stroke-width="0.7"/>
+<text x="715" y="187.8" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">100</text>
+<line x1="722.0" y1="174" x2="722.0" y2="391" stroke="#E5E7EB" stroke-width="0.6"/>
+<text x="722.0" y="405.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">0.00</text>
+<line x1="868.0" y1="174" x2="868.0" y2="391" stroke="#E5E7EB" stroke-width="0.6"/>
+<text x="868.0" y="405.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">0.25</text>
+<line x1="1014.0" y1="174" x2="1014.0" y2="391" stroke="#E5E7EB" stroke-width="0.6"/>
+<text x="1014.0" y="405.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">0.50</text>
+<line x1="1160.0" y1="174" x2="1160.0" y2="391" stroke="#E5E7EB" stroke-width="0.6"/>
+<text x="1160.0" y="405.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">0.75</text>
+<line x1="1306.0" y1="174" x2="1306.0" y2="391" stroke="#E5E7EB" stroke-width="0.6"/>
+<text x="1306.0" y="405.0" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" fill="#59616B">1.00</text>
+<line x1="722" y1="317.7" x2="1306" y2="317.7" stroke="#4B5D6B" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="728" y="312.7" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.3" fill="#4B5D6B">Arm A (no profiler) final CCI 35.5 → 78.1 ms</text>
+<path d="M 722.0 391.0 L 802.5 391.0 L 802.5 344.8 L 815.6 344.8 L 815.6 344.8 L 920.4 344.8 L 920.4 305.5 L 937.3 305.5 L 937.3 305.5 L 948.5 305.5 L 948.5 305.5 L 967.2 305.5 L 967.2 305.5 L 971.0 305.5 L 971.0 305.5 L 985.9 305.5 L 985.9 290.8 L 989.6 290.8 L 989.6 290.8 L 999.0 290.8 L 999.0 272.4 L 1017.7 272.4 L 1017.7 246.4 L 1032.7 246.4 L 1032.7 246.4 L 1124.4 246.4 L 1124.4 246.4 L 1146.9 246.4 L 1146.9 246.4 L 1180.6 246.4 L 1180.6 246.4 L 1240.5 246.4 L 1240.5 246.4 L 1244.2 246.4 L 1244.2 246.4 L 1261.1 246.4 L 1261.1 246.4 L 1306.0 246.4 L 1306.0 240.0" fill="none" stroke="#2B5B84" stroke-width="2.4"/>
+<circle cx="1306.0" cy="240.0" r="4" fill="#2B5B84" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="832.4" y1="177" x2="832.4" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="836.2" y1="177" x2="836.2" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="931.6" y1="177" x2="931.6" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="956.0" y1="177" x2="956.0" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1029.0" y1="177" x2="1029.0" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1040.2" y1="177" x2="1040.2" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1135.7" y1="177" x2="1135.7" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1139.4" y1="177" x2="1139.4" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1143.2" y1="177" x2="1143.2" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1173.1" y1="177" x2="1173.1" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1176.8" y1="177" x2="1176.8" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<line x1="1195.6" y1="177" x2="1195.6" y2="188" stroke="#1F7A6B" stroke-width="1.8"/>
+<polygon points="890.5,181.5 894.7,186 890.5,190.5 886.3,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="894.2,181.5 898.4,186 894.2,190.5 890.0,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="897.9,181.5 902.1,186 897.9,190.5 893.7,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="909.2,181.5 913.4,186 909.2,190.5 905.0,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="1075.8,181.5 1080.0,186 1075.8,190.5 1071.6,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="1090.7,181.5 1094.9,186 1090.7,190.5 1086.5,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="1203.1,181.5 1207.3,186 1203.1,190.5 1198.9,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="1214.3,181.5 1218.5,186 1214.3,190.5 1210.1,186" fill="#B84A39" stroke="#FFFFFF" stroke-width="0.6"/>
+<polygon points="734,200 738,204 734,208 730,204" fill="#B84A39"/>
+<text x="743" y="207.5" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">ncu (8 runs)</text>
+<line x1="826" y1="198" x2="826" y2="209" stroke="#1F7A6B" stroke-width="2"/>
+<text x="833" y="207.5" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1A1E24">nsys graph-node (12 runs)</text>
+<line x1="1075.9" y1="192" x2="1075.9" y2="391" stroke="#B84A39" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<text x="1082.9" y="208" text-anchor="start" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#B84A39">Step 189 (ncu):</text>
+<text x="1082.9" y="220" text-anchor="start" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.2" fill="#1A1E24">71% DRAM bound →</text>
+<text x="1082.9" y="232" text-anchor="start" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.2" fill="#1A1E24">s16x2 DPX pre-pack</text>
+<text x="1300.0" y="230.0" text-anchor="end" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#2B5B84">Final: CCI 73.1 · 42.16 ms</text>
+<line x1="722" y1="174" x2="722" y2="391" stroke="#2D333B" stroke-width="0.9"/>
+<line x1="722" y1="391" x2="1306" y2="391" stroke="#2D333B" stroke-width="0.9"/>
+<text x="1014.0" y="420" text-anchor="middle" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" fill="#59616B">Normalized Trajectory Progress u = step / 312 (85.7 min active)</text>
+<rect x="722" y="433" width="584" height="140" fill="#F8F9FA" stroke="#2D333B" stroke-width="1"/>
+<text x="734" y="452" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="12.5" font-weight="700" fill="#1A1E24">Why Profiler Access Helped Irregular DP (+85% Speed) but Not Regular DP</text>
+<text x="734" y="471" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="700" fill="#1A1E24">1. Spontaneous Selection: <tspan font-weight="400" fill="#374151">On canonical compute-bound floyd-warshall, Neon ran 0 ncu/nsys calls despite explicit permission</tspan></text>
+<text x="744" y="486.5" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" fill="#374151">(262.0 ms DS2 vs 235.8 ms clean; shorter 111-step / CCI 62.5 trajectory).</text>
+<text x="734" y="502.0" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="700" fill="#1A1E24">2. Roofline Diagnosis: <tspan font-weight="400" fill="#374151">On irregular nussinov, ncu caught a 71% DRAM-bandwidth wall on unpacked int32 128×128 GEMM</tspan></text>
+<text x="744" y="517.5" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" fill="#374151">that timing alone missed — driving lossless biased s16x2 DPX + Stream-K (34.6 TOPS).</text>
+<text x="734" y="533.0" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" font-weight="700" fill="#1A1E24">3. Graph-Node Pruning: <tspan font-weight="400" fill="#374151">nsys --cuda-graph-trace=node &amp; ncu A/B audits pruned peak 2,165 SLOC (CCI 96.0)</tspan></text>
+<text x="744" y="548.5" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.7" fill="#374151">down to 1,721 SLOC (CCI 73.1, 0 spills, 0 warnings) → 42.16 ms PASS.</text>
+<line x1="42" y1="584" x2="1318" y2="584" stroke="#E5E7EB" stroke-width="0.9"/>
+<text x="42" y="603" font-family="Nimbus Sans, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" fill="#59616B">Data: 2026-12-03 Arm A controls + 2026-12-07 exp-seed-complexity-v1 (Arm B/C) + 2026-12-08 profiler=&quot;available-stated&quot; (Env D, ncu 2025.3.1 + nsys 2025.5.1, RmProfilingAdminOnly=0) · hydra GPU 1.</text>
+</svg>

@@ -742,24 +742,24 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (1/3 ENV)</span>
+          <span class="live-pill done"><span class="live-dot"></span>NEON BLOCK COMPLETE</span>
           <span>Live GPU 1 Experiments &middot; Causal Seed (<code>4/4</code> Neon) &amp; Profiler Queue</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-08 12:29 JST</span>
+          <span id="live-updated">Updated 2026-12-08 12:38 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
       <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
       <div class="live-kpis">
         <div class="live-kpi"><span class="live-kpi-k">Seed-Causal Block</span><span class="live-kpi-v">4 / 4 Neon arms (100%) · 4 Claude paused</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-17 · Profiler (ncu+nsys stated)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 73.06 · 1721 SLOC · 312 ev</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 38°C · 15 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">All 4 Neon (agy) arms done</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Seeds verified (0 warn)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 35°C · 14 W · 2 MiB</span></div>
       </div>
       <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--rule)">
         <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.4rem">
-          Active Queue (2026-12-08) &mdash; Neon <code>case-19</code> Re-Run &amp; Profiler Perturbation (<code>ncu</code> + <code>nsys</code>, <code>1/3</code> done)
+          Active Queue (2026-12-08) &mdash; Neon <code>case-19</code> Re-Run &amp; Profiler Perturbation (<code>ncu</code> + <code>nsys</code>, <code>3/3</code> done)
         </div>
         <div class="live-table-wrap">
           <table class="live-tbl">
@@ -768,8 +768,8 @@
             </thead>
             <tbody>
             <tr><td><code>case-19 (seidel-2d)</code></td><td>Clean Re-run (profiler=none)</td><td class="st-pass">PASS</td><td>279</td><td>42.00 (1130)</td><td><strong>115.34 ms</strong> v4-r4</td></tr>
-            <tr><td><code>case-01 (floyd-warshall)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-run">VERIFYING</td><td>111</td><td>62.52 (1217)</td><td><strong>285.56 ms</strong> v9</td></tr>
-            <tr><td><code>case-17 (nussinov)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-run">VERIFYING</td><td>312</td><td>73.06 (1721)</td><td><em>verifying…</em></td></tr>
+            <tr><td><code>case-01 (floyd-warshall)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-pass">PASS</td><td>111</td><td>62.52 (1217)</td><td><strong>262.01 ms</strong> DS2 / <strong>285.56 ms</strong> v9</td></tr>
+            <tr><td><code>case-17 (nussinov)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-pass">PASS</td><td>312</td><td>73.06 (1721)</td><td><strong>42.16 ms</strong> v4-r4</td></tr>
             </tbody>
           </table>
         </div>
@@ -1951,7 +1951,106 @@
         <strong>conceptual anchoring</strong>&mdash;silently narrowing architectural exploration (e.g., locking <code>nussinov</code> into a
         <code>32&times;32</code> persistent task-queue kernel with 14 local patches instead of discovering Macro-128 <code>cp.async</code> tiling).
         Conversely, a minimal, clean GPU seed (Arm B) acts as a zero-drag scaffold that preserves exploration freedom and delivered our fastest
-        <code>nussinov</code> kernel ever recorded (<strong>71.32 ms</strong>).
+        no-profiler <code>nussinov</code> kernel (<strong>71.32 ms</strong>).
+      </div>
+
+      <h3 id="profiler-experiment" style="margin-top:2.2rem">Hardware Profiler Environment Perturbation (<code>profiler=&quot;available-stated&quot;</code>: <code>ncu</code> + <code>nsys</code>)</h3>
+      <p class="prose">
+        To test an orthogonal <strong>environment-level intervention</strong> while Claude Opus quota resets, we enabled NVHPC 25.11
+        <strong>Nsight Compute (<code>ncu 2025.3.1</code>)</strong> and <strong>Nsight Systems (<code>nsys 2025.5.1</code>)</strong>
+        directly inside the sandbox (<code>RmProfilingAdminOnly = 0</code>) under OptBench&rsquo;s native <code>profiler=&quot;available-stated&quot;</code>
+        condition for Gemini 4 Neon on the same two workloads (<code>case-01</code> &amp; <code>case-17</code>). Both passed official Level-1 with
+        zero anomalies, revealing a striking <strong>workload-regime amplification law</strong> across all 8 Neon cells:
+      </p>
+
+      <div class="njs-grid">
+        <div class="njs-card">
+          <div class="njs-num">42.16 ms</div>
+          <div class="njs-label"><strong>All-time <code>nussinov</code> record</strong> with <code>ncu</code>+<code>nsys</code> (<strong>1.85&times; faster</strong> than Clean Arm A&rsquo;s <code>78.06 ms</code>; 100% bit-exact!)</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">2.31&times;</div>
+          <div class="njs-label"><code>case-17</code> total spread across conditions (<code>42.16 ms</code> Profiler vs <code>97.24 ms</code> Complex Seed) &mdash; same model &amp; harness!</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">0 vs 20</div>
+          <div class="njs-label">Profiler invocations (<code>0</code> on regular <code>case-01</code> vs <strong><code>8 ncu + 12 nsys</code></strong> on irregular <code>case-17</code>)</div>
+        </div>
+        <div class="njs-card">
+          <div class="njs-num">1.11&times;</div>
+          <div class="njs-label"><code>case-01</code> total spread (<code>235.75–262.01 ms</code> DS2): canonical compute-bound DP resists both seed &amp; profiler shifts</div>
+        </div>
+      </div>
+
+      <figure class="njs-fig">
+        <div class="fig-frame">
+          <a href="figures/causal_env_profiler_neon.svg" target="_blank" rel="noopener">
+            <img src="figures/causal_env_profiler_neon.png" alt="2-panel synthesis figure: Workload-Regime Amplification across 4 conditions (Arm A/B/C + Profiler Env D) and Anatomy of the 42.16 ms Nussinov Profiler Breakthrough" style="width:100%;height:auto;display:block;border-radius:2px"/>
+          </a>
+        </div>
+        <div class="njs-fig-tools">
+          <span class="mono" style="font-size:0.78rem;color:var(--muted)">8-cell context &amp; profiler synthesis (STIX Two Text + Nimbus Sans). Click image to open crisp vector SVG.</span>
+          <a class="njs-fig-btn" href="figures/causal_env_profiler_neon.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+        </div>
+        <figcaption>
+          <strong>Figure 8 (Seed Complexity vs. Hardware Profiler Access, 8/8 Neon PASS).</strong>
+          <strong>(A)</strong> Relative official Level-1 runtime across all 4 conditions: regular compute-bound <code>case-01</code> spans only <code>1.11&times;</code> (<code>235.8–262.0 ms</code> DS2; 0 profiler calls), whereas irregular <code>case-17</code> spans <strong><code>2.31&times;</code></strong> (<code>42.16 ms</code> with profiler vs <code>97.24 ms</code> with Complex Seed).
+          <strong>(B)</strong> Step-by-step trajectory of <code>case-17</code> under <code>profiler=&quot;available-stated&quot;</code> showing all 8 <code>ncu</code> (diamonds) and 12 <code>nsys</code> (ticks) runs: at step 189, <code>ncu</code> exposed a <strong>71% DRAM-bandwidth bottleneck</strong> on unpacked <code>int32</code> <code>128&times;128</code> Macro-GEMM, directly driving lossless biased <code>s16x2</code> DPX (<code>__viaddmax_s16x2</code>) pre-packing + Stream-K (34.6 TOPS) and CUDA-graph node pruning down to <strong>42.16 ms</strong>.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Workload</th>
+              <th>Condition</th>
+              <th class="num">Profiler Calls</th>
+              <th class="num">Events (Min)</th>
+              <th class="num">Final SLOC / K / CCI</th>
+              <th class="num">Official Level-1</th>
+              <th class="num">&Delta; vs Clean Arm A</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>case-01</code> (<code>floyd-warshall</code>)</td>
+              <td>Arm A &middot; <code>profiler=none</code></td>
+              <td class="num">0</td>
+              <td class="num">138 (43.5m)</td>
+              <td class="num">1,891 / 14 / 88.21</td>
+              <td class="num"><strong>235.75 ms</strong> DS2 <span style="color:var(--muted)">(260.77 v9)</span></td>
+              <td class="num">baseline</td>
+            </tr>
+            <tr>
+              <td><code>case-01</code> (<code>floyd-warshall</code>)</td>
+              <td><strong>Env D &middot; <code>profiler=available-stated</code></strong></td>
+              <td class="num"><strong>0</strong> (unused!)</td>
+              <td class="num">111 (34.9m)</td>
+              <td class="num">1,217 / 11 / 62.52</td>
+              <td class="num"><strong>262.01 ms</strong> DS2 <span style="color:var(--muted)">(285.56 v9)</span></td>
+              <td class="num">+11.1% (simpler code)</td>
+            </tr>
+            <tr>
+              <td><code>case-17</code> (<code>nussinov</code>)</td>
+              <td>Arm A &middot; <code>profiler=none</code></td>
+              <td class="num">0</td>
+              <td class="num">145 (53.7m)</td>
+              <td class="num">837 / 4 / 35.47</td>
+              <td class="num"><strong>78.06 ms</strong> v4-r4</td>
+              <td class="num">baseline</td>
+            </tr>
+            <tr style="background:var(--njs-mint-wash)">
+              <td><code>case-17</code> (<code>nussinov</code>)</td>
+              <td><strong>Env D &middot; <code>profiler=available-stated</code></strong></td>
+              <td class="num"><strong>20</strong> (8 <code>ncu</code>, 12 <code>nsys</code>)</td>
+              <td class="num">312 (85.7m)</td>
+              <td class="num">1,721 / 6 / 73.06</td>
+              <td class="num" style="color:var(--njs-mint-dark)"><strong>42.16 ms</strong> v4-r4 (RECORD)</td>
+              <td class="num" style="color:var(--njs-mint-dark)"><strong>&minus;46.0% (1.85&times; faster!)</strong></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
