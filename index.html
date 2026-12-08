@@ -913,60 +913,84 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill done"><span class="live-dot"></span>NEON BLOCK COMPLETE</span>
-          <span>Live GPU 1 Experiments &middot; Causal Seed (<code>4/4</code> Neon) &amp; Profiler Queue</span>
+          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (0/12 FV)</span>
+          <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-08 12:38 JST</span>
+          <span id="live-updated">Updated 2026-12-08 14:38 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:0%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">Seed-Causal Block</span><span class="live-kpi-v">4 / 4 Neon arms (100%) · 4 Claude paused</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">All 4 Neon (agy) arms done</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Seeds verified (0 warn)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 35°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">0 / 12 FV arms (0%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-17 · Arm 1: Sanitizer</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">0 ev · FV(0)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
       </div>
-      <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--rule)">
-        <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.4rem">
-          Active Queue (2026-12-08) &mdash; Neon <code>case-19</code> Re-Run &amp; Profiler Perturbation (<code>ncu</code> + <code>nsys</code>, <code>3/3</code> done)
-        </div>
-        <div class="live-table-wrap">
-          <table class="live-tbl">
-            <thead>
-              <tr><th>Case</th><th>Environment Condition</th><th>Status</th><th>Events</th><th>CCI (SLOC)</th><th>Official Level-1</th></tr>
-            </thead>
-            <tbody>
-            <tr><td><code>case-19 (seidel-2d)</code></td><td>Clean Re-run (profiler=none)</td><td class="st-pass">PASS</td><td>279</td><td>42.00 (1130)</td><td><strong>115.34 ms</strong> v4-r4</td></tr>
-            <tr><td><code>case-01 (floyd-warshall)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-pass">PASS</td><td>111</td><td>62.52 (1217)</td><td><strong>262.01 ms</strong> DS2 / <strong>285.56 ms</strong> v9</td></tr>
-            <tr><td><code>case-17 (nussinov)</code></td><td>Profiler (ncu+nsys stated)</td><td class="st-pass">PASS</td><td>312</td><td>73.06 (1721)</td><td><strong>42.16 ms</strong> v4-r4</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <p style="font-size:0.84rem;color:#374151;margin:0.8rem 0 0.55rem">
-        <strong>Completed Seed-Complexity Block (<code>exp-seed-complexity-v1</code>, 6/6 Neon PASS):</strong>
-        Tests whether a speed-matched <strong>Simple Seed</strong> (Arm B) vs. <strong>Complex Legacy Seed</strong> (Arm C) causally shifts
-        trajectory &amp; speed vs. <strong>Arm A</strong> clean baselines.
-        <a href="#causal-experiment"><strong>Jump to Causal Results &amp; Figure 7 &darr;</strong></a>
+      <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
+        <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
+        Tests how giving <strong>Gemini 4 Neon (<code>agy</code>)</strong> offline formal verification tools &mdash;
+        <strong>Arm 1</strong> <code>compute-sanitizer</code>, <strong>Arm 2</strong> <code>Z3 5.5</code> SMT,
+        <strong>Arm 3a</strong> <code>Lean 4.36</code> (optional), and <strong>Arm 3b</strong> <code>Lean 4.36</code> (guided <code>proof.lean</code>) &mdash;
+        perturbs trajectory complexity, spontaneous adoption, and kernel speed across <code>case-17</code>, <code>case-19</code>, and <code>case-01</code>.
       </p>
       <div class="live-table-wrap">
         <table class="live-tbl">
           <thead>
             <tr>
               <th>Case</th>
-              <th>Model (agy)</th>
-              <th>Arm</th>
-              <th>Seed CCI</th>
+              <th>FV Arm</th>
               <th>Status</th>
               <th>Elapsed</th>
               <th>Events</th>
-              <th>Final CCI</th>
-              <th>Level-1 Result</th>
+              <th>FV Calls</th>
+              <th>CCI (SLOC)</th>
+              <th>Official Level-1</th>
             </tr>
           </thead>
           <tbody>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>53.7m</td><td>145</td><td>0</td><td>35.50 (1067)</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">PREPARING</td><td>0.2m</td><td>&mdash;</td><td>0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-19</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>83.5m</td><td>279</td><td>0</td><td>42.00 (1130)</td><td><strong>115.34 ms</strong> v4-r4</td></tr>
+            <tr><td><code>case-19</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-19</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-19</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-19</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>43.5m</td><td>138</td><td>0</td><td>88.20 (1696)</td><td><strong>235.75 ms</strong> DS2 / <strong>260.77 ms</strong> v9</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="live-log"><strong>Recent Formal Verification queue log:</strong>
+[2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===
+[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)</div>
+      <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
+          Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)
+        </summary>
+        <div class="live-table-wrap" style="margin-top:0.55rem">
+          <table class="live-tbl">
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Model (agy)</th>
+                <th>Arm</th>
+                <th>Seed CCI</th>
+                <th>Status</th>
+                <th>Elapsed</th>
+                <th>Events</th>
+                <th>Final CCI</th>
+                <th>Level-1 Result</th>
+              </tr>
+            </thead>
+            <tbody>
             <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>43.5m</td><td>150</td><td>81.71</td><td><strong>235.75 ms</strong> DS2</td></tr>
             <tr><td><code>case-01</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-a">Arm A</span></td><td>0.00</td><td class="st-pass">CONTROL</td><td>31.5m</td><td>134</td><td>19.71</td><td><strong>264.29 ms</strong> DS2</td></tr>
             <tr><td><code>case-01</code></td><td>Neon</td><td><span class="arm-tag arm-b">Arm B</span></td><td>4.43</td><td class="st-pass">PASS</td><td>36.7m</td><td>107</td><td>81.41</td><td><strong>249.81 ms</strong> DS2 / <strong>276.49 ms</strong> v9</td></tr>
@@ -979,17 +1003,10 @@
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-b">Arm B</span></td><td>5.26</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td>Neon</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-pass">PASS</td><td>50.5m</td><td>144</td><td>42.48</td><td><strong>97.24 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td>Opus 5.5</td><td><span class="arm-tag arm-c">Arm C</span></td><td>31.17</td><td class="st-queue">PAUSED (Resets in 95h17m)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="live-log"><strong>Recent seed-experiment log:</strong>
-[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)
-[2026-12-07 20:51:57 JST] WINDOW 1 c17-neon-arm-c ended: rc=0, status=frozen
-[2026-12-07 20:51:58 JST]   L1 c17-neon-arm-c-v4r4: starting pilot_round --spec c17-neon-arm-c-v4r4.json
-[2026-12-07 20:57:48 JST]   L1 c17-neon-arm-c-v4r4: finished rc=0
-[2026-12-07 20:57:48 JST] COMPLETED c17-neon-arm-c in 50.5m
-[2026-12-07 20:57:49 JST] DEFER c17-opus-arm-c: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)
-[2026-12-07 20:57:49 JST] === ALL UNBLOCKED ARMS COMPLETE (4 arms deferred on model quota-hold) ===</div>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   </section>
   <!-- LIVE-MONITOR-END -->

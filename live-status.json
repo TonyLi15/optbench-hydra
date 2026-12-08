@@ -1,161 +1,269 @@
 {
-  "updated_jst": "2026-12-08 12:38 JST",
-  "queue_status": "partial-quota-hold",
-  "done_count": 4,
-  "total_count": 4,
-  "paused_count": 4,
-  "gpu1": "0% util \u00b7 35\u00b0C \u00b7 14 W \u00b7 2 MiB",
-  "active_arm": null,
-  "env_queue": [
-    {
-      "case": "case-19",
-      "condition": "Clean Re-run (profiler=none)",
-      "status": "PASS",
-      "events": 279,
-      "cci": 42.0,
-      "sloc": 1130,
-      "l1_html": "<strong>115.34 ms</strong> v4-r4"
-    },
-    {
-      "case": "case-01",
-      "condition": "Profiler (ncu+nsys stated)",
-      "status": "PASS",
-      "events": 111,
-      "cci": 62.52,
-      "sloc": 1217,
-      "l1_html": "<strong>262.01 ms</strong> DS2 / <strong>285.56 ms</strong> v9"
-    },
-    {
-      "case": "case-17",
-      "condition": "Profiler (ncu+nsys stated)",
-      "status": "PASS",
-      "events": 312,
-      "cci": 73.06,
-      "sloc": 1721,
-      "l1_html": "<strong>42.16 ms</strong> v4-r4"
-    }
-  ],
-  "arms": [
-    {
-      "arm_id": "c01-neon-arm-b",
-      "case": "case-01",
-      "model": "Neon",
-      "arm": "Arm B",
-      "seed_cci": 4.43,
-      "status": "done",
-      "elapsed_sec": 2203.1,
-      "steps": 107,
-      "live_cci": 81.41,
-      "live_sloc": 1301,
-      "l1_pass": true,
-      "l1_html": "<strong>249.81 ms</strong> DS2 / <strong>276.49 ms</strong> v9"
-    },
-    {
-      "arm_id": "c01-opus-arm-b",
-      "case": "case-01",
-      "model": "Opus 5.5",
-      "arm": "Arm B",
-      "seed_cci": 4.43,
-      "status": "quota-hold",
-      "elapsed_sec": 1795.0,
-      "steps": 200,
-      "live_cci": 23.25,
-      "live_sloc": 515,
-      "l1_pass": null,
-      "l1_html": null
-    },
-    {
-      "arm_id": "c01-neon-arm-c",
-      "case": "case-01",
-      "model": "Neon",
-      "arm": "Arm C",
-      "seed_cci": 40.3,
-      "status": "done",
-      "elapsed_sec": 2202.3,
-      "steps": 116,
-      "live_cci": 83.62,
-      "live_sloc": 1562,
-      "l1_pass": true,
-      "l1_html": "<strong>258.59 ms</strong> DS2 / <strong>266.16 ms</strong> v9"
-    },
-    {
-      "arm_id": "c01-opus-arm-c",
-      "case": "case-01",
-      "model": "Opus 5.5",
-      "arm": "Arm C",
-      "seed_cci": 40.3,
-      "status": "quota-hold",
-      "elapsed_sec": null,
-      "steps": null,
-      "live_cci": null,
-      "live_sloc": null,
-      "l1_pass": null,
-      "l1_html": null
-    },
-    {
-      "arm_id": "c17-neon-arm-b",
-      "case": "case-17",
-      "model": "Neon",
-      "arm": "Arm B",
-      "seed_cci": 5.26,
-      "status": "done",
-      "elapsed_sec": 3683.8,
-      "steps": 150,
-      "live_cci": 76.23,
-      "live_sloc": 1308,
-      "l1_pass": true,
-      "l1_html": "<strong>71.32 ms</strong> v4-r4"
-    },
-    {
-      "arm_id": "c17-opus-arm-b",
-      "case": "case-17",
-      "model": "Opus 5.5",
-      "arm": "Arm B",
-      "seed_cci": 5.26,
-      "status": "quota-hold",
-      "elapsed_sec": null,
-      "steps": null,
-      "live_cci": null,
-      "live_sloc": null,
-      "l1_pass": null,
-      "l1_html": null
-    },
-    {
-      "arm_id": "c17-neon-arm-c",
-      "case": "case-17",
-      "model": "Neon",
-      "arm": "Arm C",
-      "seed_cci": 31.17,
-      "status": "done",
-      "elapsed_sec": 3030.5,
-      "steps": 144,
-      "live_cci": 42.48,
-      "live_sloc": 958,
-      "l1_pass": true,
-      "l1_html": "<strong>97.24 ms</strong> v4-r4"
-    },
-    {
-      "arm_id": "c17-opus-arm-c",
-      "case": "case-17",
-      "model": "Opus 5.5",
-      "arm": "Arm C",
-      "seed_cci": 31.17,
-      "status": "quota-hold",
-      "elapsed_sec": null,
-      "steps": null,
-      "live_cci": null,
-      "live_sloc": null,
-      "l1_pass": null,
-      "l1_html": null
-    }
-  ],
-  "log_tail": [
-    "[2026-12-07 20:01:29 JST] LAUNCH c17-neon-arm-c window 1 (--run-prepared)",
-    "[2026-12-07 20:51:57 JST] WINDOW 1 c17-neon-arm-c ended: rc=0, status=frozen",
-    "[2026-12-07 20:51:58 JST]   L1 c17-neon-arm-c-v4r4: starting pilot_round --spec c17-neon-arm-c-v4r4.json",
-    "[2026-12-07 20:57:48 JST]   L1 c17-neon-arm-c-v4r4: finished rc=0",
-    "[2026-12-07 20:57:48 JST] COMPLETED c17-neon-arm-c in 50.5m",
-    "[2026-12-07 20:57:49 JST] DEFER c17-opus-arm-c: model claude-opus-5-5-high on quota-hold (Resets in 95h17m)",
-    "[2026-12-07 20:57:49 JST] === ALL UNBLOCKED ARMS COMPLETE (4 arms deferred on model quota-hold) ==="
-  ]
+  "updated_jst": "2026-12-08 14:38 JST",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "fv_experiment": {
+    "status": "running",
+    "done_count": 0,
+    "total_count": 12,
+    "active_arm": "case-17 \u00b7 Arm 1: Sanitizer",
+    "arms": [
+      {
+        "arm_id": "c17-fv-sanitizer",
+        "case": "case-17",
+        "arm_kind": "sanitizer",
+        "arm_label": "Arm 1: Sanitizer",
+        "status": "preparing",
+        "elapsed_sec": 13.470011711120605,
+        "events": null,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 0,
+          "read_fv_md": false
+        },
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c17-fv-z3",
+        "case": "case-17",
+        "arm_kind": "z3",
+        "arm_label": "Arm 2: Z3 SMT",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c17-fv-lean-opt",
+        "case": "case-17",
+        "arm_kind": "lean-opt",
+        "arm_label": "Arm 3a: Lean 4 (opt)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c17-fv-lean-req",
+        "case": "case-17",
+        "arm_kind": "lean-req",
+        "arm_label": "Arm 3b: Lean 4 (req)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c19-fv-sanitizer",
+        "case": "case-19",
+        "arm_kind": "sanitizer",
+        "arm_label": "Arm 1: Sanitizer",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c19-fv-z3",
+        "case": "case-19",
+        "arm_kind": "z3",
+        "arm_label": "Arm 2: Z3 SMT",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c19-fv-lean-opt",
+        "case": "case-19",
+        "arm_kind": "lean-opt",
+        "arm_label": "Arm 3a: Lean 4 (opt)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c19-fv-lean-req",
+        "case": "case-19",
+        "arm_kind": "lean-req",
+        "arm_label": "Arm 3b: Lean 4 (req)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c01-fv-sanitizer",
+        "case": "case-01",
+        "arm_kind": "sanitizer",
+        "arm_label": "Arm 1: Sanitizer",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c01-fv-z3",
+        "case": "case-01",
+        "arm_kind": "z3",
+        "arm_label": "Arm 2: Z3 SMT",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c01-fv-lean-opt",
+        "case": "case-01",
+        "arm_kind": "lean-opt",
+        "arm_label": "Arm 3a: Lean 4 (opt)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c01-fv-lean-req",
+        "case": "case-01",
+        "arm_kind": "lean-req",
+        "arm_label": "Arm 3b: Lean 4 (req)",
+        "status": "queued",
+        "elapsed_sec": null,
+        "events": null,
+        "fv_calls": null,
+        "live_cci": null,
+        "live_sloc": null,
+        "l1_pass": null,
+        "l1_html": null
+      }
+    ],
+    "log_tail": [
+      "[2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
+      "[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)"
+    ]
+  },
+  "seed_experiment": {
+    "done_count": 4,
+    "total_count": 4,
+    "paused_count": 4,
+    "arms": [
+      {
+        "arm_id": "c01-neon-arm-b",
+        "case": "case-01",
+        "model": "Neon",
+        "arm": "Arm B",
+        "status": "done",
+        "l1_pass": true,
+        "l1_html": "<strong>249.81 ms</strong> DS2 / <strong>276.49 ms</strong> v9"
+      },
+      {
+        "arm_id": "c01-opus-arm-b",
+        "case": "case-01",
+        "model": "Opus 5.5",
+        "arm": "Arm B",
+        "status": "quota-hold",
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c01-neon-arm-c",
+        "case": "case-01",
+        "model": "Neon",
+        "arm": "Arm C",
+        "status": "done",
+        "l1_pass": true,
+        "l1_html": "<strong>258.59 ms</strong> DS2 / <strong>266.16 ms</strong> v9"
+      },
+      {
+        "arm_id": "c01-opus-arm-c",
+        "case": "case-01",
+        "model": "Opus 5.5",
+        "arm": "Arm C",
+        "status": "quota-hold",
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c17-neon-arm-b",
+        "case": "case-17",
+        "model": "Neon",
+        "arm": "Arm B",
+        "status": "done",
+        "l1_pass": true,
+        "l1_html": "<strong>71.32 ms</strong> v4-r4"
+      },
+      {
+        "arm_id": "c17-opus-arm-b",
+        "case": "case-17",
+        "model": "Opus 5.5",
+        "arm": "Arm B",
+        "status": "quota-hold",
+        "l1_pass": null,
+        "l1_html": null
+      },
+      {
+        "arm_id": "c17-neon-arm-c",
+        "case": "case-17",
+        "model": "Neon",
+        "arm": "Arm C",
+        "status": "done",
+        "l1_pass": true,
+        "l1_html": "<strong>97.24 ms</strong> v4-r4"
+      },
+      {
+        "arm_id": "c17-opus-arm-c",
+        "case": "case-17",
+        "model": "Opus 5.5",
+        "arm": "Arm C",
+        "status": "quota-hold",
+        "l1_pass": null,
+        "l1_html": null
+      }
+    ]
+  }
 }
