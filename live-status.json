@@ -1,5 +1,5 @@
 {
-  "updated_jst": "2026-12-08 21:22 JST",
+  "updated_jst": "2026-12-08 21:37 JST",
   "gpu1": "100% util \u00b7 55\u00b0C \u00b7 102 W \u00b7 626 MiB",
   "fv_experiment": {
     "status": "running",
@@ -53,7 +53,7 @@
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
         "status": "running",
-        "elapsed_sec": 4820.45499753952,
+        "elapsed_sec": 5721.613412618637,
         "events": 61,
         "fv_calls": {
           "sanitizer": 0,
