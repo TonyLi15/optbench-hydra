@@ -917,7 +917,7 @@
           <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-08 15:22 JST</span>
+          <span id="live-updated">Updated 2026-12-08 15:37 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
@@ -925,8 +925,8 @@
       <div class="live-kpis">
         <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">0 / 12 FV arms (0%)</span></div>
         <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-17 · Arm 1: Sanitizer</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 64.66 · 1371 SLOC · 122 ev · FV(san:1 · ptx:14)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 32°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 65.71 · 1446 SLOC · 174 ev · FV(san:3 · ptx:14)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 41°C · 15 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
@@ -951,7 +951,7 @@
           </thead>
           <tbody>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>53.7m</td><td>145</td><td>0</td><td>35.50 (1067)</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
-            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">RUNNING</td><td>44.9m</td><td>122</td><td>san:1 · ptx:14</td><td>64.66 (1371)</td><td>&mdash;</td></tr>
+            <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">VERIFYING</td><td>55.7m</td><td>174</td><td>san:3 · ptx:14</td><td>65.71 (1446)</td><td><em>verifying…</em></td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
@@ -972,7 +972,10 @@
 [2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===
 [2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)
 [2026-12-08 14:38:19 JST] INJECTED c17-fv-sanitizer: fv=sanitizer (already=False)
-[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)</div>
+[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)
+[2026-12-08 15:33:42 JST] WINDOW 1 c17-fv-sanitizer ended: rc=0, status=frozen
+[2026-12-08 15:33:46 JST] ARCHIVED c17-fv-sanitizer: calls={&#x27;sanitizer&#x27;: 3, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 0, &#x27;ptx&#x27;: 14, &#x27;read_fv_md&#x27;: True}, saved=[&#x27;FV_TOOLS.md&#x27;], lean=0
+[2026-12-08 15:33:47 JST]   L1 c17-fv-sanitizer-v4r4: starting pilot_round --spec c17-fv-sanitizer-v4r4.json</div>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)

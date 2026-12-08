@@ -1,8 +1,8 @@
 {
-  "updated_jst": "2026-12-08 15:22 JST",
-  "gpu1": "0% util \u00b7 32\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-08 15:37 JST",
+  "gpu1": "0% util \u00b7 41\u00b0C \u00b7 15 W \u00b7 2 MiB",
   "fv_experiment": {
-    "status": "running",
+    "status": "verifying",
     "done_count": 0,
     "total_count": 12,
     "active_arm": "case-17 \u00b7 Arm 1: Sanitizer",
@@ -12,18 +12,18 @@
         "case": "case-17",
         "arm_kind": "sanitizer",
         "arm_label": "Arm 1: Sanitizer",
-        "status": "running",
-        "elapsed_sec": 2691.4249517917633,
-        "events": 122,
+        "status": "verifying",
+        "elapsed_sec": 3344.2,
+        "events": 174,
         "fv_calls": {
-          "sanitizer": 1,
+          "sanitizer": 3,
           "z3": 0,
           "lean": 0,
           "ptx": 14,
           "read_fv_md": true
         },
-        "live_cci": 64.66,
-        "live_sloc": 1371,
+        "live_cci": 65.71,
+        "live_sloc": 1446,
         "l1_pass": null,
         "l1_html": null
       },
@@ -186,7 +186,10 @@
       "[2026-12-08 14:37:57 JST] === STARTING/RESUMING exp-fv-trajectory-v1 (12 ARMS) ON GPU 1 ===",
       "[2026-12-08 14:37:58 JST] PREPARE c17-fv-sanitizer (case-17, gemini-4-neon-high, fv=sanitizer)",
       "[2026-12-08 14:38:19 JST] INJECTED c17-fv-sanitizer: fv=sanitizer (already=False)",
-      "[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)"
+      "[2026-12-08 14:38:20 JST] LAUNCH c17-fv-sanitizer window 1 (--run-prepared)",
+      "[2026-12-08 15:33:42 JST] WINDOW 1 c17-fv-sanitizer ended: rc=0, status=frozen",
+      "[2026-12-08 15:33:46 JST] ARCHIVED c17-fv-sanitizer: calls={'sanitizer': 3, 'z3': 0, 'lean': 0, 'ptx': 14, 'read_fv_md': True}, saved=['FV_TOOLS.md'], lean=0",
+      "[2026-12-08 15:33:47 JST]   L1 c17-fv-sanitizer-v4r4: starting pilot_round --spec c17-fv-sanitizer-v4r4.json"
     ]
   },
   "seed_experiment": {
