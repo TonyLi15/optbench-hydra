@@ -925,20 +925,20 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (10/12 FV)</span>
+          <span class="live-pill running"><span class="live-dot"></span>LIVE ON GPU 1 (11/12 FV)</span>
           <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 05:07 JST</span>
+          <span id="live-updated">Updated 2026-12-09 05:22 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:83%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:92%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">10 / 12 FV arms (83%)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-01 · Arm 3a: Lean 4 (opt)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 78.01 · 1256 SLOC · 105 ev · FV(lean:4 · ptx:14)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 38°C · 15 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">11 / 12 FV arms (92%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">case-01 · Arm 3b: Lean 4 (req)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">34 ev · FV(ptx:7)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">11% util · 34°C · 222 W · 1728 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
@@ -975,19 +975,19 @@
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>43.5m</td><td>138</td><td>0</td><td>88.20 (1696)</td><td><strong>235.75 ms</strong> DS2 / <strong>260.77 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-pass">PASS</td><td>24.7m</td><td>102</td><td>san:2 · ptx:10</td><td>66.77 (1202)</td><td><strong>241.19 ms</strong> DS2 / <strong>269.31 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-pass">PASS</td><td>32.7m</td><td>121</td><td>z3:3 · ptx:22</td><td>61.16 (1361)</td><td><strong>240.07 ms</strong> DS2 / <strong>268.98 ms</strong> v9</td></tr>
-            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-run">RUNNING</td><td>31.5m</td><td>105</td><td>lean:4 · ptx:14</td><td>78.01 (1256)</td><td>&mdash;</td></tr>
-            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-pass">PASS</td><td>31.6m</td><td>106</td><td>lean:4 · ptx:14</td><td>78.01 (1256)</td><td><strong>238.40 ms</strong> DS2 / <strong>266.31 ms</strong> v9</td></tr>
+            <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-run">RUNNING</td><td>9.5m</td><td>34</td><td>ptx:7</td><td>&mdash;</td><td>&mdash;</td></tr>
           </tbody>
         </table>
       </div>
       <div class="live-log"><strong>Recent Formal Verification queue log:</strong>
-[2026-12-09 04:33:39 JST]   L1 c01-fv-z3-real: finished rc=0
-[2026-12-09 04:33:39 JST]   L1 c01-fv-z3-v9: starting pilot_round --spec c01-fv-z3-v9.json
-[2026-12-09 04:36:16 JST]   L1 c01-fv-z3-v9: finished rc=0
-[2026-12-09 04:36:16 JST] COMPLETED c01-fv-z3 in 32.7m
-[2026-12-09 04:36:17 JST] PREPARE c01-fv-lean-opt (case-01, gemini-4-neon-high, fv=lean-opt)
-[2026-12-09 04:36:49 JST] INJECTED c01-fv-lean-opt: fv=lean-opt (already=False)
-[2026-12-09 04:36:50 JST] LAUNCH c01-fv-lean-opt window 1 (--run-prepared)</div>
+[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-real: finished rc=0
+[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-v9: starting pilot_round --spec c01-fv-lean-opt-v9.json
+[2026-12-09 05:13:19 JST]   L1 c01-fv-lean-opt-v9: finished rc=0
+[2026-12-09 05:13:19 JST] COMPLETED c01-fv-lean-opt in 31.6m
+[2026-12-09 05:13:19 JST] PREPARE c01-fv-lean-req (case-01, gemini-4-neon-high, fv=lean-req)
+[2026-12-09 05:14:10 JST] INJECTED c01-fv-lean-req: fv=lean-req (already=False)
+[2026-12-09 05:14:11 JST] LAUNCH c01-fv-lean-req window 1 (--run-prepared)</div>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)

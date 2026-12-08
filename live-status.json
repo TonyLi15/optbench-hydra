@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 05:07 JST",
-  "gpu1": "0% util \u00b7 38\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 05:22 JST",
+  "gpu1": "11% util \u00b7 34\u00b0C \u00b7 222 W \u00b7 1728 MiB",
   "fv_experiment": {
     "status": "running",
-    "done_count": 10,
+    "done_count": 11,
     "total_count": 12,
-    "active_arm": "case-01 \u00b7 Arm 3a: Lean 4 (opt)",
+    "active_arm": "case-01 \u00b7 Arm 3b: Lean 4 (req)",
     "arms": [
       {
         "arm_id": "c17-fv-sanitizer",
@@ -212,9 +212,9 @@
         "case": "case-01",
         "arm_kind": "lean-opt",
         "arm_label": "Arm 3a: Lean 4 (opt)",
-        "status": "running",
-        "elapsed_sec": 1889.5628070831299,
-        "events": 105,
+        "status": "done",
+        "elapsed_sec": 1898.4,
+        "events": 106,
         "fv_calls": {
           "sanitizer": 0,
           "z3": 0,
@@ -224,18 +224,24 @@
         },
         "live_cci": 78.01,
         "live_sloc": 1256,
-        "l1_pass": null,
-        "l1_html": null
+        "l1_pass": true,
+        "l1_html": "<strong>238.40 ms</strong> DS2 / <strong>266.31 ms</strong> v9"
       },
       {
         "arm_id": "c01-fv-lean-req",
         "case": "case-01",
         "arm_kind": "lean-req",
         "arm_label": "Arm 3b: Lean 4 (req)",
-        "status": "queued",
-        "elapsed_sec": null,
-        "events": null,
-        "fv_calls": null,
+        "status": "running",
+        "elapsed_sec": 567.1851525306702,
+        "events": 34,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 7,
+          "read_fv_md": true
+        },
         "live_cci": null,
         "live_sloc": null,
         "l1_pass": null,
@@ -243,13 +249,13 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 04:33:39 JST]   L1 c01-fv-z3-real: finished rc=0",
-      "[2026-12-09 04:33:39 JST]   L1 c01-fv-z3-v9: starting pilot_round --spec c01-fv-z3-v9.json",
-      "[2026-12-09 04:36:16 JST]   L1 c01-fv-z3-v9: finished rc=0",
-      "[2026-12-09 04:36:16 JST] COMPLETED c01-fv-z3 in 32.7m",
-      "[2026-12-09 04:36:17 JST] PREPARE c01-fv-lean-opt (case-01, gemini-4-neon-high, fv=lean-opt)",
-      "[2026-12-09 04:36:49 JST] INJECTED c01-fv-lean-opt: fv=lean-opt (already=False)",
-      "[2026-12-09 04:36:50 JST] LAUNCH c01-fv-lean-opt window 1 (--run-prepared)"
+      "[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-real: finished rc=0",
+      "[2026-12-09 05:10:39 JST]   L1 c01-fv-lean-opt-v9: starting pilot_round --spec c01-fv-lean-opt-v9.json",
+      "[2026-12-09 05:13:19 JST]   L1 c01-fv-lean-opt-v9: finished rc=0",
+      "[2026-12-09 05:13:19 JST] COMPLETED c01-fv-lean-opt in 31.6m",
+      "[2026-12-09 05:13:19 JST] PREPARE c01-fv-lean-req (case-01, gemini-4-neon-high, fv=lean-req)",
+      "[2026-12-09 05:14:10 JST] INJECTED c01-fv-lean-req: fv=lean-req (already=False)",
+      "[2026-12-09 05:14:11 JST] LAUNCH c01-fv-lean-req window 1 (--run-prepared)"
     ]
   },
   "seed_experiment": {
