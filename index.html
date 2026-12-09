@@ -929,7 +929,7 @@
           <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 05:51 JST</span>
+          <span id="live-updated">Updated 2026-12-09 14:36 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
@@ -938,7 +938,7 @@
         <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">12 / 12 FV arms (100%)</span></div>
         <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">All 12 FV arms verified</span></div>
         <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Ready for analysis</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 30°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
@@ -2341,6 +2341,65 @@
       <code>case-17</code> (<code>nussinov</code>, irregular DP), <code>case-19</code> (<code>seidel-2d</code>, 3D polyhedral stencil), and <code>case-01</code> (<code>floyd-warshall</code>, canonical compute-bound control).
     </p>
 
+    <div id="fv-primer" style="margin:1.25rem 0 1.55rem;padding:1rem 1.15rem;border:1px solid #000000;border-radius:2px;background:#ffffff">
+      <h3 style="margin-top:0">Foundations: Formal Verification (FV), Lean 4, and PTX</h3>
+      <p class="prose" style="font-size:0.9rem;margin-bottom:0.85rem">
+        Standard unit tests only check a handful of sample inputs. In GPU kernel optimization&mdash;where subtle off-by-one strides, shared-memory bank conflicts, warp-level data races, or divergent barriers can silently corrupt hidden test sizes or hang the device&mdash;agents can draw on three distinct layers of verification alongside low-level PTX inspection:
+      </p>
+      <div class="njs-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:0.75rem 0 1rem">
+        <div class="njs-card" style="background:#f9fafb">
+          <div class="njs-num" style="font-size:1.05rem">1. Formal Verification (FV)</div>
+          <div class="njs-label">
+            Methods that mechanically check safety or mathematical correctness rather than relying on spot-check testing alone. Our experiment spans the three main rungs:
+            <ul style="margin:0.4rem 0 0;padding-left:1.1rem">
+              <li><strong>Dynamic GPU Sanitizer (<code>compute-sanitizer</code>):</strong> Hardware-level binary instrumentation catching out-of-bounds accesses (<code>memcheck</code>), shared-memory races (<code>racecheck</code>), uninitialized reads (<code>initcheck</code>), and divergent barriers (<code>synccheck</code>) on real runs&mdash;zero manual modeling.</li>
+              <li><strong>SMT Solver (<code>Z3</code>):</strong> Push-button Satisfiability Modulo Theories solver over bitvectors and integer arithmetic; automatically proves finite-domain invariants or produces exact counterexamples.</li>
+              <li><strong>Theorem Prover (<code>Lean 4</code>):</strong> Machine-checked universal mathematical proofs (for <em>all</em> sizes <em>N</em>, tile shapes, and schedules).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="njs-card" style="background:#f5f3ff">
+          <div class="njs-num" style="font-size:1.05rem;color:#5b21b6">2. What Is Lean 4?</div>
+          <div class="njs-label">
+            A dependently typed functional language and interactive proof assistant whose small trusted kernel verifies every logical step. Built-in decision procedures such as <code>omega</code> (linear integer arithmetic) and <code>bv_decide</code> (bitvectors via CaDiCaL) automate dense index algebra.
+            <ul style="margin:0.4rem 0 0;padding-left:1.1rem">
+              <li><strong>Zero <code>sorry</code>, zero custom <code>axiom</code>:</strong> <code>sorry</code> skips a proof and custom axioms assert unproven facts; our independent audit enforces <code>lean_rc = 0</code> with neither present.</li>
+              <li><strong>Modeling boundary:</strong> Lean 4 certifies the <em>mathematical model</em> of an algorithm (e.g., unimodular skewing, dependency bounds, swizzle bijections, queue progress)&mdash;not raw compiled GPU machine code. It complements, rather than replaces, hardware execution tests.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="njs-card" style="background:var(--njs-mint-wash)">
+          <div class="njs-num" style="font-size:1.05rem">3. What Is PTX?</div>
+          <div class="njs-label">
+            <strong>Parallel Thread Execution (PTX)</strong> is NVIDIA&rsquo;s virtual GPU instruction set architecture sitting between CUDA C++ and hardware-specific machine code (<code>SASS</code> for Blackwell <code>sm_120</code>):
+            <div class="mono" style="margin:0.45rem 0;padding:0.3rem 0.45rem;background:#ffffff;border:1px solid var(--rule);font-size:0.76rem">CUDA C++ &rarr; nvcc &rarr; PTX (virtual ISA) &rarr; ptxas &rarr; SASS (sm_120)</div>
+            Inspecting PTX/SASS via <code>ptxas -v</code> and <code>cuobjdump</code> lets an agent verify register pressure, local-memory spills, vectorized shared-memory ops (<code>LDS.64</code>/<code>STS.64</code>), and Blackwell DPX/SIMD instructions (<code>vimin3</code>/<code>vimax3</code>, <code>int16x2</code>) offline&mdash;bridging high-level math proofs to low-level silicon execution.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin:0.5rem 0 0">
+        <table class="booktabs" style="font-size:0.84rem">
+          <thead>
+            <tr>
+              <th>Tool / Layer</th>
+              <th>Class</th>
+              <th>What It Checks</th>
+              <th>Manual Modeling?</th>
+              <th>Guarantee Scope</th>
+              <th>Best Workload Fit (Observed)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>compute-sanitizer</code></td><td>Dynamic FV</td><td>OOB memory, shared-mem races, uninit reads, warp barrier bugs</td><td>None (runs real binary)</td><td>Executed paths on tested inputs</td><td>Irregular bit-packed DP (<code>case-17</code>: <strong>1.87&times;</strong>)</td></tr>
+            <tr><td><code>Z3</code> (SMT)</td><td>Automated Static FV</td><td>Index bounds, bitvector overflow, stride/tile equivalence</td><td>Light (Python/SMT script)</td><td>Exhaustive over modeled domain</td><td>Quick sanity checks &amp; counterexamples (<code>case-19</code>: 1.30&times;)</td></tr>
+            <tr><td><code>Lean 4</code></td><td>Interactive Theorem Prover</td><td>Universal schedule legality, deadlock freedom, bank-conflict &amp; DP invariants</td><td>Moderate (<code>proof.lean</code>)</td><td>All parameters <em>N</em> within math model</td><td>Polyhedral 3D space-time tiling (<code>case-19</code>: <strong>2.23&times;</strong>)</td></tr>
+            <tr><td><code>PTX / SASS</code></td><td>Compiler IR / ISA Inspection</td><td>Register count, spills, instruction mix, vectorized <code>LDS/STS</code>, DPX ops</td><td>None (<code>nvcc</code>/<code>cuobjdump</code>)</td><td>Actual emitted GPU instructions</td><td>All CUDA workloads (complements every FV arm)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="njs-grid">
       <div class="njs-card">
         <div class="njs-num">2.23&times; &amp; 1.87&times;</div>
@@ -2427,6 +2486,15 @@
         </tbody>
       </table>
     </div>
+
+    <h3>Key Mechanistic Findings</h3>
+    <ul class="prose" style="padding-left:1.25rem;margin-top:0.35rem">
+      <li><strong>Workload &times; Verifier Matching beats any single tool:</strong> Dynamic hardware checking (<code>compute-sanitizer</code>) delivered the all-time record on irregular bit-packed DP (<code>case-17</code>: <strong>41.65 ms, 1.87&times;</strong>), where subtle pointer/shared-memory bugs are best caught directly on silicon. By contrast, guided <code>Lean 4</code> dominated 3D polyhedral space-time tiling (<code>case-19</code>: <strong>51.63 ms, 2.23&times;</strong>), where proving mathematical invariants (unimodular skewing, Sperner&rsquo;s &le;3 tile-dependency bound, persistent-queue deadlock freedom, and odd-stride <code>LDS.64</code> zero bank conflicts) unlocked a dramatically cleaner and faster architecture.</li>
+      <li><strong>Negative proof-time tax:</strong> Contrary to the intuition that writing machine-checked proofs wastes agent budget, guided <code>Lean 4</code> (Arm 3b) cut total wall-clock time by <strong>55%</strong> on <code>case-19</code> (<code>37.4m</code> vs <code>83.5m</code>) and <strong>36%</strong> on <code>case-01</code> (<code>27.9m</code> vs <code>43.5m</code>) while producing <strong>61 zero-<code>sorry</code> theorems</strong>. Up-front formalization eliminated dead-end trial-and-error debug loops.</li>
+      <li><strong>Two opposite trajectory dynamics:</strong> Formal tools did not push complexity in a single direction. On <code>case-17</code>, verification triggered <em>Boldness Release</em> (<code>CCI 35.5 &rarr; 65.7 / 66.7</code>), giving the agent confidence to build complex telescoping <code>int16x2</code> DPX + CUDA Graph kernels. On <code>case-19</code>, Lean 4 triggered <em>Proof-Guided Simplification</em> (<code>CCI 42.0 &rarr; 27.4</code>, <code>1,130 &rarr; 766 SLOC</code>), pruning unnecessary synchronization and buffers down to a minimal provably safe persistent queue.</li>
+      <li><strong>Spontaneous adoption &amp; 100% safety correlation:</strong> In optional arms, Neon voluntarily invoked its FV tool in <strong>8/9</strong> runs (<code>3/3</code> Sanitizer, <code>3/3</code> Lean 4, <code>2/3</code> Z3). Every run that invoked any FV tool (<strong>11/11</strong>) passed Level-1 cleanly with zero deadlocks; the sole run that ignored its tool (<code>c17-fv-z3</code>, <code>z3:0</code>) hung GPU 1 in a divergent <code>__syncwarp()</code> inside a prototype kernel.</li>
+      <li><strong>PTX inspection and the modeling boundary:</strong> Across all 12 arms, the agent paired FV with heavy PTX/SASS inspection (<code>5&ndash;22</code> calls per run). Notice that <code>c19-fv-lean-req</code> needed the fewest PTX checks (<code>ptx:5</code>) alongside the most Lean checks (<code>lean:7</code>): proving the shared-memory stride algebra in Lean 4 directly guaranteed conflict-free <code>LDS.64</code>/<code>STS.64</code> codegen, while PTX verified that <code>ptxas</code> emitted the intended instructions without spills.</li>
+    </ul>
   </section>
 
   <section id="pipeline">
