@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 18:08 JST",
-  "gpu1": "0% util \u00b7 35\u00b0C \u00b7 15 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 18:49 JST",
+  "gpu1": "100% util \u00b7 57\u00b0C \u00b7 102 W \u00b7 564 MiB",
   "standalone_fv_experiment": {
     "status": "running",
-    "done_count": 3,
+    "done_count": 4,
     "total_count": 12,
-    "active_arm": "bfs \u00b7 Arm 0: Control",
+    "active_arm": "bfs \u00b7 Arm 1: Sanitizer",
     "arms": [
       {
         "arm_id": "vl-fv-control",
@@ -79,25 +79,31 @@
         "arm_id": "bfs-fv-control",
         "case": "bfs",
         "arm_kind": "control",
-        "status": "running",
-        "verdict": null,
-        "score_ms": null,
-        "elapsed_min": null,
-        "events": 184,
-        "cci": null,
-        "sloc": null,
-        "fv_calls": {},
+        "status": "done",
+        "verdict": "pass",
+        "score_ms": 5.9178,
+        "elapsed_min": 40.6,
+        "events": 443,
+        "cci": 47.58,
+        "sloc": 1188,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 106,
+          "read_fv_md": false
+        },
         "lean_checks": []
       },
       {
         "arm_id": "bfs-fv-sanitizer",
         "case": "bfs",
         "arm_kind": "sanitizer",
-        "status": "queued",
+        "status": "running",
         "verdict": null,
         "score_ms": null,
         "elapsed_min": null,
-        "events": null,
+        "events": 59,
         "cci": null,
         "sloc": null,
         "fv_calls": {},
@@ -203,14 +209,14 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 16:34:33 JST]   FINISHED vl-fv-lean-req: rc=0 elapsed=15.0m events=288 SLOC=820 CCI=46.75 calls={'sanitizer': 0, 'z3': 0, 'lean': 23, 'ptx': 180, 'read_fv_md': True} lean_checks=1",
-      "[2026-12-09 16:34:33 JST]   VERIFY vl-fv-lean-req via verify_vl.py on GPU 1",
-      "[2026-12-09 16:34:48 JST]   RECORDED vl-fv-lean-req: verdict=pass score_ms=0.0939 lean=[{'file': 'proof.lean', 'lines': 454, 'theorems': 25, 'clean': True, 'rc': 0}]",
-      "[2026-12-09 16:34:48 JST] === QUEUE RUN ENDED (partial) ===",
       "[2026-12-09 17:38:30 JST] SKIP vl-fv-control (already done)",
       "[2026-12-09 17:38:30 JST] SKIP vl-fv-z3 (already done)",
       "[2026-12-09 17:38:30 JST] SKIP vl-fv-lean-req (already done)",
-      "[2026-12-09 17:38:30 JST] PREPARE bfs-fv-control (bfs, gemini-4-neon-high, fv=control, gpu_author=True)"
+      "[2026-12-09 17:38:30 JST] PREPARE bfs-fv-control (bfs, gemini-4-neon-high, fv=control, gpu_author=True)",
+      "[2026-12-09 18:19:06 JST]   FINISHED bfs-fv-control: rc=0 elapsed=40.6m events=443 SLOC=1188 CCI=47.58 calls={'sanitizer': 0, 'z3': 0, 'lean': 0, 'ptx': 106, 'read_fv_md': False} lean_checks=0",
+      "[2026-12-09 18:19:07 JST]   VERIFY bfs-fv-control via standalone common/verify.py (bfs) on GPU 1",
+      "[2026-12-09 18:24:27 JST]   RECORDED bfs-fv-control: verdict=pass score_ms=5.9178 lean=[]",
+      "[2026-12-09 18:24:27 JST] PREPARE bfs-fv-sanitizer (bfs, gemini-4-neon-high, fv=sanitizer, gpu_author=True)"
     ]
   },
   "fv_experiment": {
