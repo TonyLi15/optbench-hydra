@@ -929,7 +929,7 @@
           <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 14:36 JST</span>
+          <span id="live-updated">Updated 2026-12-09 14:52 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
@@ -1907,10 +1907,10 @@
   <section id="trajectory-explorer">
     <h2>Interactive Optimization Trajectory Explorer</h2>
     <p class="prose">
-      Inspect the <strong>exact step-by-step optimization path</strong> taken by each model across 14 recorded GPU trials.
+      Inspect the <strong>exact step-by-step optimization path</strong> taken by each model across <strong>32 recorded GPU trials</strong> (26 PolyBench / Seed / Profiler / FV arms + all 6 Standalone GPU apps).
       Compare any two runs side-by-side across three synchronized tracks: <strong>(1) Code Complexity <code>CCI</code></strong>,
       <strong>(2) Self-Benchmarked Throughput (<code>T/s</code> / <code>TB/s</code>)</strong>, and
-      <strong>(3) Color-Coded Action Swimlane</strong> (Read, Scratch Prototype, Edit <code>solution.cu</code>, Benchmark, Profile <code>ncu</code>/<code>nsys</code>, Error, Reasoning).
+      <strong>(3) Color-Coded Action Swimlane</strong> (Read, Scratch Prototype, Edit <code>solution.cu</code>, Benchmark, Profile <code>ncu</code>/<code>nsys</code>, Formal Verify, Error, Reasoning).
       Click/hover the chart or drag the step slider below to inspect any single step or jump between milestones.
     </p>
 
@@ -1919,10 +1919,10 @@
         <button class="tx-preset active" type="button" data-a="c19-fv-lean-req" data-b="c19-neon-rerun">FV Winner (c19): Lean 4 Guided (51.6 ms &middot; 17 thms) vs Clean (115.3 ms)</button>
         <button class="tx-preset" type="button" data-a="c17-fv-sanitizer" data-b="c17-neon-arm-a">FV Winner (c17): Sanitizer (41.7 ms RECORD) vs Clean (78.1 ms)</button>
         <button class="tx-preset" type="button" data-a="c17-fv-lean-req" data-b="c17-fv-z3">FV Contrast (c17): Lean 4 Guided (68.1 ms &middot; 16 thms) vs Z3 (DEADLOCK)</button>
+        <button class="tx-preset" type="button" data-a="standalone-bfs" data-b="standalone-spmv">Standalone Friction: BFS (186m &middot; 61 edits &middot; 2 hangs) vs SpMV (51m &middot; 6 edits)</button>
+        <button class="tx-preset" type="button" data-a="standalone-sw" data-b="standalone-tpch-q3">Standalone Targets: Smith&ndash;Waterman (46 PTX &middot; 3 hangs) vs TPC-H Q3 (CCI 74.2)</button>
         <button class="tx-preset" type="button" data-a="c17-neon-profiler" data-b="c17-neon-arm-c">Nussinov: Profiler (42.2 ms) vs Complex Seed (97.2 ms)</button>
-        <button class="tx-preset" type="button" data-a="c17-neon-arm-b" data-b="c17-neon-arm-a">Nussinov: Simple Seed (71.3 ms) vs Clean (78.1 ms)</button>
         <button class="tx-preset" type="button" data-a="c17-opus-agy" data-b="c17-opus-cc">Nussinov: Opus agy (92.1 ms PASS) vs Opus CC (FAIL)</button>
-        <button class="tx-preset" type="button" data-a="c01-neon-arm-a" data-b="c01-neon-arm-c">Floyd-Warshall: Clean (235.8 ms) vs Complex Seed (258.6 ms)</button>
         <button class="tx-preset" type="button" data-a="c19-opus-cc" data-b="c19-neon-rerun">Seidel-2D: Opus CC (42.5 ms) vs Neon Rerun (115.3 ms)</button>
       </div>
 
@@ -2495,6 +2495,75 @@
       <li><strong>Spontaneous adoption &amp; 100% safety correlation:</strong> In optional arms, Neon voluntarily invoked its FV tool in <strong>8/9</strong> runs (<code>3/3</code> Sanitizer, <code>3/3</code> Lean 4, <code>2/3</code> Z3). Every run that invoked any FV tool (<strong>11/11</strong>) passed Level-1 cleanly with zero deadlocks; the sole run that ignored its tool (<code>c17-fv-z3</code>, <code>z3:0</code>) hung GPU 1 in a divergent <code>__syncwarp()</code> inside a prototype kernel.</li>
       <li><strong>PTX inspection and the modeling boundary:</strong> Across all 12 arms, the agent paired FV with heavy PTX/SASS inspection (<code>5&ndash;22</code> calls per run). Notice that <code>c19-fv-lean-req</code> needed the fewest PTX checks (<code>ptx:5</code>) alongside the most Lean checks (<code>lean:7</code>): proving the shared-memory stride algebra in Lean 4 directly guaranteed conflict-free <code>LDS.64</code>/<code>STS.64</code> codegen, while PTX verified that <code>ptxas</code> emitted the intended instructions without spills.</li>
     </ul>
+  </section>
+
+  <section id="standalone-trace-fv">
+    <h2>Deep Trace Analysis of Standalone GPU Applications &amp; FV Target Diagnosis</h2>
+    <p class="prose">
+      Before extending formal verification beyond PolyBench kernels, we ran a full step-level trace audit on all <strong>6 standalone CUDA applications</strong> (<code>bfs</code>, <code>sw</code>, <code>tpch-q3</code>, <code>tpch-q1</code>, <code>spmv</code>, and <code>version-lookup</code>) and indexed every run into the <a href="#trajectory-explorer">Interactive Trajectory Explorer</a> above (now <strong>32 total runs</strong>).
+      Tracking not only full-file <code>Write</code> calls but also hidden <code>python3</code>-in-<code>Bash</code> source patches, active LLM-vs-tool wait splits, PTX inspections, and audited runtime faults splits the standalone suite cleanly into two contrasting regimes:
+    </p>
+
+    <div class="njs-grid">
+      <div class="njs-card">
+        <div class="njs-num">8 / 8 in Regime B</div>
+        <div class="njs-label"><strong>100% of Real GPU Faults &amp; Hangs</strong> occurred in <code>bfs</code> (1 illegal memory access + 2 hangs), <code>sw</code> (3 hangs), and <code>tpch-q3</code> (1 global/shared address-space CUDA error + 1 hang); <strong>0 / 0</strong> in <code>tpch-q1</code>, <code>spmv</code>, and <code>version-lookup</code></div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">55&ndash;61 vs 6&ndash;9</div>
+        <div class="njs-label"><strong>Hidden Bash/Python Patch Churn</strong> &mdash; Opus patched <code>solution.cu</code> 53&ndash;55&times; via <code>python3</code> heredocs in <code>bfs</code>/<code>sw</code>/<code>tpch-q3</code> (<code>121.5&ndash;186.1m</code> active) vs only <code>6&ndash;9</code> total edits on <code>spmv</code>/<code>tpch-q1</code> (<code>51&ndash;52m</code>)</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">48.9% &amp; 46 PTX</div>
+        <div class="njs-label"><strong>Distinct Friction Signatures</strong> &mdash; <code>bfs</code> burned nearly half its 3.1h session waiting on GPU tests/atomics (<code>27</code> atomics); <code>sw</code> ran <strong>46 PTX/SASS checks</strong> probing Blackwell DPX &amp; anti-diagonal wavefronts</div>
+      </div>
+      <div class="njs-card">
+        <div class="njs-num">91.6&ndash;94.6% BW</div>
+        <div class="njs-label"><strong>Roofline-Saturated Controls</strong> &mdash; <code>tpch-q1</code> (<code>91.6%</code> GDDR7) and <code>spmv</code> (<code>94.6%</code> GDDR7, <code>0.9%</code> debug) mirror <code>case-01</code> as controls, while blind <code>version-lookup</code> offers a pure-CPU static FV (Z3/Lean) testbed</div>
+      </div>
+    </div>
+
+    <figure class="njs-fig">
+      <div class="fig-frame">
+        <a href="figures/standalone_trajectories_fv_diagnosis.svg" target="_blank" rel="noopener">
+          <img src="figures/standalone_trajectories_fv_diagnosis.png" alt="Figure 11: Standalone GPU Application Trajectories — Active Effort Split, Event Rug, and Formal Verification Target Diagnosis" style="width:100%;height:auto;display:block;border-radius:2px"/>
+        </a>
+      </div>
+      <div class="njs-fig-tools">
+        <span class="mono" style="font-size:0.78rem;color:var(--muted)">6-app standalone trace audit &amp; FV suitability diagnosis (STIX Two Text + Nimbus Sans). Click image to open vector SVG.</span>
+        <a class="njs-fig-btn" href="figures/standalone_trajectories_fv_diagnosis.svg" target="_blank" rel="noopener" style="text-decoration:none">Open vector SVG</a>
+      </div>
+      <figcaption>
+        <strong>Figure 11 (Deep Trace Audit of 6 Standalone GPU Applications &rarr; Formal Verification Priority).</strong>
+        <strong>(a)</strong> Active session minutes (excluding inter-window quota pauses) split into LLM reasoning vs. GPU build/test/tool wait, annotated with true patch counts (<code>Write</code> + <code>python3</code>-in-<code>Bash</code>), PTX inspections, and audited runtime faults.
+        <strong>(b)</strong> Normalized session progress rug (<code>u &isin; [0, 1]</code>) showing <code>solution.cu</code> patches (upper ticks), PTX/SASS inspections (lower teal ticks), debug steps (amber circles), and genuine CUDA runtime faults / GPU hangs (crimson diamonds). All 8 critical GPU faults cluster exclusively inside Regime B (<code>bfs</code>, <code>sw</code>, <code>tpch-q3</code>).
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="booktabs">
+        <thead>
+          <tr>
+            <th>Standalone App</th>
+            <th>Regime</th>
+            <th class="num">Active (Tool %)</th>
+            <th class="num">Steps</th>
+            <th class="num">CCI (SLOC / K / Atomics)</th>
+            <th class="num">Edits (W+P) / PTX</th>
+            <th class="num">Debug / Faults</th>
+            <th>FV Priority &amp; Best-Fit Verifier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fef2f2"><td><code>bfs</code></td><td><strong>Regime B</strong></td><td class="num"><strong>186.1m</strong> (<strong>48.9%</strong>)</td><td class="num">638</td><td class="num">31.14 (759 / 1K / <strong>27</strong>)</td><td class="num">61 (6+55) / 19</td><td class="num">15 (2.4%) &middot; <strong style="color:#991b1b">1 OOB, 2 hangs</strong></td><td><strong>#1 Target:</strong> <code>compute-sanitizer</code> + <code>Lean 4</code> (queue progress)</td></tr>
+          <tr style="background:#fef2f2"><td><code>sw</code> (Smith&ndash;Waterman)</td><td><strong>Regime B</strong></td><td class="num"><strong>157.6m</strong> (33.6%)</td><td class="num">614</td><td class="num">32.55 (880 / 3K / 5)</td><td class="num">55 (2+53) / <strong>46</strong></td><td class="num">21 (3.4%) &middot; <strong style="color:#991b1b">3 hangs</strong></td><td><strong>#2 Target:</strong> <code>compute-sanitizer</code> + <code>Lean 4</code> (DPX wavefront DP)</td></tr>
+          <tr style="background:#fef2f2"><td><code>tpch-q3</code></td><td><strong>Regime B</strong></td><td class="num"><strong>121.5m</strong> (14.7%)</td><td class="num">445</td><td class="num"><strong>74.22</strong> (947 / <strong>20K</strong> / <strong>21</strong>)</td><td class="num">58 (5+53) / 8</td><td class="num"><strong>37</strong> (8.3%) &middot; <strong style="color:#991b1b">1 addr err, 1 hang</strong></td><td><strong>#3 Target:</strong> <code>compute-sanitizer</code> + <code>Lean 4</code> (simplification)</td></tr>
+          <tr style="border-top:2px solid var(--rule)"><td><code>tpch-q1</code></td><td>Regime A</td><td class="num">52.3m (23.4%)</td><td class="num">257</td><td class="num">15.64 (314 / 1K / 2)</td><td class="num">9 (2+7) / 17</td><td class="num">29 (11.3%) &middot; 0 GPU faults</td><td>BW Control (<code>91.6%</code> GDDR7; convergence speed only)</td></tr>
+          <tr><td><code>spmv</code></td><td>Regime A</td><td class="num">51.1m (11.6%)</td><td class="num">235</td><td class="num">20.90 (390 / 2K / 1)</td><td class="num">6 (1+5) / 8</td><td class="num"><strong>2 (0.9%)</strong> &middot; 0 GPU faults</td><td>BW Control (<code>94.6%</code> GDDR7; cleanest baseline)</td></tr>
+          <tr style="background:#f5f3ff"><td><code>version-lookup</code></td><td>Regime A (Blind)</td><td class="num">4.9m (3.8%)</td><td class="num">28</td><td class="num">20.71 (296 / 6K / 0)</td><td class="num">2 (1+1) / 0</td><td class="num">0 (0.0%) &middot; 0 faults</td><td><strong>Special Testbed:</strong> Pure-CPU static FV (<code>Z3</code> / <code>Lean 4</code>, no GPU)</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section id="pipeline">
