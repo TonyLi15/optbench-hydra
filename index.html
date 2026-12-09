@@ -925,27 +925,23 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill done"><span class="live-dot"></span>FV EXPERIMENT COMPLETE (12/12)</span>
-          <span>Live GPU 1 &middot; Formal Verification Perturbation (<code>exp-fv-trajectory-v1</code>, 12 Neon Arms)</span>
+          <span class="live-pill running"><span class="live-dot"></span>LIVE STANDALONE FV (1/12)</span>
+          <span>Live GPU 1 &middot; Standalone GPU Formal Verification (<code>exp-fv-standalone-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 14:52 JST</span>
+          <span id="live-updated">Updated 2026-12-09 16:06 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:100%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:8%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">FV Perturbation</span><span class="live-kpi-v">12 / 12 FV arms (100%)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active on GPU 1</span><span class="live-kpi-v">All 12 FV arms verified</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Ready for analysis</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Standalone FV</span><span class="live-kpi-v">1 / 12 Standalone FV (8%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">version-lookup · Arm 2: Z3 SMT (Blind)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Designing / verifying (39 ev)</span></div>
         <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 30°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
-        <strong>Active Experiment (<code>exp-fv-trajectory-v1</code>):</strong>
-        Tests how giving <strong>Gemini 4 Neon (<code>agy</code>)</strong> offline formal verification tools &mdash;
-        <strong>Arm 1</strong> <code>compute-sanitizer</code>, <strong>Arm 2</strong> <code>Z3 5.5</code> SMT,
-        <strong>Arm 3a</strong> <code>Lean 4.36</code> (optional), and <strong>Arm 3b</strong> <code>Lean 4.36</code> (guided <code>proof.lean</code>) &mdash;
-        perturbs trajectory complexity, spontaneous adoption, and kernel speed across <code>case-17</code>, <code>case-19</code>, and <code>case-01</code>.
+        <strong>Active Experiment (<code>exp-fv-standalone-v1</code>):</strong> Extends Formal Verification to <strong>Standalone GPU Applications</strong> diagnosed in Figure 11: <strong>Part A (Blind No-GPU Static FV)</strong> on <code>version-lookup</code> (Control vs <code>Z3</code> vs guided <code>Lean 4</code>) + <strong>Part B (Regime B High-Friction GPU Matrix)</strong> on <code>bfs</code>, <code>sw</code> (Smith&ndash;Waterman), and <code>tpch-q3</code> (Control vs <code>compute-sanitizer</code> vs guided <code>Lean 4</code>).
       </p>
       <div class="live-table-wrap">
         <table class="live-tbl">
@@ -958,10 +954,41 @@
               <th>Events</th>
               <th>FV Calls</th>
               <th>CCI (SLOC)</th>
-              <th>Official Level-1</th>
+              <th>Official Score</th>
             </tr>
           </thead>
           <tbody>
+            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-a">Arm 0: Control (Blind)</span></td><td class="st-pass">PASS</td><td>13.3m</td><td>234</td><td>ptx:216</td><td>67.18 (1128)</td><td><strong>0.1029 ms</strong> (0.90&times; CUB)</td></tr>
+            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT (Blind)</span></td><td class="st-run">RUNNING</td><td>4.2m</td><td>39</td><td>z3:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (Blind)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>bfs</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span style="color:var(--muted);font-size:0.78rem">Opus CC: 3.014 ms</span></td></tr>
+            <tr><td><code>bfs</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>san:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>bfs</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>sw</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span style="color:var(--muted);font-size:0.78rem">Opus CC: 7.010 ms</span></td></tr>
+            <tr><td><code>sw</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>san:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>sw</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>tpch-q3</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span style="color:var(--muted);font-size:0.78rem">Opus CC: 1.252 ms</span></td></tr>
+            <tr><td><code>tpch-q3</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>san:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>tpch-q3</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="live-log"><strong>Recent Standalone FV queue log:</strong>
+[2026-12-09 15:48:39 JST] PREPARE vl-fv-control (version-lookup, gemini-4-neon-high, fv=control, gpu_author=False)
+[2026-12-09 16:01:59 JST]   FINISHED vl-fv-control: rc=0 elapsed=13.3m events=234 SLOC=1128 CCI=67.18 calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 0, &#x27;ptx&#x27;: 216, &#x27;read_fv_md&#x27;: False} lean_checks=0
+[2026-12-09 16:01:59 JST]   VERIFY vl-fv-control via verify_vl.py on GPU 1
+[2026-12-09 16:02:10 JST]   RECORDED vl-fv-control: verdict=pass score_ms=0.1029 lean=[]
+[2026-12-09 16:02:10 JST] PREPARE vl-fv-z3 (version-lookup, gemini-4-neon-high, fv=z3, gpu_author=False)</div>
+      <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
+          Prior Completed Block &mdash; PolyBench Formal Verification (<code>exp-fv-trajectory-v1</code>: 12/12 Complete, 61 Lean 4 thms, 41.65 ms c17 &amp; 51.63 ms c19 records)
+        </summary>
+        <div class="live-table-wrap" style="margin-top:0.55rem">
+          <table class="live-tbl">
+            <thead>
+              <tr><th>Case</th><th>FV Arm</th><th>Status</th><th>Elapsed</th><th>Events</th><th>FV Calls</th><th>CCI (SLOC)</th><th>Official Level-1</th></tr>
+            </thead>
+            <tbody>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">CONTROL</td><td>53.7m</td><td>145</td><td>0</td><td>35.50 (1067)</td><td><strong>78.06 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-pass">PASS</td><td>55.7m</td><td>174</td><td>san:3 · ptx:14</td><td>65.71 (1446)</td><td><strong>41.65 ms</strong> v4-r4</td></tr>
             <tr><td><code>case-17</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-fail">DEADLOCK (2&times;2h)</td><td>4h 01m</td><td>102</td><td>ptx:15</td><td>33.00 (635)</td><td><em>GPU hang</em></td></tr>
@@ -977,17 +1004,10 @@
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT</span></td><td class="st-pass">PASS</td><td>32.7m</td><td>121</td><td>z3:3 · ptx:22</td><td>61.16 (1361)</td><td><strong>240.07 ms</strong> DS2 / <strong>268.98 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3a: Lean 4 (opt)</span></td><td class="st-pass">PASS</td><td>31.6m</td><td>106</td><td>lean:4 · ptx:14</td><td>78.01 (1256)</td><td><strong>238.40 ms</strong> DS2 / <strong>266.31 ms</strong> v9</td></tr>
             <tr><td><code>case-01</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-pass">PASS</td><td>27.9m</td><td>92</td><td>lean:4 · ptx:14 · <strong>proof&nbsp;&#10003;</strong></td><td>69.52 (1062)</td><td><strong>240.22 ms</strong> DS2 / <strong>268.82 ms</strong> v9</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="live-log"><strong>Recent Formal Verification queue log:</strong>
-[2026-12-09 05:41:47 JST] ARCHIVED c01-fv-lean-req: calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 4, &#x27;ptx&#x27;: 14, &#x27;read_fv_md&#x27;: True}, saved=[&#x27;FV_TOOLS.md&#x27;, &#x27;proof.lean&#x27;], lean=1
-[2026-12-09 05:41:47 JST]   L1 c01-fv-lean-req-real: starting pilot_round --spec c01-fv-lean-req-real.json
-[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-real: finished rc=0
-[2026-12-09 05:44:12 JST]   L1 c01-fv-lean-req-v9: starting pilot_round --spec c01-fv-lean-req-v9.json
-[2026-12-09 05:46:39 JST]   L1 c01-fv-lean-req-v9: finished rc=0
-[2026-12-09 05:46:39 JST] COMPLETED c01-fv-lean-req in 27.9m
-[2026-12-09 05:46:40 JST] === ALL 12 ARMS OF exp-fv-trajectory-v1 COMPLETE ===</div>
+            </tbody>
+          </table>
+        </div>
+      </details>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Blocks &mdash; Seed-Complexity (6/6 Neon PASS, 4 Opus paused) &amp; Profiler Perturbation (3/3 PASS, 42.16 ms record)
