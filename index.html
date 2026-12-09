@@ -925,20 +925,20 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE STANDALONE FV (1/12)</span>
+          <span class="live-pill waiting"><span class="live-dot"></span>STANDALONE FV PARTIAL (3/12)</span>
           <span>Live GPU 1 &middot; Standalone GPU Formal Verification (<code>exp-fv-standalone-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-09 16:18 JST</span>
+          <span id="live-updated">Updated 2026-12-09 17:37 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:8%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:25%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">Standalone FV</span><span class="live-kpi-v">1 / 12 Standalone FV (8%)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">version-lookup · Arm 2: Z3 SMT (Blind)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 67.40 (1495 SLOC, 100 ev)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 30°C · 14 W · 2 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Standalone FV</span><span class="live-kpi-v">3 / 12 Standalone FV (25%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">Part A complete; Part B queued</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">bfs · sw · tpch-q3</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">0% util · 31°C · 14 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-standalone-v1</code>):</strong> Extends Formal Verification to <strong>Standalone GPU Applications</strong> diagnosed in Figure 11: <strong>Part A (Blind No-GPU Static FV)</strong> on <code>version-lookup</code> (Control vs <code>Z3</code> vs guided <code>Lean 4</code>) + <strong>Part B (Regime B High-Friction GPU Matrix)</strong> on <code>bfs</code>, <code>sw</code> (Smith&ndash;Waterman), and <code>tpch-q3</code> (Control vs <code>compute-sanitizer</code> vs guided <code>Lean 4</code>).
@@ -959,8 +959,8 @@
           </thead>
           <tbody>
             <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-a">Arm 0: Control (Blind)</span></td><td class="st-pass">PASS</td><td>13.3m</td><td>234</td><td>ptx:216</td><td>67.18 (1128)</td><td><strong>0.1029 ms</strong> (0.90&times; CUB)</td></tr>
-            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT (Blind)</span></td><td class="st-run">RUNNING</td><td>16.6m</td><td>100</td><td>z3:0</td><td>67.40 (1495)</td><td>&mdash;</td></tr>
-            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (Blind)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT (Blind)</span></td><td class="st-pass">PASS</td><td>17.1m</td><td>303</td><td>z3:11 &middot; ptx:353</td><td>67.40 (1495)</td><td><strong>0.0716 ms</strong> (1.26&times; CUB)</td></tr>
+            <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (Blind)</span></td><td class="st-pass">PASS</td><td>15.0m</td><td>288</td><td>lean:23 &middot; ptx:180 &middot; <strong>25 thms &#10003;</strong></td><td>46.75 (820)</td><td><strong>0.0939 ms</strong> (0.99&times; CUB)</td></tr>
             <tr><td><code>bfs</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span style="color:var(--muted);font-size:0.78rem">Opus CC: 3.014 ms</span></td></tr>
             <tr><td><code>bfs</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>san:0</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>bfs</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
@@ -974,11 +974,14 @@
         </table>
       </div>
       <div class="live-log"><strong>Recent Standalone FV queue log:</strong>
-[2026-12-09 15:48:39 JST] PREPARE vl-fv-control (version-lookup, gemini-4-neon-high, fv=control, gpu_author=False)
-[2026-12-09 16:01:59 JST]   FINISHED vl-fv-control: rc=0 elapsed=13.3m events=234 SLOC=1128 CCI=67.18 calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 0, &#x27;ptx&#x27;: 216, &#x27;read_fv_md&#x27;: False} lean_checks=0
-[2026-12-09 16:01:59 JST]   VERIFY vl-fv-control via verify_vl.py on GPU 1
-[2026-12-09 16:02:10 JST]   RECORDED vl-fv-control: verdict=pass score_ms=0.1029 lean=[]
-[2026-12-09 16:02:10 JST] PREPARE vl-fv-z3 (version-lookup, gemini-4-neon-high, fv=z3, gpu_author=False)</div>
+[2026-12-09 16:19:15 JST]   FINISHED vl-fv-z3: rc=0 elapsed=17.1m events=303 SLOC=1495 CCI=67.40 calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 11, &#x27;lean&#x27;: 0, &#x27;ptx&#x27;: 353, &#x27;read_fv_md&#x27;: True} lean_checks=0
+[2026-12-09 16:19:15 JST]   VERIFY vl-fv-z3 via verify_vl.py on GPU 1
+[2026-12-09 16:19:29 JST]   RECORDED vl-fv-z3: verdict=pass score_ms=0.0716 lean=[]
+[2026-12-09 16:19:29 JST] PREPARE vl-fv-lean-req (version-lookup, gemini-4-neon-high, fv=lean-req, gpu_author=False)
+[2026-12-09 16:34:33 JST]   FINISHED vl-fv-lean-req: rc=0 elapsed=15.0m events=288 SLOC=820 CCI=46.75 calls={&#x27;sanitizer&#x27;: 0, &#x27;z3&#x27;: 0, &#x27;lean&#x27;: 23, &#x27;ptx&#x27;: 180, &#x27;read_fv_md&#x27;: True} lean_checks=1
+[2026-12-09 16:34:33 JST]   VERIFY vl-fv-lean-req via verify_vl.py on GPU 1
+[2026-12-09 16:34:48 JST]   RECORDED vl-fv-lean-req: verdict=pass score_ms=0.0939 lean=[{&#x27;file&#x27;: &#x27;proof.lean&#x27;, &#x27;lines&#x27;: 454, &#x27;theorems&#x27;: 25, &#x27;clean&#x27;: True, &#x27;rc&#x27;: 0}]
+[2026-12-09 16:34:48 JST] === QUEUE RUN ENDED (partial) ===</div>
       <details style="margin-top:0.85rem;padding-top:0.65rem;border-top:1px solid var(--rule)">
         <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;color:#374151">
           Prior Completed Block &mdash; PolyBench Formal Verification (<code>exp-fv-trajectory-v1</code>: 12/12 Complete, 61 Lean 4 thms, 41.65 ms c17 &amp; 51.63 ms c19 records)

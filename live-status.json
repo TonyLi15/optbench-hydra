@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 16:18 JST",
-  "gpu1": "0% util \u00b7 30\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 17:37 JST",
+  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
   "standalone_fv_experiment": {
-    "status": "running",
-    "done_count": 1,
+    "status": "partial",
+    "done_count": 3,
     "total_count": 12,
-    "active_arm": "version-lookup \u00b7 Arm 2: Z3 SMT (Blind)",
+    "active_arm": null,
     "arms": [
       {
         "arm_id": "vl-fv-control",
@@ -31,29 +31,49 @@
         "arm_id": "vl-fv-z3",
         "case": "version-lookup",
         "arm_kind": "z3",
-        "status": "running",
-        "verdict": null,
-        "score_ms": null,
-        "elapsed_min": null,
-        "events": 100,
-        "cci": null,
-        "sloc": null,
-        "fv_calls": {},
+        "status": "done",
+        "verdict": "pass",
+        "score_ms": 0.0716,
+        "elapsed_min": 17.1,
+        "events": 303,
+        "cci": 67.4,
+        "sloc": 1495,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 11,
+          "lean": 0,
+          "ptx": 353,
+          "read_fv_md": true
+        },
         "lean_checks": []
       },
       {
         "arm_id": "vl-fv-lean-req",
         "case": "version-lookup",
         "arm_kind": "lean-req",
-        "status": "queued",
-        "verdict": null,
-        "score_ms": null,
-        "elapsed_min": null,
-        "events": null,
-        "cci": null,
-        "sloc": null,
-        "fv_calls": {},
-        "lean_checks": []
+        "status": "done",
+        "verdict": "pass",
+        "score_ms": 0.0939,
+        "elapsed_min": 15.0,
+        "events": 288,
+        "cci": 46.75,
+        "sloc": 820,
+        "fv_calls": {
+          "sanitizer": 0,
+          "z3": 0,
+          "lean": 23,
+          "ptx": 180,
+          "read_fv_md": true
+        },
+        "lean_checks": [
+          {
+            "file": "proof.lean",
+            "lines": 454,
+            "theorems": 25,
+            "clean": true,
+            "rc": 0
+          }
+        ]
       },
       {
         "arm_id": "bfs-fv-control",
@@ -183,11 +203,14 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 15:48:39 JST] PREPARE vl-fv-control (version-lookup, gemini-4-neon-high, fv=control, gpu_author=False)",
-      "[2026-12-09 16:01:59 JST]   FINISHED vl-fv-control: rc=0 elapsed=13.3m events=234 SLOC=1128 CCI=67.18 calls={'sanitizer': 0, 'z3': 0, 'lean': 0, 'ptx': 216, 'read_fv_md': False} lean_checks=0",
-      "[2026-12-09 16:01:59 JST]   VERIFY vl-fv-control via verify_vl.py on GPU 1",
-      "[2026-12-09 16:02:10 JST]   RECORDED vl-fv-control: verdict=pass score_ms=0.1029 lean=[]",
-      "[2026-12-09 16:02:10 JST] PREPARE vl-fv-z3 (version-lookup, gemini-4-neon-high, fv=z3, gpu_author=False)"
+      "[2026-12-09 16:19:15 JST]   FINISHED vl-fv-z3: rc=0 elapsed=17.1m events=303 SLOC=1495 CCI=67.40 calls={'sanitizer': 0, 'z3': 11, 'lean': 0, 'ptx': 353, 'read_fv_md': True} lean_checks=0",
+      "[2026-12-09 16:19:15 JST]   VERIFY vl-fv-z3 via verify_vl.py on GPU 1",
+      "[2026-12-09 16:19:29 JST]   RECORDED vl-fv-z3: verdict=pass score_ms=0.0716 lean=[]",
+      "[2026-12-09 16:19:29 JST] PREPARE vl-fv-lean-req (version-lookup, gemini-4-neon-high, fv=lean-req, gpu_author=False)",
+      "[2026-12-09 16:34:33 JST]   FINISHED vl-fv-lean-req: rc=0 elapsed=15.0m events=288 SLOC=820 CCI=46.75 calls={'sanitizer': 0, 'z3': 0, 'lean': 23, 'ptx': 180, 'read_fv_md': True} lean_checks=1",
+      "[2026-12-09 16:34:33 JST]   VERIFY vl-fv-lean-req via verify_vl.py on GPU 1",
+      "[2026-12-09 16:34:48 JST]   RECORDED vl-fv-lean-req: verdict=pass score_ms=0.0939 lean=[{'file': 'proof.lean', 'lines': 454, 'theorems': 25, 'clean': True, 'rc': 0}]",
+      "[2026-12-09 16:34:48 JST] === QUEUE RUN ENDED (partial) ==="
     ]
   },
   "fv_experiment": {
