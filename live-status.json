@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-09 17:37 JST",
-  "gpu1": "0% util \u00b7 31\u00b0C \u00b7 14 W \u00b7 2 MiB",
+  "updated_jst": "2026-12-09 18:08 JST",
+  "gpu1": "0% util \u00b7 35\u00b0C \u00b7 15 W \u00b7 2 MiB",
   "standalone_fv_experiment": {
-    "status": "partial",
+    "status": "running",
     "done_count": 3,
     "total_count": 12,
-    "active_arm": null,
+    "active_arm": "bfs \u00b7 Arm 0: Control",
     "arms": [
       {
         "arm_id": "vl-fv-control",
@@ -79,11 +79,11 @@
         "arm_id": "bfs-fv-control",
         "case": "bfs",
         "arm_kind": "control",
-        "status": "queued",
+        "status": "running",
         "verdict": null,
         "score_ms": null,
         "elapsed_min": null,
-        "events": null,
+        "events": 184,
         "cci": null,
         "sloc": null,
         "fv_calls": {},
@@ -203,14 +203,14 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 16:19:15 JST]   FINISHED vl-fv-z3: rc=0 elapsed=17.1m events=303 SLOC=1495 CCI=67.40 calls={'sanitizer': 0, 'z3': 11, 'lean': 0, 'ptx': 353, 'read_fv_md': True} lean_checks=0",
-      "[2026-12-09 16:19:15 JST]   VERIFY vl-fv-z3 via verify_vl.py on GPU 1",
-      "[2026-12-09 16:19:29 JST]   RECORDED vl-fv-z3: verdict=pass score_ms=0.0716 lean=[]",
-      "[2026-12-09 16:19:29 JST] PREPARE vl-fv-lean-req (version-lookup, gemini-4-neon-high, fv=lean-req, gpu_author=False)",
       "[2026-12-09 16:34:33 JST]   FINISHED vl-fv-lean-req: rc=0 elapsed=15.0m events=288 SLOC=820 CCI=46.75 calls={'sanitizer': 0, 'z3': 0, 'lean': 23, 'ptx': 180, 'read_fv_md': True} lean_checks=1",
       "[2026-12-09 16:34:33 JST]   VERIFY vl-fv-lean-req via verify_vl.py on GPU 1",
       "[2026-12-09 16:34:48 JST]   RECORDED vl-fv-lean-req: verdict=pass score_ms=0.0939 lean=[{'file': 'proof.lean', 'lines': 454, 'theorems': 25, 'clean': True, 'rc': 0}]",
-      "[2026-12-09 16:34:48 JST] === QUEUE RUN ENDED (partial) ==="
+      "[2026-12-09 16:34:48 JST] === QUEUE RUN ENDED (partial) ===",
+      "[2026-12-09 17:38:30 JST] SKIP vl-fv-control (already done)",
+      "[2026-12-09 17:38:30 JST] SKIP vl-fv-z3 (already done)",
+      "[2026-12-09 17:38:30 JST] SKIP vl-fv-lean-req (already done)",
+      "[2026-12-09 17:38:30 JST] PREPARE bfs-fv-control (bfs, gemini-4-neon-high, fv=control, gpu_author=True)"
     ]
   },
   "fv_experiment": {
