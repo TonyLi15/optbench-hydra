@@ -1,6 +1,6 @@
 {
-  "updated_jst": "2026-12-09 18:49 JST",
-  "gpu1": "100% util \u00b7 57\u00b0C \u00b7 102 W \u00b7 564 MiB",
+  "updated_jst": "2026-12-10 16:03 JST",
+  "gpu1": "100% util \u00b7 55\u00b0C \u00b7 102 W \u00b7 564 MiB",
   "standalone_fv_experiment": {
     "status": "running",
     "done_count": 4,
@@ -209,14 +209,14 @@
       }
     ],
     "log_tail": [
-      "[2026-12-09 17:38:30 JST] SKIP vl-fv-control (already done)",
-      "[2026-12-09 17:38:30 JST] SKIP vl-fv-z3 (already done)",
-      "[2026-12-09 17:38:30 JST] SKIP vl-fv-lean-req (already done)",
       "[2026-12-09 17:38:30 JST] PREPARE bfs-fv-control (bfs, gemini-4-neon-high, fv=control, gpu_author=True)",
       "[2026-12-09 18:19:06 JST]   FINISHED bfs-fv-control: rc=0 elapsed=40.6m events=443 SLOC=1188 CCI=47.58 calls={'sanitizer': 0, 'z3': 0, 'lean': 0, 'ptx': 106, 'read_fv_md': False} lean_checks=0",
       "[2026-12-09 18:19:07 JST]   VERIFY bfs-fv-control via standalone common/verify.py (bfs) on GPU 1",
       "[2026-12-09 18:24:27 JST]   RECORDED bfs-fv-control: verdict=pass score_ms=5.9178 lean=[]",
-      "[2026-12-09 18:24:27 JST] PREPARE bfs-fv-sanitizer (bfs, gemini-4-neon-high, fv=sanitizer, gpu_author=True)"
+      "[2026-12-09 18:24:27 JST] PREPARE bfs-fv-sanitizer (bfs, gemini-4-neon-high, fv=sanitizer, gpu_author=True)",
+      "[2026-12-09 19:54:29 JST]   TIMEOUT bfs-fv-sanitizer after 5400s (59 events)",
+      "[2026-12-09 19:54:30 JST]   FINISHED bfs-fv-sanitizer: rc=124 elapsed=90.0m events=59 SLOC=508 CCI=17.08 calls={'sanitizer': 21, 'z3': 0, 'lean': 0, 'ptx': 3, 'read_fv_md': True} lean_checks=0",
+      "[2026-12-09 19:54:30 JST] GPU 1 busy (GPU 1 compute app: 2134465, /home/tony_li/fv-standalone-experiment/runs/bfs-fv-sanitizer/workspace/.build/candidate); waiting politely before launching..."
     ]
   },
   "fv_experiment": {
