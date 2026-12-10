@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-10 16:03 JST",
-  "gpu1": "100% util \u00b7 55\u00b0C \u00b7 102 W \u00b7 564 MiB",
+  "updated_jst": "2026-12-10 16:06 JST",
+  "gpu1": "100% util \u00b7 55\u00b0C \u00b7 95 W \u00b7 2 MiB",
   "standalone_fv_experiment": {
     "status": "running",
-    "done_count": 4,
+    "done_count": 5,
     "total_count": 12,
-    "active_arm": "bfs \u00b7 Arm 1: Sanitizer",
+    "active_arm": null,
     "arms": [
       {
         "arm_id": "vl-fv-control",
@@ -99,14 +99,20 @@
         "arm_id": "bfs-fv-sanitizer",
         "case": "bfs",
         "arm_kind": "sanitizer",
-        "status": "running",
-        "verdict": null,
+        "status": "timeout",
+        "verdict": "deadlock-timeout",
         "score_ms": null,
-        "elapsed_min": null,
+        "elapsed_min": 90.0,
         "events": 59,
-        "cci": null,
-        "sloc": null,
-        "fv_calls": {},
+        "cci": 17.08,
+        "sloc": 508,
+        "fv_calls": {
+          "sanitizer": 21,
+          "z3": 0,
+          "lean": 0,
+          "ptx": 3,
+          "read_fv_md": true
+        },
         "lean_checks": []
       },
       {

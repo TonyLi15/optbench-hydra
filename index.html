@@ -925,20 +925,20 @@
     <div class="live-panel">
       <div class="live-head">
         <div class="live-title">
-          <span class="live-pill running"><span class="live-dot"></span>LIVE STANDALONE FV (4/12)</span>
+          <span class="live-pill running"><span class="live-dot"></span>LIVE STANDALONE FV (5/12)</span>
           <span>Live GPU 1 &middot; Standalone GPU Formal Verification (<code>exp-fv-standalone-v1</code>, 12 Neon Arms)</span>
         </div>
         <div class="live-meta">
-          <span id="live-updated">Updated 2026-12-10 16:03 JST</span>
+          <span id="live-updated">Updated 2026-12-10 16:06 JST</span>
           <button class="live-refresh-btn" type="button" onclick="window.location.reload()">Refresh</button>
         </div>
       </div>
-      <div class="live-prog-bar"><div class="live-prog-fill" style="width:33%"></div></div>
+      <div class="live-prog-bar"><div class="live-prog-fill" style="width:42%"></div></div>
       <div class="live-kpis">
-        <div class="live-kpi"><span class="live-kpi-k">Standalone FV</span><span class="live-kpi-v">4 / 12 Standalone FV (33%)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">bfs · Arm 1: Sanitizer</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">CCI 17.08 (508 SLOC, 59 ev)</span></div>
-        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">100% util · 55°C · 102 W · 564 MiB</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Standalone FV</span><span class="live-kpi-v">5 / 12 Standalone FV (42%)</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Active Arm</span><span class="live-kpi-v">Starting next standalone arm…</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">Live Candidate</span><span class="live-kpi-v">Preparing workspace…</span></div>
+        <div class="live-kpi"><span class="live-kpi-k">GPU 1 (RTX PRO 6000)</span><span class="live-kpi-v">100% util · 55°C · 95 W · 2 MiB</span></div>
       </div>
       <p style="font-size:0.84rem;color:#374151;margin:0.75rem 0 0.5rem">
         <strong>Active Experiment (<code>exp-fv-standalone-v1</code>):</strong> Extends Formal Verification to <strong>Standalone GPU Applications</strong> diagnosed in Figure 11: <strong>Part A (Blind No-GPU Static FV)</strong> on <code>version-lookup</code> (Control vs <code>Z3</code> vs guided <code>Lean 4</code>) + <strong>Part B (Regime B High-Friction GPU Matrix)</strong> on <code>bfs</code>, <code>sw</code> (Smith&ndash;Waterman), and <code>tpch-q3</code> (Control vs <code>compute-sanitizer</code> vs guided <code>Lean 4</code>).
@@ -962,7 +962,7 @@
             <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-b">Arm 2: Z3 SMT (Blind)</span></td><td class="st-pass">PASS</td><td>17.1m</td><td>303</td><td>z3:11 &middot; ptx:353</td><td>67.40 (1495)</td><td><strong>0.0716 ms</strong> (1.26&times; CUB)</td></tr>
             <tr><td><code>version-lookup</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (Blind)</span></td><td class="st-pass">PASS</td><td>15.0m</td><td>288</td><td>lean:23 &middot; ptx:180 &middot; <strong>25 thms &#10003;</strong></td><td>46.75 (820)</td><td><strong>0.0939 ms</strong> (0.99&times; CUB)</td></tr>
             <tr><td><code>bfs</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-pass">PASS</td><td>40.6m</td><td>443</td><td>ptx:106</td><td>47.58 (1188)</td><td><strong>5.918 ms</strong></td></tr>
-            <tr><td><code>bfs</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-run">RUNNING</td><td>1299.4m</td><td>59</td><td>san:0</td><td>17.08 (508)</td><td>&mdash;</td></tr>
+            <tr><td><code>bfs</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-fail">TIMEOUT</td><td>90.0m</td><td>59</td><td>san:21 &middot; ptx:3</td><td>17.08 (508)</td><td><span style="color:#b91c1c">deadlock-timeout</span></td></tr>
             <tr><td><code>bfs</code></td><td><span class="arm-tag arm-c">Arm 3b: Lean 4 (req)</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>lean:0</td><td>&mdash;</td><td>&mdash;</td></tr>
             <tr><td><code>sw</code></td><td><span class="arm-tag arm-a">Arm 0: Control</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><span style="color:var(--muted);font-size:0.78rem">Opus CC: 7.010 ms</span></td></tr>
             <tr><td><code>sw</code></td><td><span class="arm-tag arm-b">Arm 1: Sanitizer</span></td><td class="st-queue">QUEUED</td><td>&mdash;</td><td>&mdash;</td><td>san:0</td><td>&mdash;</td><td>&mdash;</td></tr>
